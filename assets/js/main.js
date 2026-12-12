@@ -413,6 +413,19 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = [...home.querySelectorAll(".intro .section-kicker,.intro .skill-strip,.projects .projects-heading p,.projects .coming-note,.contact .contact-bottom,.contact footer")];
   targets.forEach((element) => element.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const homeRevealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          homeRevealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.14});
+    targets.forEach((element) => homeRevealObserver.observe(element));
+  } else {
+    targets.forEach((element) => element.classList.add("is-visible"));
+  }
   const skillStrip = home.querySelector(".skill-strip");
   const contact = home.querySelector(".contact");
   const sections = [...home.querySelectorAll(".intro,.projects,.contact")];
