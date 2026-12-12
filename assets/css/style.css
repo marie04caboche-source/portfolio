@@ -3034,3 +3034,6 @@ body.intro-complete .home-world .hero-title{animation:home-name-reveal .95s cubi
 /* Tattoos: keep the supplied artwork quiet until its path animation is triggered. */
 .tattoo-phoenix-mark{opacity:.15!important}
 .tattoo-koi-mark{opacity:.16!important}
+
+/* No decorative stand-ins behind the uploaded vector files: display only the user's SVG artwork. */
+.about-page .tattoo-art{background:none!important;background-image:none!important}
