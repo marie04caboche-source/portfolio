@@ -1,4 +1,5 @@
 ---
+skills: [gestion, evenementiel, communication, visuel]
 layout: project
 title: "27e Assises Européennes de la Transition Énergétique"
 category: "ÉVÉNEMENTIEL · COMMUNICATION"
