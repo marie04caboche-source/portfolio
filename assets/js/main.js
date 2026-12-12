@@ -32,15 +32,12 @@
     art.addEventListener("pointerleave", () => art.classList.remove("is-lit"));
     art.addEventListener("focus", () => art.classList.add("is-lit"));
     art.addEventListener("blur", () => art.classList.remove("is-lit"));
-    if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window) {
       const tattooObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-lit");
-            tattooObserver.unobserve(entry.target);
-          }
+          entry.target.classList.toggle("is-lit", entry.isIntersecting);
         });
-      }, { threshold: 0.4 });
+      }, { threshold: 0.28 });
       tattooObserver.observe(art);
     }
   };
