@@ -1,4 +1,5 @@
 ---
+skills: [communication, visuel]
 layout: project
 title: "Média Orléans"
 category: "COMMUNICATION · DESIGN GRAPHIQUE"
