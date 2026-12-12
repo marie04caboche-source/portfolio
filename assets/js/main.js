@@ -16,33 +16,52 @@
     items.forEach((item) => item.classList.add("is-visible"));
   }
 
-  // Draw the tattoo paths progressively on hover/focus.
-  document.querySelectorAll(".tattoo-art .tattoo-svg path, .tattoo-art .tattoo-svg circle").forEach((path, index) => {
-    try {
-      const length = path.getTotalLength();
-      path.style.setProperty("--path-length", length);
-      path.style.strokeDasharray = length;
-      path.style.strokeDashoffset = length;
-      path.style.transitionDelay = ((index % 9) * 0.035) + "s";
-    } catch (e) {}
-  });
-  document.querySelectorAll(".tattoo-art").forEach((art) => {
+  // Load the supplied vector tattoos and reveal their paths on hover/focus.
+  const activateTattoo = (art) => {
+    if (art.dataset.tattooBound === "true") return;
+    art.dataset.tattooBound = "true";
+    art.querySelectorAll(".tattoo-svg path, .tattoo-svg circle").forEach((path, index) => {
+      try {
+        const length = path.getTotalLength();
+        path.style.setProperty("--path-length", length);
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+        path.style.transitionDelay = ((index % 9) * 0.035) + "s";
+      } catch (e) {}
+    });
     art.addEventListener("pointerenter", () => art.classList.add("is-lit"));
     art.addEventListener("pointerleave", () => art.classList.remove("is-lit"));
     art.addEventListener("focus", () => art.classList.add("is-lit"));
     art.addEventListener("blur", () => art.classList.remove("is-lit"));
+    if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+      const tattooObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-lit");
+            tattooObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      tattooObserver.observe(art);
+    }
+  };
+  const loadVectorTattoo = async (art) => {
+    const response = await fetch(art.dataset.tattooSrc);
+    if (!response.ok) throw new Error("Tattoo vector could not be loaded");
+    const encoded = (await response.text()).trim();
+    const binary = atob(encoded);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    const compressed = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    art.innerHTML = await new Response(compressed).text();
+    activateTattoo(art);
+  };
+  document.querySelectorAll(".tattoo-art").forEach((art) => {
+    if (art.dataset.tattooSrc) {
+      loadVectorTattoo(art).catch(() => art.classList.add("tattoo-load-failed"));
+    } else {
+      activateTattoo(art);
+    }
   });
-  if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
-    const tattooObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-lit");
-          tattooObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    document.querySelectorAll(".tattoo-art").forEach((art) => tattooObserver.observe(art));
-  }
 
   // Assises universe: subtle image depth on pointer devices, disabled on touch/reduced motion.
   const assisesHero = document.querySelector(".assises-hero");
