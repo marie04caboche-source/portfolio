@@ -2623,3 +2623,65 @@ body.has-intro{overflow:hidden}
 @keyframes marquee-seamless{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.333333%,0,0)}}
 @media(max-width:700px){.home-world-scroll{display:none}.intro-tunnel{inset:0}.intro-tunnel i{border-width:7px}}
 @media(prefers-reduced-motion:reduce){.intro-gateway{display:none!important}.home-world .hero-marquee-track{animation:none!important}}
+
+
+/* Nouvelle transition d'accueil : pas de tunnel, une sortie douce vers la page */
+.intro-gateway-scene{animation:intro-scene-dissolve 6.1s cubic-bezier(.22,.7,.2,1) both}
+.intro-gateway.is-leaving{animation:intro-gateway-dissolve 1.4s cubic-bezier(.22,.7,.2,1) forwards;filter:none}
+.intro-gateway.is-leaving .intro-gateway-grain{opacity:0;transition:opacity 1s ease}
+@keyframes intro-scene-dissolve{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.78) rotate(-8deg);filter:blur(12px)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);filter:blur(0)}
+  42%{opacity:1;transform:translate(-50%,-50%) scale(1.025) rotate(0);filter:blur(0)}
+  57%{opacity:0;transform:translate(-50%,-50%) scale(1.08) rotate(0);filter:blur(8px)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.08) rotate(0);filter:blur(8px)}
+}
+@keyframes intro-gateway-dissolve{
+  0%{opacity:1;transform:scale(1);filter:blur(0)}
+  55%{opacity:.72;transform:scale(1.012);filter:blur(2px)}
+  100%{opacity:0;visibility:hidden;transform:scale(1.025);filter:blur(10px)}
+}
+
+/* Le nom retrouve sa place centrale dans l'accueil */
+.home-world .hero-title{
+  display:block;
+  position:relative;
+  z-index:2;
+  margin:0;
+  font-size:clamp(76px,16.5vw,238px);
+  line-height:.76;
+  letter-spacing:-.105em;
+}
+.home-world .hero-title span{color:var(--blue)}
+
+/* Bandeau continu : chaque répétition occupe au minimum toute la largeur visible */
+.home-world .hero-marquee-track{
+  display:flex!important;
+  flex-wrap:nowrap;
+  gap:0;
+  width:max-content;
+  animation:marquee-seamless 28s linear infinite!important;
+}
+.home-world .hero-marquee-group{
+  display:flex!important;
+  flex:0 0 auto;
+  min-width:100vw;
+  justify-content:space-around;
+  align-items:center;
+  white-space:nowrap;
+  padding:0;
+  margin:0;
+}
+.home-world .hero-marquee-group span{flex:none;padding:0 20px}
+@keyframes marquee-seamless{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-33.333333%,0,0)}
+}
+@media(max-width:700px){
+  .home-world .hero-title{font-size:clamp(72px,19vw,140px)}
+  .home-world .hero-marquee-group{min-width:100vw;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro-gateway{display:none!important}
+  .home-world .hero-marquee-track{animation:none!important}
+}
