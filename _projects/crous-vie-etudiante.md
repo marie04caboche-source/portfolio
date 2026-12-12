@@ -1,4 +1,5 @@
 ---
+skills: [gestion, evenementiel, communication]
 title: "Faire vivre la résidence"
 category: "ÉVÉNEMENTIEL · CULTURE · COMMUNICATION"
 year: "2025—2026"
