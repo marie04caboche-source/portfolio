@@ -404,3 +404,75 @@
     });
   });
 })();
+
+
+/* Accueil uniquement : apparition progressive, lumière au pointeur et profondeur au scroll. */
+(() => {
+  const home = document.querySelector("main");
+  if (!home || !document.querySelector(".home-world")) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = [...home.querySelectorAll(".intro .section-kicker,.intro .skill-strip,.projects .projects-heading p,.projects .coming-note,.contact .contact-bottom,.contact footer")];
+  targets.forEach((element) => element.classList.add("reveal"));
+  const skillStrip = home.querySelector(".skill-strip");
+  const contact = home.querySelector(".contact");
+  const sections = [...home.querySelectorAll(".intro,.projects,.contact")];
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-active");
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.16});
+    if (contact) sectionObserver.observe(contact);
+    const stripObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          stripObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.5});
+    if (skillStrip) stripObserver.observe(skillStrip);
+  } else {
+    targets.forEach((element) => element.classList.add("is-visible"));
+    skillStrip?.classList.add("is-visible");
+    contact?.classList.add("is-active");
+  }
+  if (reduced) return;
+  let frame = null;
+  const updateSections = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const travel = Math.max(1, rect.height + window.innerHeight);
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / travel));
+        section.style.setProperty("--section-scroll", progress.toFixed(3));
+      });
+    });
+  };
+  window.addEventListener("scroll", updateSections, {passive:true});
+  window.addEventListener("resize", updateSections);
+  updateSections();
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    sections.forEach((section) => {
+      let pointerFrame = null;
+      section.addEventListener("pointermove", (event) => {
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          const rect = section.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          section.style.setProperty("--section-pointer-x", x.toFixed(1) + "%");
+          section.style.setProperty("--section-pointer-y", y.toFixed(1) + "%");
+        });
+      });
+      section.addEventListener("pointerleave", () => {
+        section.style.setProperty("--section-pointer-x", "50%");
+        section.style.setProperty("--section-pointer-y", "45%");
+      });
+    });
+  }
+})();
