@@ -347,7 +347,7 @@
       document.body.classList.add("has-intro");
       const skip = gateway.querySelector("[data-intro-skip]");
       skip?.addEventListener("click", () => closeGateway(true));
-      window.setTimeout(() => closeGateway(false), 6150);
+      window.setTimeout(() => closeGateway(false), 6100);
     }
   }
 
