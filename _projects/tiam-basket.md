@@ -1,4 +1,5 @@
 ---
+skills: [evenementiel, communication, visuel]
 layout: project
 title: "TIAM — Identité visuelle & communication sportive"
 category: "SPORT · DESIGN GRAPHIQUE"
