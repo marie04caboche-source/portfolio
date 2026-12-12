@@ -2476,3 +2476,5 @@ a.project-card:focus-visible .home-media-art:before{
   .about-intro > .tattoo-art.tattoo-phoenix,
   .about-toolbox > .tattoo-art.tattoo-koi{transition:none!important}
 }
+
+.tattoo-art[data-tattoo-src]:empty{visibility:hidden}
