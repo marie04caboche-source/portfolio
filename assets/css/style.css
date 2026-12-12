@@ -2420,3 +2420,59 @@ a.project-card:focus-visible .home-media-art:before{
   a.project-card .home-case-art:before,
   a.project-card .home-media-art:before{transition:none!important}
 }
+
+
+/* TATTOOS — authentic vector artwork, quietly integrated into the About page */
+.about-intro > .tattoo-art.tattoo-phoenix,
+.about-toolbox > .tattoo-art.tattoo-koi{
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  pointer-events:auto;
+  cursor:crosshair;
+  filter:none;
+  opacity:.17!important;
+}
+.about-intro > .tattoo-art.tattoo-phoenix{
+  width:clamp(150px,20vw,270px);
+  height:clamp(300px,39vw,470px);
+  right:2%;
+  top:12%;
+  color:#ff5e8a;
+  transform:rotate(3deg);
+}
+.about-toolbox > .tattoo-art.tattoo-koi{
+  width:clamp(245px,34vw,420px);
+  height:clamp(225px,30vw,340px);
+  right:1%;
+  top:3%;
+  color:#4d63ff;
+  transform:rotate(-4deg);
+}
+.tattoo-art.tattoo-phoenix .tattoo-svg,
+.tattoo-art.tattoo-koi .tattoo-svg{width:100%;height:100%;display:block;overflow:visible}
+.tattoo-art.tattoo-phoenix .tattoo-svg path,
+.tattoo-art.tattoo-koi .tattoo-svg path{stroke:currentColor;fill:none;vector-effect:non-scaling-stroke}
+.about-intro > .tattoo-art.tattoo-phoenix.is-lit,
+.about-toolbox > .tattoo-art.tattoo-koi.is-lit,
+.about-intro > .tattoo-art.tattoo-phoenix:hover,
+.about-toolbox > .tattoo-art.tattoo-koi:hover,
+.about-intro > .tattoo-art.tattoo-phoenix:focus-visible,
+.about-toolbox > .tattoo-art.tattoo-koi:focus-visible{
+  opacity:.88!important;
+  filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 13px currentColor);
+}
+@media(max-width:700px){
+  .about-intro > .tattoo-art.tattoo-phoenix{
+    width:112px;height:235px;right:-9px;top:15%;opacity:.11!important;
+  }
+  .about-toolbox > .tattoo-art.tattoo-koi{
+    width:160px;height:150px;right:-20px;top:3%;opacity:.11!important;
+  }
+  .about-intro > .tattoo-art.tattoo-phoenix.is-lit,
+  .about-toolbox > .tattoo-art.tattoo-koi.is-lit{opacity:.55!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-intro > .tattoo-art.tattoo-phoenix,
+  .about-toolbox > .tattoo-art.tattoo-koi{transition:none!important}
+}
