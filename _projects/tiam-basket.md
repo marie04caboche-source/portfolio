@@ -2,7 +2,7 @@
 layout: project
 title: "TIAM — Identité visuelle & communication sportive"
 category: "SPORT · DESIGN GRAPHIQUE"
-year: "18e & 19e éditions"
+year: ""
 summary: "Deux éditions d’un tournoi de basket à dimension internationale, deux identités visuelles et leurs déclinaisons."
 cover: ""
 featured: true
