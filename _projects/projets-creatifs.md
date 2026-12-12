@@ -1,4 +1,5 @@
 ---
+skills: [visuel]
 title: "Explorations créatives"
 category: "PROJET CRÉATIF"
 year: "2026"
