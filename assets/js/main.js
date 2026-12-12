@@ -490,3 +490,53 @@
     });
   }
 })();
+
+
+// Homepage — filtres de compétences appliqués à la galerie existante.
+(() => {
+  const filters = [...document.querySelectorAll("[data-skill-filter]")];
+  const cards = [...document.querySelectorAll(".project-card[data-skills]")];
+  const status = document.querySelector("[data-project-filter-status]");
+  const reset = document.querySelector("[data-project-filter-reset]");
+  if (!filters.length || !cards.length) return;
+  const labels = {
+    gestion: "GESTION DE PROJET",
+    evenementiel: "ÉVÉNEMENTIEL",
+    communication: "COMMUNICATION",
+    visuel: "CRÉATION VISUELLE"
+  };
+  let activeFilter = null;
+  const render = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const skills = (card.dataset.skills || "").split(/\\s+/).filter(Boolean);
+      const matches = !activeFilter || skills.includes(activeFilter);
+      card.hidden = !matches;
+      card.classList.toggle("is-filtered-match", Boolean(activeFilter && matches));
+      if (matches) visible++;
+    });
+    filters.forEach((button) => {
+      const selected = button.dataset.skillFilter === activeFilter;
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    if (status) status.textContent = activeFilter
+      ? labels[activeFilter] + " · " + visible + (visible > 1 ? " PROJETS" : " PROJET")
+      : "TOUS LES PROJETS · " + visible;
+    if (reset) reset.hidden = !activeFilter;
+  };
+  filters.forEach((button) => button.addEventListener("click", () => {
+    activeFilter = activeFilter === button.dataset.skillFilter ? null : button.dataset.skillFilter;
+    render();
+    if (activeFilter) {
+      document.querySelector("#projets")?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+  }));
+  reset?.addEventListener("click", () => {
+    activeFilter = null;
+    render();
+  });
+  render();
+})();
