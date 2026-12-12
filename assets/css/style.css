@@ -2884,3 +2884,25 @@ body.intro-complete .home-world .hero-title{animation:home-name-reveal .95s cubi
   body.has-intro .home-world .hero-title{opacity:1}
   body.intro-complete .home-world .hero-title{animation:none}
 }
+
+
+/* Accueil — liens de compétences et cohérence des sous-titres projets */
+.skill-strip .skill-link{
+  color:inherit;
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  padding:0 0 3px;
+  transition:color .25s ease,border-color .25s ease,transform .25s ease;
+}
+.skill-strip .skill-link:hover,
+.skill-strip .skill-link:focus-visible{
+  color:var(--blue);
+  border-color:currentColor;
+  transform:translateY(-2px);
+  outline:none;
+}
+.project-meta p{text-transform:uppercase}
+@media(max-width:700px){
+  .skill-strip{row-gap:14px}
+  .skill-strip .skill-link{font-size:8px}
+}
