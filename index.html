@@ -14,7 +14,7 @@ title: Accueil
         
       </div>
     </div>
-    <a class="hero-sticker" href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer" aria-label="Télécharger mon CV"><span>MON<br>CV</span><b>↗</b></a>
+    <a class="hero-sticker" href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer" aria-label="Découvrir mon CV"><span>GET TO<br>KNOW ME</span><b>↗</b></a>
     <div class="hero-marquee"><div class="hero-marquee-track"><div class="hero-marquee-group">IMAGINER <span>✳</span> ORGANISER <span>✳</span> CRÉER <span>✳</span> FAIRE VIVRE <span>✳</span></div><div class="hero-marquee-group" aria-hidden="true">IMAGINER <span>✳</span> ORGANISER <span>✳</span> CRÉER <span>✳</span> FAIRE VIVRE <span>✳</span></div></div></div>
   </section>
 
@@ -32,44 +32,12 @@ title: Accueil
   </section>
 
   <section class="projects section-pad" id="projets">
-    <div class="section-kicker"><span>02 / SÉLECTION</span><span>DU CONCRET, DU CRÉATIF</span></div>
     <div class="projects-heading"><h2 class="reveal">LES PROJETS<span class="heading-dot">.</span></h2><p>Une sélection de projets<br>que j’ai imaginés ou accompagnés.</p></div>
     <div class="project-grid">
       {% assign sorted_projects = site.projects | sort: "year" | reverse %}
       {% for project in sorted_projects %}
       <a class="project-card reveal" href="{{ project.url | relative_url }}">
-        <div class="project-visual visual-{{ forloop.index0 | modulo: 4 }}">
-          {% if project.cover and project.cover != "" %}
-            <img src="{{ project.cover | relative_url }}" alt="{{ project.title | escape }}">
-          {% else %}
-            {% if project.title contains "Faire vivre la résidence" %}
-              <div class="home-crous-art">
-                <div class="home-crous-top"><span>CROUS ORLÉANS</span><span>2025—26</span></div>
-                <div class="home-crous-star">✳</div>
-                <div class="home-crous-title">FAIRE VIVRE<br><em>LA RÉSIDENCE.</em></div>
-                <div class="home-crous-bottom"><span>CULTURE · RENCONTRES</span><span>8 MOIS POUR CRÉER DU LIEN</span></div>
-              </div>
-            {% elsif project.title contains "Média Orléans" %}
-              <div class="home-media-art">
-                <div class="home-media-top"><span>MÉDIA ORLÉANS</span><span>COMMUNICATION</span></div>
-                <div class="home-media-title">L’IMAGE<br><em>PREND LA PAROLE.</em></div>
-                <div class="home-media-arrow" aria-hidden="true">↗</div>
-                <div class="home-media-bottom"><span>DESIGN GRAPHIQUE</span><span>IMAGE · IDÉE · MESSAGE</span></div>
-              </div>
-            {% elsif project.title contains "Assises" %}
-              <div class="home-case-art">
-                <div class="home-case-top"><span>DIJON · JUIN 2026</span><span>27e ÉDITION</span></div>
-                <div class="home-case-title">MOBILISATION<br><em>GÉNÉRALE.</em></div>
-                <div class="home-case-orbit"><span>↗</span></div>
-                <div class="home-case-bottom"><span>TRANSITION ÉNERGÉTIQUE</span><span>3 JOURS · 1 ÉVÉNEMENT</span></div>
-              </div>
-            {% else %}
-              <div class="visual-type"><small>{{ project.category }}</small><strong>{{ project.title }}</strong><span>↗</span></div>
-              <div class="visual-shape"></div>
-            {% endif %}
-          {% endif %}
-          <span class="project-number">0{{ forloop.index }}</span>
-        </div>
+        <div class="project-visual visual-{{ forloop.index0 | modulo: 4 }}" aria-hidden="true"></div>
         <div class="project-meta"><div><h3>{{ project.title }}</h3><p>{{ project.category }}</p></div><span>{{ project.year }}</span></div>
       </a>
       {% endfor %}
@@ -77,24 +45,14 @@ title: Accueil
     <p class="coming-note">D’AUTRES PROJETS ARRIVENT BIENTÔT <span>✳</span></p>
   </section>
 
-  <section class="experience section-pad" id="parcours">
-    <div class="section-kicker"><span>03 / TERRAIN DE JEU</span><span>EXPÉRIENCES</span></div>
-    <h2 class="reveal">DU SENS.<br><em>DU RYTHME.</em><br>DU COLLECTIF.</h2>
-    <div class="timeline">
-      <div><span>2026</span><strong>Dijon Métropole</strong><p>Organisation et communication — Assises Européennes de la Transition Énergétique</p></div>
-      <div><span>2025—26</span><strong>CROUS Orléans</strong><p>Service civique — animation de la vie étudiante et projets culturels</p></div>
-      <div><span>EN COURS</span><strong>MPDC</strong><p>Management de Projet en Design et Communication</p></div>
-    </div>
-  </section>
 
   <section class="contact section-pad" id="contact">
-    <div class="section-kicker"><span>04 / CONTACT</span><span>À VOUS DE JOUER</span></div>
     <p class="eyebrow">UN PROJET, UNE IDÉE, UNE OPPORTUNITÉ ?</p>
     <h2 class="reveal">ON EN<br>PARLE<span> ?</span></h2>
     <div class="contact-bottom">
-      <a href="mailto:TON-EMAIL@EXEMPLE.COM" class="contact-mail">M’ÉCRIRE ↗</a>
-      <div><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#" target="_blank">TÉLÉCHARGER MON CV ↗</a></div>
+      <a href="mailto:marie04caboche@gmail.com" class="contact-mail">M’ÉCRIRE ↗</a>
+      <div><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer">TÉLÉCHARGER MON CV ↗</a></div>
     </div>
-    <footer><span>© MARIE CABOCHE — 2026</span><a href="#top">RETOUR EN HAUT ↑</a><span>FAIT AVEC INTENTION.</span></footer>
+    <footer><span>© MARIE CABOCHE — 2026</span><a href="#top">RETOUR EN HAUT ↑</a></footer>
   </section>
 </main>
