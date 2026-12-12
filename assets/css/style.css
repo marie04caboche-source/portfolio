@@ -2478,3 +2478,10 @@ a.project-card:focus-visible .home-media-art:before{
 }
 
 .tattoo-art[data-tattoo-src]:empty{visibility:hidden}
+
+
+/* Homepage marquee: two identical groups create a seamless infinite loop */
+.hero-marquee{overflow:hidden}
+.hero-marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;will-change:transform}
+.hero-marquee-group{display:flex;align-items:center;flex:none;white-space:nowrap;padding-right:0}
+.hero-marquee-group span{flex:none}
