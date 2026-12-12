@@ -324,3 +324,78 @@
     window.addEventListener("resize", updateSignature);
     updateSignature();
   });
+
+
+/* Homepage: first-visit gateway, pointer atmosphere and scroll-linked composition. */
+(() => {
+  const gateway = document.querySelector("[data-intro-gateway]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (gateway) {
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem("mc-intro-seen") === "1"; } catch (error) {}
+    const closeGateway = (skipped = false) => {
+      if (!gateway.isConnected) return;
+      if (skipped) gateway.classList.add("is-skipped");
+      gateway.classList.add("is-leaving");
+      document.body.classList.remove("has-intro");
+      try { sessionStorage.setItem("mc-intro-seen", "1"); } catch (error) {}
+      window.setTimeout(() => gateway.remove(), skipped ? 120 : 820);
+    };
+    if (alreadySeen || reducedMotion) {
+      gateway.remove();
+    } else {
+      document.body.classList.add("has-intro");
+      const skip = gateway.querySelector("[data-intro-skip]");
+      skip?.addEventListener("click", () => closeGateway(true));
+      window.setTimeout(() => closeGateway(false), 4450);
+    }
+  }
+
+  const hero = document.querySelector(".home-world");
+  if (!hero || reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let pointerFrame = null;
+  hero.addEventListener("pointermove", (event) => {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = requestAnimationFrame(() => {
+      const rect = hero.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      hero.style.setProperty("--pointer-x", x.toFixed(1));
+      hero.style.setProperty("--pointer-y", y.toFixed(1));
+    });
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.setProperty("--pointer-x", "0");
+    hero.style.setProperty("--pointer-y", "0");
+  });
+
+  let scrollFrame = null;
+  const updateScrollDepth = () => {
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(() => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, hero.offsetHeight)));
+      hero.style.setProperty("--scroll-progress", progress.toFixed(3));
+      hero.querySelectorAll(".home-world-orbit,.home-world-disc").forEach((item, index) => {
+        item.style.translate = "0 " + (progress * (index ? 22 : -16)).toFixed(1) + "px";
+      });
+    });
+  };
+  window.addEventListener("scroll", updateScrollDepth, {passive:true});
+  window.addEventListener("resize", updateScrollDepth);
+  updateScrollDepth();
+
+  document.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.setProperty("--card-tilt-x", (y * -2.2).toFixed(2) + "deg");
+      card.style.setProperty("--card-tilt-y", (x * 2.2).toFixed(2) + "deg");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--card-tilt-x", "0deg");
+      card.style.setProperty("--card-tilt-y", "0deg");
+    });
+  });
+})();
