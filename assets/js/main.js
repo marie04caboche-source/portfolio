@@ -509,7 +509,7 @@
   const render = () => {
     let visible = 0;
     cards.forEach((card) => {
-      const skills = (card.dataset.skills || "").split(/\\s+/).filter(Boolean);
+      const skills = (card.dataset.skills || "").split(/\s+/).filter(Boolean);
       const matches = !activeFilter || skills.includes(activeFilter);
       card.hidden = !matches;
       card.classList.toggle("is-filtered-match", Boolean(activeFilter && matches));
