@@ -338,8 +338,9 @@
       if (skipped) gateway.classList.add("is-skipped");
       gateway.classList.add("is-leaving");
       document.body.classList.remove("has-intro");
+      document.body.classList.add("intro-complete");
       try { sessionStorage.setItem("mc-intro-seen", "1"); } catch (error) {}
-      window.setTimeout(() => gateway.remove(), skipped ? 120 : 820);
+      window.setTimeout(() => gateway.remove(), skipped ? 120 : 1150);
     };
     if (alreadySeen || reducedMotion) {
       gateway.remove();
@@ -347,7 +348,7 @@
       document.body.classList.add("has-intro");
       const skip = gateway.querySelector("[data-intro-skip]");
       skip?.addEventListener("click", () => closeGateway(true));
-      window.setTimeout(() => closeGateway(false), 6100);
+      window.setTimeout(() => closeGateway(false), 5700);
     }
   }
 
