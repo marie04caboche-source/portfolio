@@ -1,6 +1,6 @@
 ---
 title: "Explorations créatives"
-category: "Projet créatif"
+category: "PROJET CRÉATIF"
 year: "2026"
 summary: "Une sélection de recherches et de projets mêlant design, communication, culture et expérimentation."
 cover: ""
