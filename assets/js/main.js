@@ -5,10 +5,7 @@
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     }, { threshold: 0.12 });
     items.forEach((item) => observer.observe(item));
@@ -20,6 +17,8 @@
   const activateTattoo = (art) => {
     if (art.dataset.tattooBound === "true") return;
     art.dataset.tattooBound = "true";
+    const svg = art.querySelector("svg");
+    if (svg) svg.classList.add("tattoo-svg");
     art.querySelectorAll(".tattoo-svg path, .tattoo-svg circle").forEach((path, index) => {
       try {
         const length = path.getTotalLength();
@@ -417,10 +416,7 @@
   if ("IntersectionObserver" in window) {
     const homeRevealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          homeRevealObserver.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     }, {threshold:0.14});
     targets.forEach((element) => homeRevealObserver.observe(element));
@@ -433,19 +429,13 @@
   if ("IntersectionObserver" in window) {
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-active");
-          sectionObserver.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-active", entry.isIntersecting);
       });
     }, {threshold:0.16});
     if (contact) sectionObserver.observe(contact);
     const stripObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          stripObserver.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     }, {threshold:0.5});
     if (skillStrip) stripObserver.observe(skillStrip);
