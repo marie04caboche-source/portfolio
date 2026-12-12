@@ -2906,3 +2906,39 @@ body.intro-complete .home-world .hero-title{animation:home-name-reveal .95s cubi
   .skill-strip{row-gap:14px}
   .skill-strip .skill-link{font-size:8px}
 }
+
+
+/* Accueil — navigation par compétences, sans dupliquer les projets */
+.skill-strip .skill-link{
+  appearance:none;
+  border:0;
+  border-bottom:1px solid transparent;
+  background:transparent;
+  color:inherit;
+  padding:0 0 3px;
+  font:inherit;
+  letter-spacing:inherit;
+  cursor:pointer;
+  transition:color .25s ease,border-color .25s ease,transform .25s ease,opacity .25s ease;
+}
+.skill-strip .skill-link:hover,
+.skill-strip .skill-link:focus-visible,
+.skill-strip .skill-link[aria-pressed="true"]{
+  color:var(--blue);
+  border-color:currentColor;
+  transform:translateY(-2px);
+}
+.skill-strip .skill-link:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+.projects-heading{gap:24px}
+.project-filter-feedback{display:flex;align-items:center;gap:18px;padding-bottom:5px}
+.project-filter-feedback p{margin:0;font:10px var(--mono);letter-spacing:.08em;color:#777}
+.project-filter-feedback button{appearance:none;border:0;border-bottom:1px solid var(--ink);background:none;padding:0 0 5px;color:var(--ink);font:10px var(--mono);letter-spacing:.08em;cursor:pointer}
+.project-filter-feedback button:hover{color:var(--blue);border-color:var(--blue)}
+.project-card[hidden]{display:none!important}
+.project-card{scroll-margin-top:100px}
+@media(max-width:700px){
+  .skill-strip{row-gap:14px}
+  .skill-strip .skill-link{font-size:8px}
+  .projects-heading{display:flex;align-items:flex-start;flex-direction:column;gap:22px}
+  .project-filter-feedback{width:100%;justify-content:space-between}
+}
