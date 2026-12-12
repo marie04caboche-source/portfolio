@@ -2735,3 +2735,7 @@ body.has-intro{overflow:hidden}
 @keyframes home-sparkle-drift{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(75deg) scale(1.18)}}
 @media(max-width:700px){.home-world .hero-topline,.home-world .eyebrow,.home-world .hero-title,.home-world .hero-bottom,.home-world .hero-sticker{animation-duration:1s}.home-world-orbit-one,.home-world-orbit-two{animation-duration:26s}.intro:after,.projects:after,.contact:after{opacity:.055}.home-world .reveal,.intro .reveal,.projects .reveal,.contact .reveal{transform:translate3d(0,22px,0);filter:blur(4px);transition-duration:.8s}.project-card:nth-child(even){translate:0 0}}
 @media(prefers-reduced-motion:reduce){.home-world .hero-topline,.home-world .eyebrow,.home-world .hero-title,.home-world .hero-bottom,.home-world .hero-sticker,.home-world-orbit-one,.home-world-orbit-two,.coming-note span{animation:none!important}.home-world .reveal,.intro .reveal,.projects .reveal,.contact .reveal,.skill-strip span,.contact .contact-bottom,.contact footer{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+
+
+/* Accueil — éviter le chevauchement entre le descriptif et l'indication de scroll. La flèche ronde assure déjà l'invitation à défiler. */
+.home-world-scroll{display:none!important}
