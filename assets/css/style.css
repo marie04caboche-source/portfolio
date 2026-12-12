@@ -2962,7 +2962,8 @@ body.intro-complete .home-world .hero-title{animation:home-name-reveal .95s cubi
 .about-hero-band{position:relative;z-index:2}
 .about-signature{background-color:#171717;background-image:radial-gradient(ellipse at 18% 20%,#ffffff0b,transparent 35%),radial-gradient(ellipse at 82% 78%,#ffffff0a,transparent 32%)}
 .about-signature:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");background-size:180px 180px}
-.about-signature>*{position:relative;z-index:1}
+.about-signature>*:not(.signature-caption){position:relative;z-index:1}
+.about-signature .signature-caption{position:absolute;z-index:1}
 .tattoo-art{position:absolute;z-index:0;pointer-events:none;display:block;color:currentColor}
 .tattoo-art svg{display:block;width:100%;height:100%;overflow:visible}
 .tattoo-art .tattoo-svg{stroke:currentColor;fill:none;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
@@ -3029,3 +3030,7 @@ body.intro-complete .home-world .hero-title{animation:home-name-reveal .95s cubi
  .intro-gateway{display:none!important}
  .tattoo-art .tattoo-svg path,.tattoo-art .tattoo-svg circle{stroke-dashoffset:0!important;opacity:1!important}
 }
+
+/* Tattoos: keep the supplied artwork quiet until its path animation is triggered. */
+.tattoo-phoenix-mark{opacity:.15!important}
+.tattoo-koi-mark{opacity:.16!important}
