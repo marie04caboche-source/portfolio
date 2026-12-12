@@ -29,9 +29,7 @@
       } catch (e) {}
     });
     art.addEventListener("pointerenter", () => art.classList.add("is-lit"));
-    art.addEventListener("pointerleave", () => art.classList.remove("is-lit"));
     art.addEventListener("focus", () => art.classList.add("is-lit"));
-    art.addEventListener("blur", () => art.classList.remove("is-lit"));
     if ("IntersectionObserver" in window) {
       const tattooObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
