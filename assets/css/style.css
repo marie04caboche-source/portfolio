@@ -3037,3 +3037,26 @@ body.intro-complete .home-world .hero-title{animation:home-name-reveal .95s cubi
 
 /* No decorative stand-ins behind the uploaded vector files: display only the user's SVG artwork. */
 .about-page .tattoo-art{background:none!important;background-image:none!important}
+
+
+/* TATOUAGES ORIGINAUX — intégration statique, sans animation */
+.about-page .tattoo-art,
+.about-page .tattoo-vector{position:absolute!important;z-index:0!important;pointer-events:none!important;display:block!important;max-width:none;object-fit:contain;animation:none!important;transition:none!important}
+.about-page .tattoo-art .tattoo-svg,
+.about-page .tattoo-art .tattoo-svg path,
+.about-page .tattoo-art .tattoo-svg circle{animation:none!important;transition:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:1!important}
+.about-page .tattoo-art.tattoo-phoenix{width:clamp(170px,22vw,285px);height:clamp(230px,31vw,405px);right:2.5%;top:12%;opacity:.14!important}
+.about-page .tattoo-art.tattoo-koi{width:clamp(225px,30vw,390px);height:clamp(140px,19vw,250px);right:2%;top:5%;opacity:.16!important}
+.about-page .tattoo-scorpion-vector{width:clamp(180px,23vw,300px);height:clamp(300px,38vw,490px);right:3.5%;top:7%;opacity:.17;filter:invert(1)}
+.about-page .tattoo-sunmoon-vector{width:clamp(185px,24vw,310px);height:clamp(400px,48vw,620px);left:2.5%;top:13%;opacity:.14;filter:invert(1)}
+.about-page .about-intro,.about-page .about-method,.about-page .about-toolbox,.about-page .about-path{position:relative;isolation:isolate;overflow:hidden}
+.about-page .about-intro>*:not(.tattoo-art),
+.about-page .about-method>*:not(.tattoo-art):not(.tattoo-vector),
+.about-page .about-toolbox>*:not(.tattoo-art),
+.about-page .about-path>*:not(.tattoo-vector){position:relative;z-index:1}
+@media(max-width:700px){
+ .about-page .tattoo-art.tattoo-phoenix{width:125px;height:175px;right:-8px;top:15%;opacity:.12!important}
+ .about-page .tattoo-art.tattoo-koi{width:155px;height:105px;right:-10px;top:4%;opacity:.13!important}
+ .about-page .tattoo-scorpion-vector{width:118px;height:205px;right:-9px;top:7%;opacity:.13}
+ .about-page .tattoo-sunmoon-vector{width:120px;height:275px;left:-15px;top:12%;opacity:.11}
+}
