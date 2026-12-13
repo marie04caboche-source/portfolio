@@ -13,32 +13,7 @@
     items.forEach((item) => item.classList.add("is-visible"));
   }
 
-  // Load the supplied vector tattoos and reveal their paths on hover/focus.
-  const activateTattoo = (art) => {
-    if (art.dataset.tattooBound === "true") return;
-    art.dataset.tattooBound = "true";
-    const svg = art.querySelector("svg");
-    if (svg) svg.classList.add("tattoo-svg");
-    art.querySelectorAll(".tattoo-svg path, .tattoo-svg circle").forEach((path, index) => {
-      try {
-        const length = path.getTotalLength();
-        path.style.setProperty("--path-length", length);
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = length;
-        path.style.transitionDelay = ((index % 9) * 0.035) + "s";
-      } catch (e) {}
-    });
-    art.addEventListener("pointerenter", () => art.classList.add("is-lit"));
-    art.addEventListener("focus", () => art.classList.add("is-lit"));
-    if ("IntersectionObserver" in window) {
-      const tattooObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle("is-lit", entry.isIntersecting);
-        });
-      }, { threshold: 0.28 });
-      tattooObserver.observe(art);
-    }
-  };
+  // Load the user's original tattoo vectors as static background artwork.
   const loadVectorTattoo = async (art) => {
     const response = await fetch(art.dataset.tattooSrc);
     if (!response.ok) throw new Error("Tattoo vector could not be loaded");
@@ -47,13 +22,15 @@
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     const compressed = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
     art.innerHTML = await new Response(compressed).text();
-    activateTattoo(art);
+    const svg = art.querySelector("svg");
+    if (svg) {
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.setAttribute("aria-hidden", "true");
+    }
   };
   document.querySelectorAll(".tattoo-art").forEach((art) => {
     if (art.dataset.tattooSrc) {
       loadVectorTattoo(art).catch(() => art.classList.add("tattoo-load-failed"));
-    } else {
-      activateTattoo(art);
     }
   });
 
