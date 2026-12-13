@@ -13,27 +13,6 @@
     items.forEach((item) => item.classList.add("is-visible"));
   }
 
-  // Load the user's original tattoo vectors as static background artwork.
-  const loadVectorTattoo = async (art) => {
-    const response = await fetch(art.dataset.tattooSrc);
-    if (!response.ok) throw new Error("Tattoo vector could not be loaded");
-    const encoded = (await response.text()).trim();
-    const binary = atob(encoded);
-    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-    const compressed = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-    art.innerHTML = await new Response(compressed).text();
-    const svg = art.querySelector("svg");
-    if (svg) {
-      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-      svg.setAttribute("aria-hidden", "true");
-    }
-  };
-  document.querySelectorAll(".tattoo-art").forEach((art) => {
-    if (art.dataset.tattooSrc) {
-      loadVectorTattoo(art).catch(() => art.classList.add("tattoo-load-failed"));
-    }
-  });
-
   // Assises universe: subtle image depth on pointer devices, disabled on touch/reduced motion.
   const assisesHero = document.querySelector(".assises-hero");
   const assisesImage = document.querySelector(".assises-hero-image");
