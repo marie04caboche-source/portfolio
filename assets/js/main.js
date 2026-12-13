@@ -514,8 +514,8 @@
     document.addEventListener("pointermove", (event) => {
       if (lensFrame) cancelAnimationFrame(lensFrame);
       lensFrame = requestAnimationFrame(() => {
-        lens.style.setProperty("--lens-x", (event.clientX - 37) + "px");
-        lens.style.setProperty("--lens-y", (event.clientY - 37) + "px");
+        lens.style.setProperty("--lens-x", event.clientX + "px");
+        lens.style.setProperty("--lens-y", event.clientY + "px");
       });
     }, {passive:true});
     document.addEventListener("pointerover", (event) => {
@@ -530,20 +530,23 @@
   if (title && !title.dataset.glyphsReady) {
     const wrapText = (node) => {
       const text = node.textContent || "";
-      node.textContent = "";
+      const wrapper = document.createElement("span");
+      wrapper.className = "hero-line-glyphs";
       [...text].forEach((character) => {
         const letter = document.createElement("span");
         letter.className = "hero-letter";
         letter.textContent = character;
         letter.setAttribute("aria-hidden","true");
-        node.appendChild(letter);
+        wrapper.appendChild(letter);
       });
+      node.replaceWith(wrapper);
     };
     title.setAttribute("aria-label","MARIE CABOCHE");
     const firstLine = [...title.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
     if (firstLine) wrapText(firstLine);
-    const secondLine = title.querySelector("span");
-    if (secondLine) wrapText(secondLine);
+    const secondLine = title.querySelector(":scope > span");
+    const secondText = secondLine?.firstChild;
+    if (secondText && secondText.nodeType === Node.TEXT_NODE) wrapText(secondText);
     title.dataset.glyphsReady = "true";
   }
 
