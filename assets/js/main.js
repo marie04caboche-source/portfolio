@@ -499,3 +499,131 @@
   });
   render();
 })();
+
+
+/* Homepage — glass lens, tactile glass objects, letter response and scroll continuity. */
+(() => {
+  const home = document.querySelector(".home-world");
+  if (!home) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const lens = document.querySelector(".cursor-lens");
+  if (finePointer && !reduced && lens) {
+    document.body.classList.add("home-cursor-active");
+    let lensFrame = null;
+    document.addEventListener("pointermove", (event) => {
+      if (lensFrame) cancelAnimationFrame(lensFrame);
+      lensFrame = requestAnimationFrame(() => {
+        lens.style.setProperty("--lens-x", (event.clientX - 37) + "px");
+        lens.style.setProperty("--lens-y", (event.clientY - 37) + "px");
+      });
+    }, {passive:true});
+    document.addEventListener("pointerover", (event) => {
+      lens.classList.toggle("is-over-control", Boolean(event.target.closest("a,button,[role=button]")));
+    });
+    document.addEventListener("pointerleave", () => { lens.style.opacity = "0"; });
+    document.addEventListener("pointerenter", () => { lens.style.opacity = ""; });
+  }
+
+  // Break the existing name into individually responsive glyphs without changing its text.
+  const title = home.querySelector(".hero-title");
+  if (title && !title.dataset.glyphsReady) {
+    const wrapText = (node) => {
+      const text = node.textContent || "";
+      node.textContent = "";
+      [...text].forEach((character) => {
+        const letter = document.createElement("span");
+        letter.className = "hero-letter";
+        letter.textContent = character;
+        letter.setAttribute("aria-hidden","true");
+        node.appendChild(letter);
+      });
+    };
+    title.setAttribute("aria-label","MARIE CABOCHE");
+    const firstLine = [...title.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    if (firstLine) wrapText(firstLine);
+    const secondLine = title.querySelector("span");
+    if (secondLine) wrapText(secondLine);
+    title.dataset.glyphsReady = "true";
+  }
+
+  if (finePointer && !reduced && title) {
+    title.addEventListener("pointermove", (event) => {
+      const letters = [...title.querySelectorAll(".hero-letter")];
+      letters.forEach((letter) => {
+        const rect = letter.getBoundingClientRect();
+        const dx = event.clientX - (rect.left + rect.width/2);
+        const dy = event.clientY - (rect.top + rect.height/2);
+        const distance = Math.hypot(dx,dy);
+        const influence = Math.max(0,1-distance/190);
+        letter.style.setProperty("--letter-x",(-dx*influence*.075).toFixed(1)+"px");
+        letter.style.setProperty("--letter-y",(-dy*influence*.09).toFixed(1)+"px");
+        letter.style.setProperty("--letter-r",(dx*influence*.018).toFixed(2)+"deg");
+        letter.classList.toggle("is-near",influence>.12);
+      });
+    });
+    title.addEventListener("pointerleave", () => {
+      title.querySelectorAll(".hero-letter").forEach((letter) => {
+        letter.style.setProperty("--letter-x","0px");
+        letter.style.setProperty("--letter-y","0px");
+        letter.style.setProperty("--letter-r","0deg");
+        letter.classList.remove("is-near");
+      });
+    });
+  }
+
+  const objects = [...home.querySelectorAll("[data-glass-object]")];
+  objects.forEach((object,index) => {
+    object.addEventListener("click", () => {
+      if (object.dataset.wasDragged === "true") { object.dataset.wasDragged = "false"; return; }
+      object.classList.toggle("is-morphed");
+      object.classList.toggle("is-manipulated");
+      home.style.setProperty("--glass-shift",String((index+1)*18)+"deg");
+    });
+    if (!finePointer || reduced) return;
+    let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
+    object.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      dragging = true;
+      object.setPointerCapture(event.pointerId);
+      startX = event.clientX; startY = event.clientY;
+      baseX = Number(object.dataset.dragX || 0); baseY = Number(object.dataset.dragY || 0);
+      object.classList.add("is-dragging");
+      object.dataset.wasDragged = "false";
+    });
+    object.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const dx = event.clientX-startX, dy = event.clientY-startY;
+      if (Math.abs(dx)+Math.abs(dy)>5) object.dataset.wasDragged = "true";
+      const x = Math.max(-150,Math.min(150,baseX+dx));
+      const y = Math.max(-110,Math.min(110,baseY+dy));
+      object.dataset.dragX = String(x); object.dataset.dragY = String(y);
+      object.style.translate = x+"px "+y+"px";
+    });
+    const stopDrag = () => { dragging=false; object.classList.remove("is-dragging"); };
+    object.addEventListener("pointerup",stopDrag);
+    object.addEventListener("pointercancel",stopDrag);
+    object.addEventListener("lostpointercapture",stopDrag);
+  });
+
+  // The same light follows the pointer through each section; its glass volume evolves with scroll.
+  const sections = [...document.querySelectorAll("main > .intro,main > .projects,main > .contact")];
+  let frame = null;
+  const updateWorld = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const total = Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+      const progress = Math.max(0,Math.min(1,window.scrollY/total));
+      document.documentElement.style.setProperty("--portfolio-progress",progress.toFixed(3));
+      sections.forEach((section,index) => {
+        const rect = section.getBoundingClientRect();
+        const local = Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(rect.height+window.innerHeight)));
+        section.style.setProperty("--section-scroll",local.toFixed(3));
+        section.style.setProperty("--section-phase",(progress*360+index*85).toFixed(1)+"deg");
+      });
+    });
+  };
+  window.addEventListener("scroll",updateWorld,{passive:true});
+  window.addEventListener("resize",updateWorld);
+  updateWorld();
+})();
