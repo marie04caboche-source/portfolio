@@ -609,3 +609,37 @@
   window.addEventListener("resize",updateWorld);
   updateWorld();
 })();
+
+
+/* Homepage — activate each glass threshold as the visitor enters a new world. */
+(() => {
+  const thresholds = [...document.querySelectorAll("[data-world-transition]")];
+  if (!thresholds.length) return;
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-active", entry.isIntersecting);
+      });
+    }, {threshold:0.18,rootMargin:"-8% 0px -8% 0px"});
+    thresholds.forEach((threshold) => observer.observe(threshold));
+  } else {
+    thresholds.forEach((threshold) => threshold.classList.add("is-active"));
+  }
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    thresholds.forEach((threshold) => {
+      let frame = null;
+      threshold.addEventListener("pointermove", (event) => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const rect = threshold.getBoundingClientRect();
+          threshold.style.setProperty("--threshold-x", ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + "%");
+          threshold.style.setProperty("--threshold-y", ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + "%");
+        });
+      });
+      threshold.addEventListener("pointerleave", () => {
+        threshold.style.setProperty("--threshold-x","50%");
+        threshold.style.setProperty("--threshold-y","50%");
+      });
+    });
+  }
+})();
