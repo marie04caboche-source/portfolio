@@ -3111,3 +3111,31 @@ body.home-cursor-active .cursor-dot{opacity:0}
 .home-world .hero-title .hero-line-glyphs{color:var(--ink)}
 .home-world .hero-title .hero-letter{color:inherit!important}
 .home-world .hero-title .hero-letter:hover{color:var(--pink)!important;text-shadow:0 10px 24px #ff5e8a55}
+
+
+/* Tatouages personnels — fichiers SVG originaux, posés en arrière-plan sans animation. */
+.about-page .tattoo-vector{
+  position:absolute!important;
+  z-index:0!important;
+  display:block!important;
+  height:auto;
+  object-fit:contain;
+  pointer-events:none!important;
+  user-select:none;
+  animation:none!important;
+  transition:none!important;
+}
+.about-page .tattoo-phoenix-vector{width:clamp(170px,22vw,285px);max-height:78%;right:2.5%;top:12%;opacity:.14}
+.about-page .tattoo-koi-vector{width:clamp(225px,30vw,390px);max-height:62%;right:2%;top:5%;opacity:.16}
+.about-page .tattoo-scorpion-vector{width:clamp(180px,23vw,300px);max-height:84%;right:3.5%;top:7%;opacity:.17}
+.about-page .tattoo-sunmoon-vector{width:clamp(185px,24vw,310px);max-height:82%;left:2.5%;top:13%;opacity:.14}
+.about-page .about-intro>*:not(.tattoo-vector),
+.about-page .about-method>*:not(.tattoo-vector),
+.about-page .about-toolbox>*:not(.tattoo-vector),
+.about-page .about-path>*:not(.tattoo-vector){position:relative;z-index:1}
+@media(max-width:700px){
+  .about-page .tattoo-phoenix-vector{width:125px;max-height:62%;right:-8px;top:15%;opacity:.12}
+  .about-page .tattoo-koi-vector{width:155px;max-height:48%;right:-10px;top:4%;opacity:.13}
+  .about-page .tattoo-scorpion-vector{width:118px;max-height:70%;right:-9px;top:7%;opacity:.13}
+  .about-page .tattoo-sunmoon-vector{width:120px;max-height:68%;left:-15px;top:12%;opacity:.11}
+}
