@@ -3106,3 +3106,8 @@ body.home-cursor-active .cursor-dot{opacity:0}
 .project-card:hover .project-visual:before{opacity:1}
 @media(max-width:700px){.home-glass-object-one{right:3%;top:20%;opacity:.72}.home-glass-object-two{left:1%;bottom:12%;opacity:.65}.home-glass-object-three{right:24%;bottom:9%;opacity:.62}.home-world .hero-title{font-size:clamp(70px,17vw,135px)}.cursor-lens{display:none}.home-world:after{display:none}.intro:after,.projects:after,.contact:after{opacity:.3;filter:blur(1px)}}
 @media(prefers-reduced-motion:reduce){.cursor-lens{display:none}.home-glass-object,.home-glass-thread,.home-world .hero-title .hero-letter{transition:none!important}}
+
+/* Preserve the approved two-tone name treatment; hover adds light, not a new palette. */
+.home-world .hero-title .hero-line-glyphs{color:var(--ink)}
+.home-world .hero-title .hero-letter{color:inherit!important}
+.home-world .hero-title .hero-letter:hover{color:var(--pink)!important;text-shadow:0 10px 24px #ff5e8a55}
