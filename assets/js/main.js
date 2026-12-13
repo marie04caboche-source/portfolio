@@ -302,18 +302,15 @@
   const gateway = document.querySelector("[data-intro-gateway]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (gateway) {
-    let alreadySeen = false;
-    try { alreadySeen = sessionStorage.getItem("mc-intro-seen-v2") === "1"; } catch (error) {}
     const closeGateway = (skipped = false) => {
       if (!gateway.isConnected) return;
       if (skipped) gateway.classList.add("is-skipped");
       gateway.classList.add("is-leaving");
       document.body.classList.remove("has-intro");
       document.body.classList.add("intro-complete");
-      try { sessionStorage.setItem("mc-intro-seen-v2", "1"); } catch (error) {}
       window.setTimeout(() => gateway.remove(), skipped ? 120 : 1150);
     };
-    if (alreadySeen || reducedMotion) {
+    if (reducedMotion) {
       gateway.remove();
     } else {
       document.body.classList.add("has-intro");
