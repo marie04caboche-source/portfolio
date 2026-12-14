@@ -151,3 +151,12 @@
  .prism-lightfield i,.prism-body,.prism-shell-back,.prism-shell-top,.prism-shell-fold,.prism-shell-front,.prism-geometry,.prism-flare,.orbit-one,.orbit-two,.orbit-three,.home-world.prism-hero .hero-title,.prism-scroll i:after{animation:none!important}
  .prism-stage,.prism-handle,.prism-transform,.prism-enter{transition:none!important}
 }
+
+
+/* Existing homepage discovery controls remain functional; non-matches recede, never vanish. */
+.project-card{transition:opacity .55s ease,filter .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.project-card.is-filtered-back{opacity:.28;filter:saturate(.45) blur(.35px);transform:scale(.965)}
+.project-card.is-filtered-match{opacity:1;filter:none;transform:translateY(-7px) scale(1.015);z-index:2}
+.project-filter-feedback [data-project-filter-reset]{border:0;background:transparent;color:inherit;font:9px var(--mono);letter-spacing:.1em;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.project-filter-feedback [data-project-filter-reset][hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none!important}}
