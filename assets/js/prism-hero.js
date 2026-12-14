@@ -1,34 +1,5 @@
-/* Hero interactions: one pointer-driven response, no particle loop or competing RAF animations. */
+/* Homepage has no pointer-driven hero effects while its static art direction is being set. */
 (() => {
- const hero=document.querySelector(".prism-hero"); if(!hero)return;
- const composition=hero.querySelector(".prism-composition");
- const title=hero.querySelector(".hero-title");
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const fine=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
- if(fine&&!reduced){
-   let frame=0,lastX=.5,lastY=.5;
-   hero.addEventListener("pointermove",e=>{
-     lastX=e.clientX/window.innerWidth;lastY=e.clientY/window.innerHeight;
-     if(frame)return;
-     frame=requestAnimationFrame(()=>{
-       hero.style.setProperty("--px",(lastX-.5).toFixed(3));
-       hero.style.setProperty("--py",(lastY-.5).toFixed(3));
-       frame=0;
-     });
-   },{passive:true});
-   hero.addEventListener("pointerleave",()=>{
-     hero.style.setProperty("--px","0");hero.style.setProperty("--py","0");
-     composition?.classList.remove("is-hovered");
-   });
- }
- if(composition){
-   composition.addEventListener("pointerenter",()=>composition.classList.add("is-hovered"));
-   composition.addEventListener("pointerleave",()=>composition.classList.remove("is-hovered"));
- }
- if(title){
-   title.addEventListener("pointerenter",()=>hero.classList.add("title-is-hovered"));
-   title.addEventListener("pointerleave",()=>hero.classList.remove("title-is-hovered"));
- }
  const filters=[...document.querySelectorAll("[data-skill-filter]")];
  const cards=[...document.querySelectorAll(".project-card[data-skills]")];
  const status=document.querySelector("[data-project-filter-status]");
