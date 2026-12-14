@@ -103,4 +103,43 @@
       document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(frame);else{last=0;frame=requestAnimationFrame(draw)}});
     }
   }
+
+  // Preserve the homepage skill filters: matching projects come forward, others remain visible.
+  const filters=[...document.querySelectorAll("[data-skill-filter]")];
+  const cards=[...document.querySelectorAll(".project-card[data-skills]")];
+  const status=document.querySelector("[data-project-filter-status]");
+  const reset=document.querySelector("[data-project-filter-reset]");
+  const labels={gestion:"GESTION DE PROJET",evenementiel:"ÉVÉNEMENTIEL",communication:"COMMUNICATION",visuel:"CRÉATION VISUELLE"};
+  let activeFilter=null;
+  const renderFilters=()=>{
+    let count=0;
+    cards.forEach(card=>{
+      const skills=(card.dataset.skills||"").split(/\\s+/);
+      const matches=!activeFilter||skills.includes(activeFilter);
+      card.hidden=false;
+      card.classList.toggle("is-filtered-match",Boolean(activeFilter&&matches));
+      card.classList.toggle("is-filtered-back",Boolean(activeFilter&&!matches));
+      if(matches)count++;
+    });
+    filters.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.skillFilter===activeFilter)));
+    if(status)status.textContent=activeFilter?labels[activeFilter]+" · "+count+(count===1?" PROJET":" PROJETS"):"TOUS LES PROJETS · "+count;
+    if(reset)reset.hidden=!activeFilter;
+  };
+  filters.forEach(button=>button.addEventListener("click",()=>{
+    activeFilter=activeFilter===button.dataset.skillFilter?null:button.dataset.skillFilter;
+    renderFilters();
+    if(activeFilter)document.querySelector("#projets")?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  }));
+  reset?.addEventListener("click",()=>{activeFilter=null;renderFilters()});
+  renderFilters();
+
+  // Transition chambers respond as the visitor enters each one.
+  const chambers=[...document.querySelectorAll("[data-world-transition]")];
+  if("IntersectionObserver" in window&&chambers.length){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>entry.target.classList.toggle("is-active",entry.isIntersecting));
+    },{threshold:.18,rootMargin:"-8% 0px -8% 0px"});
+    chambers.forEach(chamber=>observer.observe(chamber));
+  }
+
 })();
