@@ -516,66 +516,83 @@
     title.dataset.glyphsReady = "true";
   }
 
-  if (finePointer && !reduced && title) {
-    title.addEventListener("pointermove", (event) => {
-      const letters = [...title.querySelectorAll(".hero-letter")];
+  // Hover field: the pointer bends the liquid scene, wakes nearby glass and displaces glyphs.
+  if (finePointer) {
+    let hoverFrame = 0;
+    const ribbons = [...home.querySelectorAll(".liquid-ribbon, .liquid-thread, .liquid-highlight")];
+    const glassObjects = [...home.querySelectorAll(".home-glass-object")];
+    const letters = title ? [...title.querySelectorAll(".hero-letter")] : [];
+    const resetHover = () => {
+      home.classList.remove("is-hovering");
+      home.style.setProperty("--hero-pointer-x","50%");
+      home.style.setProperty("--hero-pointer-y","48%");
+      home.style.setProperty("--hero-pull-x","0px");
+      home.style.setProperty("--hero-pull-y","0px");
+      ribbons.forEach((path) => { path.style.transform=""; path.style.strokeWidth=""; });
       letters.forEach((letter) => {
-        const rect = letter.getBoundingClientRect();
-        const dx = event.clientX - (rect.left + rect.width/2);
-        const dy = event.clientY - (rect.top + rect.height/2);
-        const distance = Math.hypot(dx,dy);
-        const influence = Math.max(0,1-distance/190);
-        letter.style.setProperty("--letter-x",(-dx*influence*.075).toFixed(1)+"px");
-        letter.style.setProperty("--letter-y",(-dy*influence*.09).toFixed(1)+"px");
-        letter.style.setProperty("--letter-r",(dx*influence*.018).toFixed(2)+"deg");
-        letter.classList.toggle("is-near",influence>.12);
-      });
-    });
-    title.addEventListener("pointerleave", () => {
-      title.querySelectorAll(".hero-letter").forEach((letter) => {
         letter.style.setProperty("--letter-x","0px");
         letter.style.setProperty("--letter-y","0px");
         letter.style.setProperty("--letter-r","0deg");
         letter.classList.remove("is-near");
       });
-    });
-  }
-
-  // Pointer magnetism: the material follows the visitor and nearby objects wake up.
-  if (finePointer && !reduced) {
-    let materialFrame = null;
+      glassObjects.forEach((object) => {
+        object.style.setProperty("--wake-x","0px");
+        object.style.setProperty("--wake-y","0px");
+        object.classList.remove("is-awake");
+      });
+    };
     home.addEventListener("pointermove", (event) => {
-      if (materialFrame) cancelAnimationFrame(materialFrame);
-      materialFrame = requestAnimationFrame(() => {
-        const rect = home.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width;
-        const py = (event.clientY - rect.top) / rect.height;
-        home.style.setProperty("--hero-pull-x", ((px - .5) * -34).toFixed(1) + "px");
-        home.style.setProperty("--hero-pull-y", ((py - .5) * -26).toFixed(1) + "px");
-        const ribbons = home.querySelector(".hero-material-svg-back");
-        if (ribbons) ribbons.style.transform = "translate3d(" + ((px-.5)*18).toFixed(1) + "px," + ((py-.5)*14).toFixed(1) + "px,0) rotate(" + ((px-.5)*1.8).toFixed(2) + "deg) scale(1.015)";
-        home.querySelectorAll(".home-glass-object").forEach((object) => {
-          const box = object.getBoundingClientRect();
-          const dx = event.clientX-(box.left+box.width/2);
-          const dy = event.clientY-(box.top+box.height/2);
-          const pull = Math.max(0,1-Math.hypot(dx,dy)/260);
-          const x = Number(object.dataset.dragX||0)+(-dx*pull*.14);
-          const y = Number(object.dataset.dragY||0)+(-dy*pull*.14);
-          object.style.translate = x+"px "+y+"px";
-          object.classList.toggle("is-awake",pull>.08);
+      if (hoverFrame) cancelAnimationFrame(hoverFrame);
+      hoverFrame = requestAnimationFrame(() => {
+        const bounds = home.getBoundingClientRect();
+        const px = Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width));
+        const py = Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height));
+        home.classList.add("is-hovering");
+        home.style.setProperty("--hero-pointer-x",(px*100).toFixed(2)+"%");
+        home.style.setProperty("--hero-pointer-y",(py*100).toFixed(2)+"%");
+        home.style.setProperty("--hero-pull-x",((px-.5)*-52).toFixed(1)+"px");
+        home.style.setProperty("--hero-pull-y",((py-.5)*-38).toFixed(1)+"px");
+
+        // Each liquid strand bends in a different direction around the pointer.
+        ribbons.forEach((path,index) => {
+          const rect=path.getBoundingClientRect();
+          const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+          const dx=event.clientX-cx, dy=event.clientY-cy;
+          const influence=Math.max(0,1-Math.hypot(dx,dy)/650);
+          const direction=index%2===0?1:-1;
+          const x=(-dx*influence*.055*direction).toFixed(1);
+          const y=(-dy*influence*.075*direction).toFixed(1);
+          const rotate=(dx*influence*.006*direction).toFixed(2);
+          path.style.transform="translate3d("+x+"px,"+y+"px,0) rotate("+rotate+"deg) scaleY("+(1+influence*.075)+")";
+          if(path.classList.contains("liquid-ribbon")) path.style.strokeWidth=(index===0?112: index===1?58:38)+influence*28;
+        });
+
+        // The name reacts letter by letter, like a flexible typographic surface.
+        letters.forEach((letter) => {
+          const rect=letter.getBoundingClientRect();
+          const dx=event.clientX-(rect.left+rect.width/2);
+          const dy=event.clientY-(rect.top+rect.height/2);
+          const influence=Math.max(0,1-Math.hypot(dx,dy)/230);
+          letter.style.setProperty("--letter-x",(-dx*influence*.19).toFixed(1)+"px");
+          letter.style.setProperty("--letter-y",(-dy*influence*.24- influence*13).toFixed(1)+"px");
+          letter.style.setProperty("--letter-r",(dx*influence*.045).toFixed(2)+"deg");
+          letter.classList.toggle("is-near",influence>.08);
+        });
+
+        // Nearby glass volumes swell, tilt and emit a visible refraction halo.
+        glassObjects.forEach((object) => {
+          const rect=object.getBoundingClientRect();
+          const dx=event.clientX-(rect.left+rect.width/2);
+          const dy=event.clientY-(rect.top+rect.height/2);
+          const influence=Math.max(0,1-Math.hypot(dx,dy)/380);
+          object.style.setProperty("--wake-x",(-dx*influence*.12).toFixed(1)+"px");
+          object.style.setProperty("--wake-y",(-dy*influence*.12).toFixed(1)+"px");
+          object.style.setProperty("--wake-strength",influence.toFixed(2));
+          object.classList.toggle("is-awake",influence>.04);
         });
       });
     },{passive:true});
-    home.addEventListener("pointerleave",()=>{
-      home.style.setProperty("--hero-pull-x","0px");
-      home.style.setProperty("--hero-pull-y","0px");
-      const ribbons=home.querySelector(".hero-material-svg-back");
-      if(ribbons) ribbons.style.transform="";
-      home.querySelectorAll(".home-glass-object").forEach(object=>{
-        object.style.translate=(Number(object.dataset.dragX||0))+"px "+(Number(object.dataset.dragY||0))+"px";
-        object.classList.remove("is-awake");
-      });
-    });
+    home.addEventListener("pointerleave",resetHover);
   }
 
   const objects = [...home.querySelectorAll("[data-glass-object]")];
