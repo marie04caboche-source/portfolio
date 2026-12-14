@@ -467,38 +467,20 @@
 })();
 
 
-/* Homepage — glass lens, tactile glass objects, letter response and scroll continuity. */
+/* Homepage — one sculptural object, one deliberate interaction. */
 (() => {
-  const home = document.querySelector(".home-world");
-  if (!home) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".home-world");
+  if (!hero) return;
+  const title = hero.querySelector(".hero-title");
+  const sculpture = hero.querySelector(".sculpture-volume");
+  const handle = hero.querySelector(".sculpture-handle");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const lens = document.querySelector(".cursor-lens");
-  if (finePointer && !reduced && lens) {
-    document.body.classList.add("home-cursor-active");
-    let lensFrame = null;
-    document.addEventListener("pointermove", (event) => {
-      if (lensFrame) cancelAnimationFrame(lensFrame);
-      lensFrame = requestAnimationFrame(() => {
-        lens.style.setProperty("--lens-x", event.clientX + "px");
-        lens.style.setProperty("--lens-y", event.clientY + "px");
-      });
-    }, {passive:true});
-    document.addEventListener("pointerover", (event) => {
-      lens.classList.toggle("is-over-control", Boolean(event.target.closest("a,button,[role=button]")));
-    });
-    document.addEventListener("pointerleave", () => { lens.style.opacity = "0"; });
-    document.addEventListener("pointerenter", () => { lens.style.opacity = ""; });
-  }
-
-  // Break the existing name into individually responsive glyphs without changing its text.
-  const title = home.querySelector(".hero-title");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (title && !title.dataset.glyphsReady) {
-    const wrapText = (node) => {
-      const text = node.textContent || "";
+    const wrap = (node) => {
       const wrapper = document.createElement("span");
       wrapper.className = "hero-line-glyphs";
-      [...text].forEach((character) => {
+      [...node.textContent].forEach((character) => {
         const letter = document.createElement("span");
         letter.className = "hero-letter";
         letter.textContent = character;
@@ -507,149 +489,56 @@
       });
       node.replaceWith(wrapper);
     };
+    const first = [...title.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    if (first) wrap(first);
+    const second = title.querySelector(":scope > span");
+    if (second?.firstChild?.nodeType === Node.TEXT_NODE) wrap(second.firstChild);
     title.setAttribute("aria-label","MARIE CABOCHE");
-    const firstLine = [...title.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-    if (firstLine) wrapText(firstLine);
-    const secondLine = title.querySelector(":scope > span");
-    const secondText = secondLine?.firstChild;
-    if (secondText && secondText.nodeType === Node.TEXT_NODE) wrapText(secondText);
     title.dataset.glyphsReady = "true";
   }
-
-  // Hover field: the pointer bends the liquid scene, wakes nearby glass and displaces glyphs.
-  if (finePointer) {
-    let hoverFrame = 0;
-    const ribbons = [...home.querySelectorAll(".liquid-ribbon, .liquid-thread, .liquid-highlight")];
-    const glassObjects = [...home.querySelectorAll(".home-glass-object")];
-    const letters = title ? [...title.querySelectorAll(".hero-letter")] : [];
-    const resetHover = () => {
-      home.classList.remove("is-hovering");
-      home.style.setProperty("--hero-pointer-x","50%");
-      home.style.setProperty("--hero-pointer-y","48%");
-      home.style.setProperty("--hero-pull-x","0px");
-      home.style.setProperty("--hero-pull-y","0px");
-      ribbons.forEach((path) => { path.style.transform=""; path.style.strokeWidth=""; });
-      letters.forEach((letter) => {
-        letter.style.setProperty("--letter-x","0px");
-        letter.style.setProperty("--letter-y","0px");
-        letter.style.setProperty("--letter-r","0deg");
-        letter.classList.remove("is-near");
+  if (finePointer && !reduced) {
+    let frame = 0;
+    hero.addEventListener("pointermove", (event) => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        hero.style.setProperty("--pointer-x", (x * 18).toFixed(2) + "px");
+        hero.style.setProperty("--pointer-y", (y * 14).toFixed(2) + "px");
+        const bounds = sculpture?.getBoundingClientRect();
+        if (bounds) {
+          const dx = event.clientX - (bounds.left + bounds.width/2);
+          const dy = event.clientY - (bounds.top + bounds.height/2);
+          const proximity = Math.max(0,1-Math.hypot(dx,dy)/520);
+          hero.style.setProperty("--sculpture-tilt", (x * -5 * proximity).toFixed(2) + "deg");
+          hero.style.setProperty("--sculpture-pull", (proximity * 1.035).toFixed(3));
+          hero.classList.toggle("sculpture-near", proximity > .08);
+        }
       });
-      glassObjects.forEach((object) => {
-        object.style.setProperty("--wake-x","0px");
-        object.style.setProperty("--wake-y","0px");
-        object.classList.remove("is-awake");
-      });
-    };
-    home.addEventListener("pointermove", (event) => {
-      if (hoverFrame) cancelAnimationFrame(hoverFrame);
-      hoverFrame = requestAnimationFrame(() => {
-        const bounds = home.getBoundingClientRect();
-        const px = Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width));
-        const py = Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height));
-        home.classList.add("is-hovering");
-        home.style.setProperty("--hero-pointer-x",(px*100).toFixed(2)+"%");
-        home.style.setProperty("--hero-pointer-y",(py*100).toFixed(2)+"%");
-        home.style.setProperty("--hero-pull-x",((px-.5)*-52).toFixed(1)+"px");
-        home.style.setProperty("--hero-pull-y",((py-.5)*-38).toFixed(1)+"px");
-
-        // Each liquid strand bends in a different direction around the pointer.
-        ribbons.forEach((path,index) => {
-          const rect=path.getBoundingClientRect();
-          const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
-          const dx=event.clientX-cx, dy=event.clientY-cy;
-          const influence=Math.max(0,1-Math.hypot(dx,dy)/650);
-          const direction=index%2===0?1:-1;
-          const x=(-dx*influence*.055*direction).toFixed(1);
-          const y=(-dy*influence*.075*direction).toFixed(1);
-          const rotate=(dx*influence*.006*direction).toFixed(2);
-          path.style.transform="translate3d("+x+"px,"+y+"px,0) rotate("+rotate+"deg) scaleY("+(1+influence*.075)+")";
-          if(path.classList.contains("liquid-ribbon")) path.style.strokeWidth=(index===0?112: index===1?58:38)+influence*28;
-        });
-
-        // The name reacts letter by letter, like a flexible typographic surface.
-        letters.forEach((letter) => {
-          const rect=letter.getBoundingClientRect();
-          const dx=event.clientX-(rect.left+rect.width/2);
-          const dy=event.clientY-(rect.top+rect.height/2);
-          const influence=Math.max(0,1-Math.hypot(dx,dy)/230);
-          letter.style.setProperty("--letter-x",(-dx*influence*.19).toFixed(1)+"px");
-          letter.style.setProperty("--letter-y",(-dy*influence*.24- influence*13).toFixed(1)+"px");
-          letter.style.setProperty("--letter-r",(dx*influence*.045).toFixed(2)+"deg");
-          letter.classList.toggle("is-near",influence>.08);
-        });
-
-        // Nearby glass volumes swell, tilt and emit a visible refraction halo.
-        glassObjects.forEach((object) => {
-          const rect=object.getBoundingClientRect();
-          const dx=event.clientX-(rect.left+rect.width/2);
-          const dy=event.clientY-(rect.top+rect.height/2);
-          const influence=Math.max(0,1-Math.hypot(dx,dy)/380);
-          object.style.setProperty("--wake-x",(-dx*influence*.12).toFixed(1)+"px");
-          object.style.setProperty("--wake-y",(-dy*influence*.12).toFixed(1)+"px");
-          object.style.setProperty("--wake-strength",influence.toFixed(2));
-          object.classList.toggle("is-awake",influence>.04);
-        });
-      });
-    },{passive:true});
-    home.addEventListener("pointerleave",resetHover);
+    }, {passive:true});
+    hero.addEventListener("pointerleave", () => {
+      hero.style.setProperty("--pointer-x","0px");
+      hero.style.setProperty("--pointer-y","0px");
+      hero.style.setProperty("--sculpture-tilt","0deg");
+      hero.style.setProperty("--sculpture-pull","1");
+      hero.classList.remove("sculpture-near");
+    });
   }
-
-  const objects = [...home.querySelectorAll("[data-glass-object]")];
-  objects.forEach((object,index) => {
-    object.addEventListener("click", () => {
-      if (object.dataset.wasDragged === "true") { object.dataset.wasDragged = "false"; return; }
-      object.classList.toggle("is-morphed");
-      object.classList.toggle("is-manipulated");
-      home.style.setProperty("--glass-shift",String((index+1)*18)+"deg");
-    });
-    if (!finePointer || reduced) return;
-    let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
-    object.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      dragging = true;
-      object.setPointerCapture(event.pointerId);
-      startX = event.clientX; startY = event.clientY;
-      baseX = Number(object.dataset.dragX || 0); baseY = Number(object.dataset.dragY || 0);
-      object.classList.add("is-dragging");
-      object.dataset.wasDragged = "false";
-    });
-    object.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      const dx = event.clientX-startX, dy = event.clientY-startY;
-      if (Math.abs(dx)+Math.abs(dy)>5) object.dataset.wasDragged = "true";
-      const x = Math.max(-150,Math.min(150,baseX+dx));
-      const y = Math.max(-110,Math.min(110,baseY+dy));
-      object.dataset.dragX = String(x); object.dataset.dragY = String(y);
-      object.style.translate = x+"px "+y+"px";
-    });
-    const stopDrag = () => { dragging=false; object.classList.remove("is-dragging"); };
-    object.addEventListener("pointerup",stopDrag);
-    object.addEventListener("pointercancel",stopDrag);
-    object.addEventListener("lostpointercapture",stopDrag);
-  });
-
-  // The same light follows the pointer through each section; its glass volume evolves with scroll.
+  handle?.addEventListener("click", () => hero.classList.toggle("sculpture-transformed"));
   const sections = [...document.querySelectorAll("main > .intro,main > .projects,main > .contact")];
   let frame = null;
   const updateWorld = () => {
     if (frame) cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const total = Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-      const progress = Math.max(0,Math.min(1,window.scrollY/total));
-      document.documentElement.style.setProperty("--portfolio-progress",progress.toFixed(3));
-      sections.forEach((section,index) => {
-        const rect = section.getBoundingClientRect();
-        const local = Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(rect.height+window.innerHeight)));
-        section.style.setProperty("--section-scroll",local.toFixed(3));
-        section.style.setProperty("--section-phase",(progress*360+index*85).toFixed(1)+"deg");
-      });
+      document.documentElement.style.setProperty("--portfolio-progress",Math.max(0,Math.min(1,window.scrollY/total)).toFixed(3));
     });
   };
   window.addEventListener("scroll",updateWorld,{passive:true});
   window.addEventListener("resize",updateWorld);
   updateWorld();
-})();
+})(); 
 
 
 /* Homepage — activate each glass threshold as the visitor enters a new world. */
