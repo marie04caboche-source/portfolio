@@ -541,6 +541,43 @@
     });
   }
 
+  // Pointer magnetism: the material follows the visitor and nearby objects wake up.
+  if (finePointer && !reduced) {
+    let materialFrame = null;
+    home.addEventListener("pointermove", (event) => {
+      if (materialFrame) cancelAnimationFrame(materialFrame);
+      materialFrame = requestAnimationFrame(() => {
+        const rect = home.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width;
+        const py = (event.clientY - rect.top) / rect.height;
+        home.style.setProperty("--hero-pull-x", ((px - .5) * -34).toFixed(1) + "px");
+        home.style.setProperty("--hero-pull-y", ((py - .5) * -26).toFixed(1) + "px");
+        const ribbons = home.querySelector(".hero-material-svg-back");
+        if (ribbons) ribbons.style.transform = "translate3d(" + ((px-.5)*18).toFixed(1) + "px," + ((py-.5)*14).toFixed(1) + "px,0) rotate(" + ((px-.5)*1.8).toFixed(2) + "deg) scale(1.015)";
+        home.querySelectorAll(".home-glass-object").forEach((object) => {
+          const box = object.getBoundingClientRect();
+          const dx = event.clientX-(box.left+box.width/2);
+          const dy = event.clientY-(box.top+box.height/2);
+          const pull = Math.max(0,1-Math.hypot(dx,dy)/260);
+          const x = Number(object.dataset.dragX||0)+(-dx*pull*.14);
+          const y = Number(object.dataset.dragY||0)+(-dy*pull*.14);
+          object.style.translate = x+"px "+y+"px";
+          object.classList.toggle("is-awake",pull>.08);
+        });
+      });
+    },{passive:true});
+    home.addEventListener("pointerleave",()=>{
+      home.style.setProperty("--hero-pull-x","0px");
+      home.style.setProperty("--hero-pull-y","0px");
+      const ribbons=home.querySelector(".hero-material-svg-back");
+      if(ribbons) ribbons.style.transform="";
+      home.querySelectorAll(".home-glass-object").forEach(object=>{
+        object.style.translate=(Number(object.dataset.dragX||0))+"px "+(Number(object.dataset.dragY||0))+"px";
+        object.classList.remove("is-awake");
+      });
+    });
+  }
+
   const objects = [...home.querySelectorAll("[data-glass-object]")];
   objects.forEach((object,index) => {
     object.addEventListener("click", () => {
