@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20261214-clean-hero">
+  <link rel="stylesheet" href="{{ '/assets/css/prism-hero.css' | relative_url }}?v=20261214-prism-01">
 </head>
 <body class="{% if page.title contains 'Média Orléans' %}theme-media{% elsif page.title contains 'TIAM' %}theme-tiam{% elsif page.title contains 'CROUS' or page.title contains 'Faire vivre la résidence' %}theme-crous{% elsif page.title contains 'Explorations' %}theme-explorations{% endif %}">
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-lens" aria-hidden="true"></div> 
@@ -19,5 +20,6 @@
   </header>
   {{ content }}
   <script src="{{ '/assets/js/main.js' | relative_url }}?v=20261214-hero-rebuild"></script>
+  <script src="{{ '/assets/js/prism-hero.js' | relative_url }}?v=20261214-prism-01"></script>
 </body>
 </html>
