@@ -276,301 +276,108 @@
   });
 
 
-/* Homepage: first-visit gateway, pointer atmosphere and scroll-linked composition. */
+
+/* Homepage — one interaction system for the hero, transitions and project filters. */
 (() => {
   const hero = document.querySelector(".home-world");
-  if (!hero || reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  let pointerFrame = null;
-  hero.addEventListener("pointermove", (event) => {
-    if (pointerFrame) cancelAnimationFrame(pointerFrame);
-    pointerFrame = requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      const x = event.clientX - rect.left - rect.width / 2;
-      const y = event.clientY - rect.top - rect.height / 2;
-      hero.style.setProperty("--pointer-x", (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + "%");
-      hero.style.setProperty("--pointer-y", (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + "%");
-      hero.style.setProperty("--material-shift-x", (x * -0.035).toFixed(1) + "px");
-      hero.style.setProperty("--material-shift-y", (y * -0.035).toFixed(1) + "px");
-      hero.querySelectorAll(".hero-light-orbit").forEach((item, index) => {
-        const depth = index ? -0.012 : 0.018;
-        item.style.translate = (x * depth).toFixed(1) + "px " + (y * depth).toFixed(1) + "px";
-      });
-      hero.querySelectorAll(".home-world-orbit").forEach((item, index) => { const depth = index ? -0.018 : -0.028; item.style.translate = (x * depth).toFixed(1) + "px " + (y * depth).toFixed(1) + "px"; });
-      const disc = hero.querySelector(".home-world-disc");
-      if (disc) { disc.style.translate = (x * -0.025).toFixed(1) + "px " + (y * -0.025).toFixed(1) + "px"; disc.style.setProperty("--disc-rotation", (x * 0.025).toFixed(2) + "deg"); }
-    });
-  });
-  hero.addEventListener("pointerleave", () => {
-    hero.style.setProperty("--pointer-x", "50%");
-    hero.style.setProperty("--pointer-y", "42%");
-    hero.style.setProperty("--material-shift-x", "0px");
-    hero.style.setProperty("--material-shift-y", "0px");
-    hero.querySelectorAll(".hero-light-orbit,.home-world-orbit,.home-world-disc").forEach((item) => { item.style.translate = ""; });
-    const disc = hero.querySelector(".home-world-disc"); if (disc) disc.style.setProperty("--disc-rotation", "0deg");
-  });
-
-  let scrollFrame = null;
-  const updateScrollDepth = () => {
-    if (scrollFrame) cancelAnimationFrame(scrollFrame);
-    scrollFrame = requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, hero.offsetHeight)));
-      hero.style.setProperty("--scroll-progress", progress.toFixed(3));
-      hero.querySelectorAll(".home-world-orbit,.home-world-disc").forEach((item, index) => {
-        item.style.translate = "0 " + (progress * (index ? 22 : -16)).toFixed(1) + "px";
-      });
-    });
-  };
-  window.addEventListener("scroll", updateScrollDepth, {passive:true});
-  window.addEventListener("resize", updateScrollDepth);
-  updateScrollDepth();
-
-  document.querySelectorAll(".project-card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      card.style.setProperty("--card-tilt-x", (y * -2.2).toFixed(2) + "deg");
-      card.style.setProperty("--card-tilt-y", (x * 2.2).toFixed(2) + "deg");
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--card-tilt-x", "0deg");
-      card.style.setProperty("--card-tilt-y", "0deg");
-    });
-  });
-})();
-
-
-/* Accueil uniquement : apparition progressive, lumière au pointeur et profondeur au scroll. */
-(() => {
-  const home = document.querySelector("main");
-  if (!home || !document.querySelector(".home-world")) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const targets = [...home.querySelectorAll(".intro .section-kicker,.intro .skill-strip,.projects .projects-heading p,.projects .coming-note,.contact .contact-bottom,.contact footer")];
-  targets.forEach((element) => element.classList.add("reveal"));
-  if ("IntersectionObserver" in window) {
-    const homeRevealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
-      });
-    }, {threshold:0.14});
-    targets.forEach((element) => homeRevealObserver.observe(element));
-  } else {
-    targets.forEach((element) => element.classList.add("is-visible"));
-  }
-  const skillStrip = home.querySelector(".skill-strip");
-  const contact = home.querySelector(".contact");
-  const sections = [...home.querySelectorAll(".intro,.projects,.contact")];
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-active", entry.isIntersecting);
-      });
-    }, {threshold:0.16});
-    if (contact) sectionObserver.observe(contact);
-    const stripObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
-      });
-    }, {threshold:0.5});
-    if (skillStrip) stripObserver.observe(skillStrip);
-  } else {
-    targets.forEach((element) => element.classList.add("is-visible"));
-    skillStrip?.classList.add("is-visible");
-    contact?.classList.add("is-active");
-  }
-  if (reduced) return;
-  let frame = null;
-  const updateSections = () => {
-    if (frame) cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        const travel = Math.max(1, rect.height + window.innerHeight);
-        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / travel));
-        section.style.setProperty("--section-scroll", progress.toFixed(3));
-      });
-    });
-  };
-  window.addEventListener("scroll", updateSections, {passive:true});
-  window.addEventListener("resize", updateSections);
-  updateSections();
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    sections.forEach((section) => {
-      let pointerFrame = null;
-      section.addEventListener("pointermove", (event) => {
-        if (pointerFrame) cancelAnimationFrame(pointerFrame);
-        pointerFrame = requestAnimationFrame(() => {
-          const rect = section.getBoundingClientRect();
-          const x = ((event.clientX - rect.left) / rect.width) * 100;
-          const y = ((event.clientY - rect.top) / rect.height) * 100;
-          section.style.setProperty("--section-pointer-x", x.toFixed(1) + "%");
-          section.style.setProperty("--section-pointer-y", y.toFixed(1) + "%");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (hero) {
+    const art = hero.querySelector(".hero-art-back");
+    const transformButton = hero.querySelector("[data-material-transform]");
+    const orb = hero.querySelector("[data-material-drag]");
+
+    if (finePointer && !reduced) {
+      let frame = 0;
+      hero.addEventListener("pointermove", (event) => {
+        if (event.target === orb || orb?.contains(event.target)) return;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          hero.style.setProperty("--hero-x", (x * -18).toFixed(1) + "px");
+          hero.style.setProperty("--hero-y", (y * -13).toFixed(1) + "px");
+          hero.style.setProperty("--hero-tilt", (x * 1.4).toFixed(2) + "deg");
         });
       });
-      section.addEventListener("pointerleave", () => {
-        section.style.setProperty("--section-pointer-x", "50%");
-        section.style.setProperty("--section-pointer-y", "45%");
+      hero.addEventListener("pointerleave", () => {
+        hero.style.setProperty("--hero-x","0px");
+        hero.style.setProperty("--hero-y","0px");
+        hero.style.setProperty("--hero-tilt","0deg");
       });
+    }
+
+    transformButton?.addEventListener("click", () => {
+      const active = hero.classList.toggle("is-transformed");
+      transformButton.setAttribute("aria-pressed", String(active));
+      transformButton.innerHTML = active ? "REVENIR À LA FORME INITIALE <span>↗</span>" : "FAIRE ÉVOLUER LA MATIÈRE <span>↗</span>";
     });
+
+    if (orb) {
+      let drag = null;
+      orb.addEventListener("pointerdown", (event) => {
+        const heroRect = hero.getBoundingClientRect();
+        const orbRect = orb.getBoundingClientRect();
+        drag = {x:event.clientX-orbRect.left,y:event.clientY-orbRect.top,heroRect};
+        orb.setPointerCapture(event.pointerId);
+        orb.style.left = (orbRect.left-heroRect.left) + "px";
+        orb.style.top = (orbRect.top-heroRect.top) + "px";
+        orb.style.right = "auto";
+      });
+      orb.addEventListener("pointermove", (event) => {
+        if (!drag) return;
+        const x = Math.max(8,Math.min(drag.heroRect.width-orb.offsetWidth-8,event.clientX-drag.heroRect.left-drag.x));
+        const y = Math.max(80,Math.min(drag.heroRect.height-orb.offsetHeight-90,event.clientY-drag.heroRect.top-drag.y));
+        orb.style.left = x + "px";
+        orb.style.top = y + "px";
+      });
+      const stopDrag = () => { drag = null; };
+      orb.addEventListener("pointerup",stopDrag);
+      orb.addEventListener("pointercancel",stopDrag);
+    }
   }
-})();
 
+  const revealTargets = document.querySelectorAll(".intro .section-kicker,.intro .skill-strip,.projects .projects-heading p,.projects .coming-note,.contact .contact-bottom,.contact footer");
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-visible",entry.isIntersecting));
+    },{threshold:.14});
+    revealTargets.forEach((element) => { element.classList.add("reveal"); revealObserver.observe(element); });
+  } else revealTargets.forEach((element) => element.classList.add("is-visible"));
 
-// Homepage — filtres de compétences appliqués à la galerie existante.
-(() => {
   const filters = [...document.querySelectorAll("[data-skill-filter]")];
   const cards = [...document.querySelectorAll(".project-card[data-skills]")];
   const status = document.querySelector("[data-project-filter-status]");
   const reset = document.querySelector("[data-project-filter-reset]");
-  if (!filters.length || !cards.length) return;
-  const labels = {
-    gestion: "GESTION DE PROJET",
-    evenementiel: "ÉVÉNEMENTIEL",
-    communication: "COMMUNICATION",
-    visuel: "CRÉATION VISUELLE"
-  };
+  const labels = {gestion:"GESTION DE PROJET",evenementiel:"ÉVÉNEMENTIEL",communication:"COMMUNICATION",visuel:"CRÉATION VISUELLE"};
   let activeFilter = null;
-  const render = () => {
-    let visible = 0;
+  const renderFilters = () => {
+    let count = 0;
     cards.forEach((card) => {
-      const skills = (card.dataset.skills || "").split(/\s+/).filter(Boolean);
-      const matches = !activeFilter || skills.includes(activeFilter);
+      const matches = !activeFilter || (card.dataset.skills || "").split(/\s+/).includes(activeFilter);
       card.hidden = !matches;
-      card.classList.toggle("is-filtered-match", Boolean(activeFilter && matches));
-      if (matches) visible++;
+      card.classList.toggle("is-filtered-match",Boolean(activeFilter && matches));
+      if (matches) count++;
     });
-    filters.forEach((button) => {
-      const selected = button.dataset.skillFilter === activeFilter;
-      button.setAttribute("aria-pressed", String(selected));
-    });
-    if (status) status.textContent = activeFilter
-      ? labels[activeFilter] + " · " + visible + (visible > 1 ? " PROJETS" : " PROJET")
-      : "TOUS LES PROJETS · " + visible;
+    filters.forEach((button) => button.setAttribute("aria-pressed",String(button.dataset.skillFilter===activeFilter)));
+    if (status) status.textContent = activeFilter ? labels[activeFilter]+" · "+count+(count===1?" PROJET":" PROJETS") : "TOUS LES PROJETS · "+count;
     if (reset) reset.hidden = !activeFilter;
   };
-  filters.forEach((button) => button.addEventListener("click", () => {
-    activeFilter = activeFilter === button.dataset.skillFilter ? null : button.dataset.skillFilter;
-    render();
-    if (activeFilter) {
-      document.querySelector("#projets")?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
-    }
+  filters.forEach((button) => button.addEventListener("click",() => {
+    activeFilter = activeFilter===button.dataset.skillFilter ? null : button.dataset.skillFilter;
+    renderFilters();
+    if (activeFilter) document.querySelector("#projets")?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
   }));
-  reset?.addEventListener("click", () => {
-    activeFilter = null;
-    render();
-  });
-  render();
-})();
+  reset?.addEventListener("click",() => {activeFilter=null;renderFilters();});
+  renderFilters();
 
-
-/* Homepage — one sculptural object, one deliberate interaction. */
-(() => {
-  const hero = document.querySelector(".home-world");
-  if (!hero) return;
-  const title = hero.querySelector(".hero-title");
-  const sculpture = hero.querySelector(".sculpture-volume");
-  const handle = hero.querySelector(".sculpture-handle");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (title && !title.dataset.glyphsReady) {
-    const wrap = (node) => {
-      const wrapper = document.createElement("span");
-      wrapper.className = "hero-line-glyphs";
-      [...node.textContent].forEach((character) => {
-        const letter = document.createElement("span");
-        letter.className = "hero-letter";
-        letter.textContent = character;
-        letter.setAttribute("aria-hidden","true");
-        wrapper.appendChild(letter);
-      });
-      node.replaceWith(wrapper);
-    };
-    const first = [...title.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-    if (first) wrap(first);
-    const second = title.querySelector(":scope > span");
-    if (second?.firstChild?.nodeType === Node.TEXT_NODE) wrap(second.firstChild);
-    title.setAttribute("aria-label","MARIE CABOCHE");
-    title.dataset.glyphsReady = "true";
-  }
-  if (finePointer && !reduced) {
-    let frame = 0;
-    hero.addEventListener("pointermove", (event) => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = hero.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        hero.style.setProperty("--pointer-x", (x * 18).toFixed(2) + "px");
-        hero.style.setProperty("--pointer-y", (y * 14).toFixed(2) + "px");
-        const bounds = sculpture?.getBoundingClientRect();
-        if (bounds) {
-          const dx = event.clientX - (bounds.left + bounds.width/2);
-          const dy = event.clientY - (bounds.top + bounds.height/2);
-          const proximity = Math.max(0,1-Math.hypot(dx,dy)/520);
-          hero.style.setProperty("--sculpture-tilt", (x * -5 * proximity).toFixed(2) + "deg");
-          hero.style.setProperty("--sculpture-pull", (proximity * 1.035).toFixed(3));
-          hero.classList.toggle("sculpture-near", proximity > .08);
-        }
-      });
-    }, {passive:true});
-    hero.addEventListener("pointerleave", () => {
-      hero.style.setProperty("--pointer-x","0px");
-      hero.style.setProperty("--pointer-y","0px");
-      hero.style.setProperty("--sculpture-tilt","0deg");
-      hero.style.setProperty("--sculpture-pull","1");
-      hero.classList.remove("sculpture-near");
-    });
-  }
-  handle?.addEventListener("click", () => hero.classList.toggle("sculpture-transformed"));
-  const sections = [...document.querySelectorAll("main > .intro,main > .projects,main > .contact")];
-  let frame = null;
-  const updateWorld = () => {
-    if (frame) cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const total = Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-      document.documentElement.style.setProperty("--portfolio-progress",Math.max(0,Math.min(1,window.scrollY/total)).toFixed(3));
-    });
-  };
-  window.addEventListener("scroll",updateWorld,{passive:true});
-  window.addEventListener("resize",updateWorld);
-  updateWorld();
-})(); 
-
-
-/* Homepage — activate each glass threshold as the visitor enters a new world. */
-(() => {
   const thresholds = [...document.querySelectorAll("[data-world-transition]")];
-  if (!thresholds.length) return;
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-active", entry.isIntersecting);
-      });
-    }, {threshold:0.18,rootMargin:"-8% 0px -8% 0px"});
-    thresholds.forEach((threshold) => observer.observe(threshold));
-  } else {
-    thresholds.forEach((threshold) => threshold.classList.add("is-active"));
-  }
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    thresholds.forEach((threshold) => {
-      let frame = null;
-      threshold.addEventListener("pointermove", (event) => {
-        if (frame) cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          const rect = threshold.getBoundingClientRect();
-          threshold.style.setProperty("--threshold-x", ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + "%");
-          threshold.style.setProperty("--threshold-y", ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + "%");
-        });
-      });
-      threshold.addEventListener("pointerleave", () => {
-        threshold.style.setProperty("--threshold-x","50%");
-        threshold.style.setProperty("--threshold-y","50%");
-      });
-    });
+  if ("IntersectionObserver" in window && thresholds.length) {
+    const thresholdObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-active",entry.isIntersecting));
+    },{threshold:.18,rootMargin:"-8% 0px -8% 0px"});
+    thresholds.forEach((element) => thresholdObserver.observe(element));
   }
 })();
-
