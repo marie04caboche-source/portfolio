@@ -3,55 +3,42 @@ layout: default
 title: Accueil
 ---
 <main>
-  <section class="hero home-world" id="top"><div class="home-world-grid" aria-hidden="true"></div>
-    <div class="home-glass-field" aria-label="Éléments interactifs en verre">
-      <div class="hero-material-stage" aria-hidden="true">
-        <svg class="hero-material-svg hero-material-svg-back" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="liquid-spectrum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".22" stop-color="#ff5e8a"/><stop offset=".48" stop-color="#a8a0ff"/><stop offset=".72" stop-color="#4d63ff"/><stop offset="1" stop-color="#d7ff36"/></linearGradient>
-            <linearGradient id="liquid-edge" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".38" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#4d63ff" stop-opacity=".8"/><stop offset="1" stop-color="#ff5e8a" stop-opacity=".72"/></linearGradient>
-            <filter id="liquid-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
-            <linearGradient id="fold-pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".18" stop-color="#ff9fbd" stop-opacity=".88"/><stop offset=".43" stop-color="#ff5e8a" stop-opacity=".76"/><stop offset=".67" stop-color="#7c75ff" stop-opacity=".92"/><stop offset=".86" stop-color="#4d63ff" stop-opacity=".78"/><stop offset="1" stop-color="#d7ff36" stop-opacity=".9"/></linearGradient>
-            <linearGradient id="fold-shadow" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#171717" stop-opacity=".28"/><stop offset=".45" stop-color="#4d63ff" stop-opacity=".2"/><stop offset="1" stop-color="#ff5e8a" stop-opacity=".06"/></linearGradient>
-            <linearGradient id="fold-glint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".58" stop-color="#fff" stop-opacity=".35"/><stop offset=".82" stop-color="#d7ff36" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          </defs>
-          <path class="liquid-fold liquid-fold-back" d="M-110 350 C70 80 255 70 390 210 C500 324 570 315 690 185 C820 45 980 20 1100 145 C1225 274 1370 300 1715 80 L1715 220 C1430 470 1260 430 1080 300 C940 200 850 250 730 385 C575 560 430 520 300 395 C180 280 60 345 -110 520Z"/>
-          <path class="liquid-fold liquid-fold-front" d="M-120 650 C80 460 180 425 330 500 C470 570 545 720 710 660 C860 605 905 430 1055 430 C1205 430 1290 600 1450 540 C1550 500 1640 390 1730 360 L1730 500 C1580 670 1480 740 1320 700 C1150 655 1130 555 1020 570 C900 585 850 780 680 805 C480 835 420 660 280 625 C150 590 40 730 -120 800Z"/>
-          <path class="liquid-fold-edge liquid-fold-edge-back" d="M-90 355 C95 95 260 95 390 225 C505 342 575 330 700 195 C825 65 975 48 1095 160 C1225 285 1380 315 1690 105"/>
-          <path class="liquid-fold-edge liquid-fold-edge-front" d="M-90 665 C85 495 190 455 330 525 C475 600 555 735 710 680 C870 625 910 455 1055 455 C1200 455 1295 625 1450 565 C1550 525 1630 425 1690 400"/>
-          <path class="liquid-shadow" d="M-90 590 C110 420 150 220 380 205 C560 192 575 365 750 340 C935 313 965 95 1170 95 C1370 95 1400 300 1690 185 L1690 405 C1430 535 1330 280 1190 300 C1025 322 1015 555 790 565 C560 575 520 410 365 445 C205 482 160 690 -90 760Z"/>
-          <path class="liquid-ribbon liquid-ribbon-a" d="M-100 585 C105 430 170 218 372 215 C555 210 575 375 754 346 C937 316 971 105 1168 106 C1370 107 1410 300 1690 190" />
-          <path class="liquid-ribbon liquid-ribbon-b" d="M-80 650 C130 490 196 292 376 292 C535 292 584 446 762 420 C956 392 1008 190 1172 188 C1360 186 1435 360 1690 270" />
-          <path class="liquid-ribbon liquid-ribbon-c" d="M-70 710 C150 555 222 365 390 365 C550 365 608 515 790 493 C980 470 1030 270 1190 268 C1370 266 1460 425 1690 350" />
-          <path class="liquid-thread" d="M80 120 C310 30 380 260 590 245 S890 60 1080 80 S1370 230 1580 70"/>
-          <path class="liquid-highlight" d="M-40 575 C145 430 190 242 375 237 C548 232 580 393 755 365 C945 335 985 126 1168 128 C1350 130 1418 315 1650 208"/>
-        </svg>
-        <span class="hero-light-orbit hero-light-orbit-a"></span>
-        <span class="hero-light-orbit hero-light-orbit-b"></span>
-      </div>
-      <button class="home-glass-object home-glass-object-one" type="button" aria-label="Déplacer la forme de verre rose" data-glass-object></button>
-      <button class="home-glass-object home-glass-object-two" type="button" aria-label="Transformer la forme de verre bleue" data-glass-object></button>
-      <button class="home-glass-object home-glass-object-three" type="button" aria-label="Transformer la forme de verre claire" data-glass-object></button>
-      <span class="home-glass-thread" aria-hidden="true"></span>
-    </div>
-    <div class="home-world-orbit home-world-orbit-one" aria-hidden="true"></div>
-    <div class="home-world-orbit home-world-orbit-two" aria-hidden="true"></div>
-    <div class="hero-main">
-      <h1 class="hero-title reveal">MARIE<br><span>CABOCHE</span></h1>
-      <div class="hero-bottom reveal">
-        <p>Gestion de projet · Événementiel<br>Communication · Design graphique</p>
-        <a class="round-link" href="#projets" aria-label="Découvrir les projets">↓</a>
-      </div>
-    </div>
-    <svg class="hero-material-foreground" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><linearGradient id="foreground-glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff" stop-opacity=".85"/><stop offset=".42" stop-color="#ff5e8a" stop-opacity=".58"/><stop offset=".66" stop-color="#4d63ff" stop-opacity=".72"/><stop offset=".86" stop-color="#d7ff36" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-      <path class="foreground-glass-band" d="M-80 485 C180 355 260 590 480 490 S760 350 920 470 S1190 600 1390 440 S1530 370 1680 430"/>
-      <path class="foreground-glass-edge" d="M-80 468 C180 338 260 573 480 473 S760 333 920 453 S1190 583 1390 423 S1530 353 1680 413"/>
-      <path class="foreground-glass-glint" d="M-40 500 C180 390 260 610 480 510 S760 380 920 490 S1190 620 1390 460 S1530 390 1660 450"/>
+  <section class="hero home-world" id="top">
+  <div class="hero-composition" aria-hidden="true">
+    <svg class="hero-sculpture" viewBox="0 0 900 760" role="presentation">
+      <defs>
+        <linearGradient id="sculpture-body" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff8f4"/><stop offset=".2" stop-color="#ff7fa9"/><stop offset=".48" stop-color="#d94d91"/><stop offset=".72" stop-color="#5367ff"/><stop offset="1" stop-color="#d7ff36"/>
+        </linearGradient>
+        <linearGradient id="sculpture-fold" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff" stop-opacity=".95"/><stop offset=".28" stop-color="#ffc0d7" stop-opacity=".8"/><stop offset=".62" stop-color="#747bff" stop-opacity=".88"/><stop offset="1" stop-color="#d7ff36" stop-opacity=".72"/>
+        </linearGradient>
+        <linearGradient id="sculpture-shadow" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#21104c" stop-opacity=".05"/><stop offset="1" stop-color="#21104c" stop-opacity=".48"/>
+        </linearGradient>
+        <filter id="sculpture-depth" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feOffset dy="28"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g class="sculpture-volume" filter="url(#sculpture-depth)">
+        <path class="sculpture-main" d="M142 454C68 353 120 207 244 151c101-46 172 10 238 73 58 55 112 72 176 25 65-48 114-47 153 1 43 53 13 130-45 177-68 55-148 45-220 9-74-37-115-29-164 34-62 80-176 91-240-16Z" fill="url(#sculpture-body)"/>
+        <path class="sculpture-inner" d="M190 429c-47-72-6-167 78-207 76-36 125 15 178 61 74 64 145 77 218 22 42-32 78-29 97 0 24 37-3 83-42 111-59 42-119 23-180-8-94-48-156-22-211 48-48 61-101 45-138-27Z" fill="url(#sculpture-fold)"/>
+        <path class="sculpture-shadow" d="M147 452c78 77 174 59 239-17 58-67 115-80 195-38 94 49 169 53 230-2-29 67-103 108-186 75-87-35-138-35-202 31-87 89-208 77-276-49Z" fill="url(#sculpture-shadow)"/>
+        <path class="sculpture-glint" d="M171 315c34-94 121-136 194-94 49 28 81 76 129 98 59 27 104 22 160-17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <path class="sculpture-glint-small" d="M251 492c52 36 105 13 142-30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </g>
     </svg>
-    <a class="hero-sticker" href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer" aria-label="Découvrir mon CV"><span>GET TO<br>KNOW ME</span><b>↗</b></a>
-    <div class="home-world-scroll" aria-hidden="true"><span>FAIRE DÉFILER</span><i></i></div>
-  </section>
+    <button class="sculpture-handle" type="button" aria-label="Transformer la sculpture liquide" data-glass-object></button>
+  </div>
+  <div class="hero-main">
+    <p class="hero-overline">PORTFOLIO — 2026 / 2027</p>
+    <h1 class="hero-title reveal">MARIE<br><span>CABOCHE</span></h1>
+    <div class="hero-bottom reveal">
+      <p>Gestion de projet · Événementiel<br>Communication · Design graphique</p>
+      <a class="round-link" href="#projets" aria-label="Découvrir les projets">↓</a>
+    </div>
+  </div>
+  <a class="hero-sticker" href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer" aria-label="Découvrir mon CV"><span>GET TO<br>KNOW ME</span><b>↗</b></a>
+  <div class="hero-scroll" aria-hidden="true"><span>SCROLL POUR EXPLORER</span><i></i></div>
+</section>
 
   <div class="world-transition transition-identity" data-world-transition aria-hidden="true">
     <div class="transition-world">
