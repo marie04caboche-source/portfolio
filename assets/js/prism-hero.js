@@ -114,7 +114,7 @@
   const renderFilters=()=>{
     let count=0;
     cards.forEach(card=>{
-      const skills=(card.dataset.skills||"").split(/\\s+/);
+      const skills=(card.dataset.skills||"").split(/\s+/);
       const matches=!activeFilter||skills.includes(activeFilter);
       card.hidden=false;
       card.classList.toggle("is-filtered-match",Boolean(activeFilter&&matches));
