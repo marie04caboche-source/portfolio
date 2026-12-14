@@ -310,6 +310,12 @@
       const y = event.clientY - rect.top - rect.height / 2;
       hero.style.setProperty("--pointer-x", (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + "%");
       hero.style.setProperty("--pointer-y", (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + "%");
+      hero.style.setProperty("--material-shift-x", (x * -0.035).toFixed(1) + "px");
+      hero.style.setProperty("--material-shift-y", (y * -0.035).toFixed(1) + "px");
+      hero.querySelectorAll(".hero-light-orbit").forEach((item, index) => {
+        const depth = index ? -0.012 : 0.018;
+        item.style.translate = (x * depth).toFixed(1) + "px " + (y * depth).toFixed(1) + "px";
+      });
       hero.querySelectorAll(".home-world-orbit").forEach((item, index) => { const depth = index ? -0.018 : -0.028; item.style.translate = (x * depth).toFixed(1) + "px " + (y * depth).toFixed(1) + "px"; });
       const disc = hero.querySelector(".home-world-disc");
       if (disc) { disc.style.translate = (x * -0.025).toFixed(1) + "px " + (y * -0.025).toFixed(1) + "px"; disc.style.setProperty("--disc-rotation", (x * 0.025).toFixed(2) + "deg"); }
@@ -318,7 +324,9 @@
   hero.addEventListener("pointerleave", () => {
     hero.style.setProperty("--pointer-x", "50%");
     hero.style.setProperty("--pointer-y", "42%");
-    hero.querySelectorAll(".home-world-orbit,.home-world-disc").forEach((item) => { item.style.translate = ""; });
+    hero.style.setProperty("--material-shift-x", "0px");
+    hero.style.setProperty("--material-shift-y", "0px");
+    hero.querySelectorAll(".hero-light-orbit,.home-world-orbit,.home-world-disc").forEach((item) => { item.style.translate = ""; });
     const disc = hero.querySelector(".home-world-disc"); if (disc) disc.style.setProperty("--disc-rotation", "0deg");
   });
 
