@@ -6,10 +6,21 @@ title: Accueil
   <section class="hero home-world" id="top"><div class="home-world-grid" aria-hidden="true"></div>
     <div class="home-glass-field" aria-label="Éléments interactifs en verre">
       <div class="hero-material-stage" aria-hidden="true">
-        <div class="hero-liquid-mass"><span class="hero-liquid-fold"></span><span class="hero-liquid-glint"></span></div>
+        <svg class="hero-material-svg hero-material-svg-back" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="liquid-spectrum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".22" stop-color="#ff5e8a"/><stop offset=".48" stop-color="#a8a0ff"/><stop offset=".72" stop-color="#4d63ff"/><stop offset="1" stop-color="#d7ff36"/></linearGradient>
+            <linearGradient id="liquid-edge" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".38" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#4d63ff" stop-opacity=".8"/><stop offset="1" stop-color="#ff5e8a" stop-opacity=".72"/></linearGradient>
+            <filter id="liquid-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+          </defs>
+          <path class="liquid-shadow" d="M-90 590 C110 420 150 220 380 205 C560 192 575 365 750 340 C935 313 965 95 1170 95 C1370 95 1400 300 1690 185 L1690 405 C1430 535 1330 280 1190 300 C1025 322 1015 555 790 565 C560 575 520 410 365 445 C205 482 160 690 -90 760Z"/>
+          <path class="liquid-ribbon liquid-ribbon-a" d="M-100 585 C105 430 170 218 372 215 C555 210 575 375 754 346 C937 316 971 105 1168 106 C1370 107 1410 300 1690 190" />
+          <path class="liquid-ribbon liquid-ribbon-b" d="M-80 650 C130 490 196 292 376 292 C535 292 584 446 762 420 C956 392 1008 190 1172 188 C1360 186 1435 360 1690 270" />
+          <path class="liquid-ribbon liquid-ribbon-c" d="M-70 710 C150 555 222 365 390 365 C550 365 608 515 790 493 C980 470 1030 270 1190 268 C1370 266 1460 425 1690 350" />
+          <path class="liquid-thread" d="M80 120 C310 30 380 260 590 245 S890 60 1080 80 S1370 230 1580 70"/>
+          <path class="liquid-highlight" d="M-40 575 C145 430 190 242 375 237 C548 232 580 393 755 365 C945 335 985 126 1168 128 C1350 130 1418 315 1650 208"/>
+        </svg>
         <span class="hero-light-orbit hero-light-orbit-a"></span>
         <span class="hero-light-orbit hero-light-orbit-b"></span>
-        <span class="hero-light-trace"></span>
       </div>
       <button class="home-glass-object home-glass-object-one" type="button" aria-label="Déplacer la forme de verre rose" data-glass-object></button>
       <button class="home-glass-object home-glass-object-two" type="button" aria-label="Transformer la forme de verre bleue" data-glass-object></button>
