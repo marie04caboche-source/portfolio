@@ -4,34 +4,79 @@ title: Accueil
 ---
 <main>
   <section class="hero home-world" id="top">
-  <div class="hero-composition" aria-hidden="true">
-    <svg class="hero-sculpture" viewBox="0 0 900 760" role="presentation">
+  <div class="hero-atmosphere" aria-hidden="true"></div>
+  <div class="hero-material" aria-hidden="true">
+    <svg class="hero-art hero-art-back" viewBox="0 0 1200 800" role="presentation">
       <defs>
-        <linearGradient id="sculpture-body" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#fff8f4"/><stop offset=".2" stop-color="#ff7fa9"/><stop offset=".48" stop-color="#d94d91"/><stop offset=".72" stop-color="#5367ff"/><stop offset="1" stop-color="#d7ff36"/>
+        <linearGradient id="ribbon-spectrum" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff5f7"/>
+          <stop offset=".18" stop-color="#ff8ab2"/>
+          <stop offset=".43" stop-color="#d94b98"/>
+          <stop offset=".68" stop-color="#626cff"/>
+          <stop offset=".88" stop-color="#a8a0ff"/>
+          <stop offset="1" stop-color="#d7ff36"/>
         </linearGradient>
-        <linearGradient id="sculpture-fold" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#fff" stop-opacity=".95"/><stop offset=".28" stop-color="#ffc0d7" stop-opacity=".8"/><stop offset=".62" stop-color="#747bff" stop-opacity=".88"/><stop offset="1" stop-color="#d7ff36" stop-opacity=".72"/>
+        <linearGradient id="ribbon-shadow" x1="0" y1="0" x2=".2" y2="1">
+          <stop stop-color="#fff" stop-opacity=".85"/>
+          <stop offset=".28" stop-color="#ffb5d1" stop-opacity=".42"/>
+          <stop offset=".72" stop-color="#302a91" stop-opacity=".58"/>
+          <stop offset="1" stop-color="#151044" stop-opacity=".72"/>
         </linearGradient>
-        <linearGradient id="sculpture-shadow" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#21104c" stop-opacity=".05"/><stop offset="1" stop-color="#21104c" stop-opacity=".48"/>
+        <linearGradient id="ribbon-light" x1="0" y1="0" x2="1" y2=".2">
+          <stop stop-color="#fff" stop-opacity=".08"/>
+          <stop offset=".24" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset=".48" stop-color="#ffdaea" stop-opacity=".18"/>
+          <stop offset=".74" stop-color="#fff" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".08"/>
         </linearGradient>
-        <filter id="sculpture-depth" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feOffset dy="28"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="orb-pearl" cx=".28" cy=".2" r=".82">
+          <stop stop-color="#fff"/>
+          <stop offset=".2" stop-color="#ffe2ed"/>
+          <stop offset=".48" stop-color="#ff75aa"/>
+          <stop offset=".76" stop-color="#6b69ff"/>
+          <stop offset="1" stop-color="#25206e"/>
+        </radialGradient>
+        <filter id="ribbon-depth" x="-30%" y="-30%" width="160%" height="170%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+          <feOffset dx="0" dy="28"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="ribbon-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
       </defs>
-      <g class="sculpture-volume" filter="url(#sculpture-depth)">
-        <path class="sculpture-main" d="M142 454C68 353 120 207 244 151c101-46 172 10 238 73 58 55 112 72 176 25 65-48 114-47 153 1 43 53 13 130-45 177-68 55-148 45-220 9-74-37-115-29-164 34-62 80-176 91-240-16Z" fill="url(#sculpture-body)"/>
-        <path class="sculpture-inner" d="M190 429c-47-72-6-167 78-207 76-36 125 15 178 61 74 64 145 77 218 22 42-32 78-29 97 0 24 37-3 83-42 111-59 42-119 23-180-8-94-48-156-22-211 48-48 61-101 45-138-27Z" fill="url(#sculpture-fold)"/>
-        <path class="sculpture-shadow" d="M147 452c78 77 174 59 239-17 58-67 115-80 195-38 94 49 169 53 230-2-29 67-103 108-186 75-87-35-138-35-202 31-87 89-208 77-276-49Z" fill="url(#sculpture-shadow)"/>
-        <path class="sculpture-glint" d="M171 315c34-94 121-136 194-94 49 28 81 76 129 98 59 27 104 22 160-17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-        <path class="sculpture-glint-small" d="M251 492c52 36 105 13 142-30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <g class="ribbon-sculpture" filter="url(#ribbon-depth)">
+        <path class="ribbon-back" d="M170 205 C290 74 442 76 555 183 C626 250 668 337 768 331 C867 325 930 224 1040 173 L1090 255 C963 323 907 425 759 429 C620 433 566 322 494 252 C412 173 314 178 221 283 Z" fill="url(#ribbon-shadow)"/>
+        <path class="ribbon-main" d="M92 520 C194 359 302 248 450 264 C578 278 620 408 757 400 C885 392 935 219 1098 183 L1140 273 C984 316 943 493 771 506 C601 519 550 383 439 369 C329 355 239 456 160 590 Z" fill="url(#ribbon-spectrum)"/>
+        <path class="ribbon-fold" d="M164 493 C267 359 344 303 447 317 C565 333 622 452 762 448 C886 445 949 312 1075 257 C1000 359 936 484 774 478 C614 472 553 352 448 350 C343 348 256 430 164 493Z" fill="url(#ribbon-shadow)" opacity=".72"/>
+        <path class="ribbon-edge" d="M126 526 C228 371 320 274 451 284 C580 294 625 425 758 420 C882 414 942 248 1113 213" fill="none" stroke="url(#ribbon-light)" stroke-width="8" stroke-linecap="round"/>
+        <path class="ribbon-edge ribbon-edge-low" d="M190 568 C292 454 365 393 448 397 C566 400 618 494 766 492 C902 490 959 373 1078 312" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+        <path class="ribbon-crease" d="M236 244 C326 157 415 156 495 230 C567 296 610 381 713 388" fill="none" stroke="#fff" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="sculpture-orbit">
+        <ellipse cx="850" cy="210" rx="250" ry="76" transform="rotate(-27 850 210)" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+        <ellipse cx="850" cy="210" rx="284" ry="105" transform="rotate(18 850 210)" fill="none" stroke="#d7ff36" stroke-opacity=".58" stroke-width="1.5"/>
+      </g>
+      <g class="sculpture-pebbles">
+        <circle cx="1010" cy="565" r="44" fill="url(#orb-pearl)"/>
+        <circle cx="1000" cy="551" r="12" fill="#fff" opacity=".8" filter="url(#ribbon-glow)"/>
+        <circle cx="255" cy="160" r="17" fill="#d7ff36"/>
+        <circle cx="255" cy="160" r="31" fill="none" stroke="#fff" stroke-opacity=".8"/>
       </g>
     </svg>
-    <button class="sculpture-handle" type="button" aria-label="Transformer la sculpture liquide" data-glass-object></button>
+    <svg class="hero-art hero-art-front" viewBox="0 0 1200 800" role="presentation">
+      <path class="foreground-ribbon" d="M-20 558 C180 470 280 478 415 526 C552 575 674 611 812 532 C958 450 1055 362 1230 352" fill="none" stroke="url(#ribbon-spectrum)" stroke-width="31" stroke-linecap="round"/>
+      <path d="M-20 550 C180 462 280 470 415 518 C552 567 674 603 812 524 C958 442 1055 354 1230 344" fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="3" stroke-linecap="round" filter="url(#ribbon-glow)"/>
+    </svg>
   </div>
+  <button class="material-orb" type="button" data-material-drag aria-label="Déplacer la petite forme lumineuse"></button>
+  <button class="material-control" type="button" data-material-transform aria-pressed="false">FAIRE ÉVOLUER LA MATIÈRE <span>↗</span></button>
   <div class="hero-main">
     <p class="hero-overline">PORTFOLIO — 2026 / 2027</p>
-    <h1 class="hero-title reveal">MARIE<br><span>CABOCHE</span></h1>
-    <div class="hero-bottom reveal">
+    <h1 class="hero-title">MARIE<br><span>CABOCHE</span></h1>
+    <div class="hero-bottom">
       <p>Gestion de projet · Événementiel<br>Communication · Design graphique</p>
       <a class="round-link" href="#projets" aria-label="Découvrir les projets">↓</a>
     </div>
