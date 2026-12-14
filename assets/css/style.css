@@ -3531,3 +3531,59 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .home-world .hero-light-orbit-b{width:70%;height:80%;left:28%;top:7%}
 }
 @media(prefers-reduced-motion:reduce){.liquid-fold,.liquid-fold-edge,.hero-light-orbit{animation:none!important}}
+
+
+/* HERO REBUILD — clear editorial hierarchy, one liquid-glass sculpture. */
+.home-world{
+  --pointer-x:0px;--pointer-y:0px;--sculpture-tilt:0deg;--sculpture-pull:1;
+  min-height:calc(100svh - 72px);height:min(920px,calc(100svh - 72px));
+  padding:0 7vw;display:flex;justify-content:center;isolation:isolate;
+  background:radial-gradient(ellipse at 76% 43%,#ff91b7 0%,transparent 34%),radial-gradient(ellipse at 22% 78%,#d7ff36 0%,transparent 28%),linear-gradient(122deg,#4d63ff 0%,#7867ed 43%,#ff6c9c 100%);
+}
+.home-world:before,.home-world:after{display:none!important}
+.home-world .hero-composition{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.home-world .hero-sculpture{position:absolute;width:min(78vw,980px);height:auto;right:-5%;top:50%;transform:translate3d(var(--pointer-x),calc(-50% + var(--pointer-y)),0) rotate(var(--sculpture-tilt)) scale(var(--sculpture-pull));transform-origin:50% 50%;overflow:visible;transition:transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 42px 44px #20104b45)}
+.home-world .sculpture-volume{transform-origin:center;animation:sculpture-breathe 12s ease-in-out infinite alternate}
+.home-world .sculpture-main{stroke:#ffffff9c;stroke-width:2}
+.home-world .sculpture-inner{opacity:.9;mix-blend-mode:screen}
+.home-world .sculpture-shadow{opacity:.78}
+.home-world .sculpture-glint{opacity:.92;filter:drop-shadow(0 0 9px #fff)}
+.home-world .sculpture-glint-small{opacity:.62;filter:drop-shadow(0 0 7px #fff)}
+.home-world .sculpture-handle{pointer-events:auto;position:absolute;z-index:3;right:13%;top:30%;width:30%;height:44%;border:0;background:transparent;cursor:grab}
+.home-world .hero-main{z-index:4;width:100%;max-width:1500px;margin:auto;padding:8vh 0 7vh;pointer-events:none}
+.home-world .hero-overline{font:10px var(--mono);letter-spacing:.16em;margin:0 0 30px;color:#fff;position:relative;z-index:5}
+.home-world .hero-title{position:relative;z-index:5;width:max-content;max-width:100%;font-size:clamp(86px,16.8vw,250px);line-height:.75;letter-spacing:-.105em;color:#fff;margin:0;text-shadow:0 4px 0 #ffffff35,0 18px 50px #25104c55;animation:hero-name-glow 5s ease-in-out infinite alternate}
+.home-world .hero-title span{color:var(--acid)}
+.home-world .hero-title .hero-line-glyphs{display:inline-flex;white-space:nowrap}
+.home-world .hero-title .hero-letter{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s,text-shadow .35s}
+.home-world .hero-title .hero-letter:hover{transform:translateY(-9px) rotate(-3deg);color:#ffb6ce;text-shadow:0 0 28px #fff}
+.home-world .hero-bottom{z-index:5;position:relative;max-width:100%;margin-top:7vh;display:flex;align-items:end;justify-content:space-between}
+.home-world .hero-bottom p{font-size:12px;line-height:1.55;font-weight:600;color:#fff;margin:0;border-left:1px solid #ffffffa8;padding:4px 0 4px 15px}
+.home-world .round-link{border-color:#fff;color:#fff;pointer-events:auto}
+.home-world .round-link:hover{background:var(--acid);color:#171717;border-color:var(--acid)}
+.home-world .hero-sticker{z-index:6;top:15%;right:9%;width:clamp(88px,9vw,126px);height:clamp(88px,9vw,126px);background:var(--acid);color:#171717;border:1px solid #fff;box-shadow:8px 9px 0 #171717,0 18px 42px #21104b35;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.home-world .hero-sticker:hover{transform:rotate(0deg) scale(1.08) translateY(-5px)}
+.home-world .hero-scroll{position:absolute;z-index:6;right:7vw;bottom:28px;display:flex;align-items:center;gap:12px;color:#fff;font:9px var(--mono);letter-spacing:.14em}
+.home-world .hero-scroll i{display:block;width:48px;height:1px;background:#fff;position:relative}
+.home-world .hero-scroll i:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:1px solid #fff;border-top:1px solid #fff;transform:rotate(45deg)}
+.home-world.sculpture-near .hero-sculpture{filter:drop-shadow(0 48px 52px #20104b60) saturate(1.12)}
+.home-world.sculpture-transformed .sculpture-volume{transform:rotate(-12deg) scale(1.08)}
+@keyframes sculpture-breathe{0%{transform:translateY(-1.2%) rotate(-2deg) scale(.99)}100%{transform:translateY(1.2%) rotate(2deg) scale(1.025)}}
+@keyframes hero-name-glow{0%{text-shadow:0 4px 0 #ffffff35,0 18px 50px #25104c45}100%{text-shadow:0 4px 0 #ffffff45,0 18px 55px #25104c75,0 0 34px #ffffff38}}
+@media(max-width:700px){
+ .home-world{height:calc(100svh - 62px);min-height:690px;padding:0 6vw;background:radial-gradient(ellipse at 72% 38%,#ff91b7 0%,transparent 37%),linear-gradient(155deg,#4d63ff 0%,#8666e8 52%,#f16b9e 100%)}
+ .home-world .hero-sculpture{width:128vw;max-width:none;right:-43%;top:43%;opacity:.94}
+ .home-world .hero-main{padding:10vh 0 13vh;justify-content:center}
+ .home-world .hero-overline{font-size:8px;margin-bottom:26px}
+ .home-world .hero-title{font-size:clamp(65px,17.4vw,132px);line-height:.82;letter-spacing:-.105em}
+ .home-world .hero-bottom{margin-top:8vh}
+ .home-world .hero-bottom p{font-size:10px;max-width:70%}
+ .home-world .hero-sticker{top:9%;right:6%;width:76px;height:76px;font-size:8px}
+ .home-world .sculpture-handle{right:1%;top:25%;width:58%;height:45%}
+ .home-world .hero-scroll{right:6vw;bottom:22px;font-size:8px}
+ .home-world .hero-scroll i{width:25px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-world .sculpture-volume,.home-world .hero-title{animation:none!important}
+ .home-world .hero-sculpture,.home-world .hero-title .hero-letter{transition:none!important}
+}
