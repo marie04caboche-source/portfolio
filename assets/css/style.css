@@ -3312,24 +3312,3 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   .home-world .hero-title .hero-letter{transition:none!important}
 }
 
-
-/* HERO REBUILD — a living, tactile liquid sculpture, not floating decoration. */
-.home-world{isolation:isolate;--fluid-pointer-x:50%;--fluid-pointer-y:42%}
-.hero-fluid-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:normal}
-.home-world-grid{z-index:0}
-.home-glass-field,.home-world-orbit{z-index:1}
-.hero-main{z-index:3}
-.hero-sticker{z-index:4}
-.hero-topline,.hero-marquee,.home-world-scroll{position:relative;z-index:4}
-.hero-interaction-note{position:absolute;right:4.7vw;bottom:calc(68px + 3.2vh);z-index:4;display:flex;align-items:center;gap:12px;font:9px var(--mono);letter-spacing:.13em;opacity:.72}
-.hero-interaction-note i{width:26px;height:1px;background:currentColor;display:block;transform-origin:left;animation:fluid-note-pulse 2.4s ease-in-out infinite}
-.hero-title{position:relative;z-index:3;text-shadow:0 2px 0 #ffffff25}
-.hero-title .hero-letter{position:relative;z-index:2;transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .32s}
-.hero-title .hero-letter.is-near{filter:drop-shadow(0 5px 10px #4d63ff32)}
-.hero-liquid-mass{display:none!important}
-.hero-light-orbit{opacity:.42}
-.home-glass-object{z-index:3;cursor:grab;touch-action:none}
-.home-glass-object.is-dragging{cursor:grabbing}
-@keyframes fluid-note-pulse{0%,100%{transform:scaleX(.45);opacity:.35}50%{transform:scaleX(1);opacity:1}}
-@media(max-width:700px){.hero-interaction-note{right:5vw;bottom:calc(58px + 2vh);font-size:7px}.hero-fluid-canvas{opacity:.9}}
-@media(prefers-reduced-motion:reduce){.hero-interaction-note i{animation:none}}
