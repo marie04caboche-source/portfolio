@@ -3,86 +3,119 @@ layout: default
 title: Accueil
 ---
 <main>
-  <section class="hero home-world" id="top">
-  <div class="hero-atmosphere" aria-hidden="true"></div>
-  <div class="hero-material" aria-hidden="true">
-    <svg class="hero-art hero-art-back" viewBox="0 0 1200 800" role="presentation">
+  <section class="hero home-world prism-hero" id="top" aria-labelledby="hero-title">
+  <div class="prism-noise" aria-hidden="true"></div>
+  <div class="prism-lightfield" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="prism-particles" data-prism-particles aria-hidden="true"></canvas>
+
+  <div class="prism-stage" aria-hidden="true">
+    <svg class="prism-sculpture" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <linearGradient id="ribbon-spectrum" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#fff5f7"/>
-          <stop offset=".18" stop-color="#ff8ab2"/>
-          <stop offset=".43" stop-color="#d94b98"/>
-          <stop offset=".68" stop-color="#626cff"/>
-          <stop offset=".88" stop-color="#a8a0ff"/>
-          <stop offset="1" stop-color="#d7ff36"/>
+        <linearGradient id="prism-glass-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".94"/>
+          <stop offset=".16" stop-color="#ffb5d4" stop-opacity=".86"/>
+          <stop offset=".38" stop-color="#e84f9e" stop-opacity=".74"/>
+          <stop offset=".62" stop-color="#6874ff" stop-opacity=".82"/>
+          <stop offset=".84" stop-color="#b5b4ff" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#d7ff36" stop-opacity=".92"/>
         </linearGradient>
-        <linearGradient id="ribbon-shadow" x1="0" y1="0" x2=".2" y2="1">
-          <stop stop-color="#fff" stop-opacity=".85"/>
-          <stop offset=".28" stop-color="#ffb5d1" stop-opacity=".42"/>
-          <stop offset=".72" stop-color="#302a91" stop-opacity=".58"/>
-          <stop offset="1" stop-color="#151044" stop-opacity=".72"/>
+        <linearGradient id="prism-glass-b" x1="0" y1="1" x2="1" y2="0">
+          <stop stop-color="#25206d" stop-opacity=".94"/>
+          <stop offset=".25" stop-color="#676aff" stop-opacity=".86"/>
+          <stop offset=".52" stop-color="#f8a4d0" stop-opacity=".8"/>
+          <stop offset=".76" stop-color="#fff" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#d7ff36" stop-opacity=".82"/>
         </linearGradient>
-        <linearGradient id="ribbon-light" x1="0" y1="0" x2="1" y2=".2">
-          <stop stop-color="#fff" stop-opacity=".08"/>
-          <stop offset=".24" stop-color="#fff" stop-opacity=".95"/>
-          <stop offset=".48" stop-color="#ffdaea" stop-opacity=".18"/>
-          <stop offset=".74" stop-color="#fff" stop-opacity=".8"/>
-          <stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+        <linearGradient id="prism-glass-c" x1="0" y1="0" x2=".85" y2="1">
+          <stop stop-color="#fff" stop-opacity=".86"/>
+          <stop offset=".3" stop-color="#d7ff36" stop-opacity=".58"/>
+          <stop offset=".62" stop-color="#7c83ff" stop-opacity=".74"/>
+          <stop offset="1" stop-color="#ff6fa9" stop-opacity=".8"/>
         </linearGradient>
-        <radialGradient id="orb-pearl" cx=".28" cy=".2" r=".82">
-          <stop stop-color="#fff"/>
-          <stop offset=".2" stop-color="#ffe2ed"/>
-          <stop offset=".48" stop-color="#ff75aa"/>
-          <stop offset=".76" stop-color="#6b69ff"/>
-          <stop offset="1" stop-color="#25206e"/>
+        <linearGradient id="prism-edge" x1="0" y1="0" x2="1" y2=".2">
+          <stop stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".2" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset=".52" stop-color="#fff" stop-opacity=".24"/>
+          <stop offset=".78" stop-color="#d7ff36" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="prism-core" cx=".35" cy=".28" r=".78">
+          <stop stop-color="#fff" stop-opacity=".96"/>
+          <stop offset=".14" stop-color="#ffcae2" stop-opacity=".9"/>
+          <stop offset=".38" stop-color="#a8a2ff" stop-opacity=".72"/>
+          <stop offset=".68" stop-color="#4547b9" stop-opacity=".56"/>
+          <stop offset="1" stop-color="#17134d" stop-opacity=".08"/>
         </radialGradient>
-        <filter id="ribbon-depth" x="-30%" y="-30%" width="160%" height="170%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
-          <feOffset dx="0" dy="28"/>
-          <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
-          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        <filter id="prism-depth" x="-35%" y="-35%" width="170%" height="180%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="24" result="blur"/>
+          <feOffset dx="0" dy="30" result="offset"/>
+          <feColorMatrix in="offset" type="matrix" values="0 0 0 0 .04 0 0 0 0 .03 0 0 0 0 .22 0 0 0 .48 0" result="shadow"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
-        <filter id="ribbon-glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="7" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <filter id="prism-soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="10" result="g"/>
+          <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
+        <clipPath id="prism-window"><path d="M385 190 C515 65 745 64 890 195 C1018 311 1012 490 880 610 C753 724 535 724 397 608 C258 491 259 315 385 190Z"/></clipPath>
       </defs>
-      <g class="ribbon-sculpture" filter="url(#ribbon-depth)">
-        <path class="ribbon-back" d="M170 205 C290 74 442 76 555 183 C626 250 668 337 768 331 C867 325 930 224 1040 173 L1090 255 C963 323 907 425 759 429 C620 433 566 322 494 252 C412 173 314 178 221 283 Z" fill="url(#ribbon-shadow)"/>
-        <path class="ribbon-main" d="M92 520 C194 359 302 248 450 264 C578 278 620 408 757 400 C885 392 935 219 1098 183 L1140 273 C984 316 943 493 771 506 C601 519 550 383 439 369 C329 355 239 456 160 590 Z" fill="url(#ribbon-spectrum)"/>
-        <path class="ribbon-fold" d="M164 493 C267 359 344 303 447 317 C565 333 622 452 762 448 C886 445 949 312 1075 257 C1000 359 936 484 774 478 C614 472 553 352 448 350 C343 348 256 430 164 493Z" fill="url(#ribbon-shadow)" opacity=".72"/>
-        <path class="ribbon-edge" d="M126 526 C228 371 320 274 451 284 C580 294 625 425 758 420 C882 414 942 248 1113 213" fill="none" stroke="url(#ribbon-light)" stroke-width="8" stroke-linecap="round"/>
-        <path class="ribbon-edge ribbon-edge-low" d="M190 568 C292 454 365 393 448 397 C566 400 618 494 766 492 C902 490 959 373 1078 312" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
-        <path class="ribbon-crease" d="M236 244 C326 157 415 156 495 230 C567 296 610 381 713 388" fill="none" stroke="#fff" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
+
+      <g class="prism-geometry">
+        <ellipse cx="665" cy="425" rx="480" ry="310" transform="rotate(-17 665 425)" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.5"/>
+        <ellipse cx="665" cy="425" rx="530" ry="365" transform="rotate(22 665 425)" fill="none" stroke="#d7ff36" stroke-opacity=".48" stroke-width="1"/>
+        <path d="M180 680 C370 570 440 250 730 170 S1030 230 1110 110" fill="none" stroke="url(#prism-edge)" stroke-width="2"/>
+        <path d="M190 180 C360 330 360 620 650 720 S980 650 1120 770" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
+        <path d="M300 80 L1030 810 M1020 70 L260 790" stroke="#fff" stroke-opacity=".12" stroke-width="1"/>
       </g>
-      <g class="sculpture-orbit">
-        <ellipse cx="850" cy="210" rx="250" ry="76" transform="rotate(-27 850 210)" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
-        <ellipse cx="850" cy="210" rx="284" ry="105" transform="rotate(18 850 210)" fill="none" stroke="#d7ff36" stroke-opacity=".58" stroke-width="1.5"/>
+
+      <g class="prism-body" filter="url(#prism-depth)">
+        <path class="prism-shell prism-shell-shadow" d="M360 226 C425 104 588 57 741 104 C912 156 1034 296 1011 431 C991 547 862 625 737 608 C608 590 563 476 478 447 C401 421 318 489 259 433 C206 383 276 295 360 226Z" fill="#17134f" opacity=".8"/>
+        <path class="prism-shell prism-shell-back" d="M350 216 C436 105 585 83 718 117 C867 156 1001 278 1000 403 C999 527 884 614 757 597 C627 580 585 468 490 430 C401 394 321 478 261 413 C209 357 275 282 350 216Z" fill="url(#prism-glass-b)" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
+        <path class="prism-shell prism-shell-top" d="M370 197 C477 85 622 93 742 151 C844 201 912 304 879 394 C847 485 744 513 661 461 C580 411 547 319 462 307 C390 297 319 358 282 307 C248 260 311 251 370 197Z" fill="url(#prism-glass-a)" stroke="#fff" stroke-opacity=".84" stroke-width="2"/>
+        <path class="prism-shell prism-shell-fold" d="M288 409 C363 343 427 331 493 359 C579 395 615 501 718 525 C818 549 907 487 957 416 C940 544 843 645 714 642 C566 639 531 531 429 505 C365 488 321 509 288 409Z" fill="url(#prism-glass-c)" stroke="#fff" stroke-opacity=".74" stroke-width="2"/>
+        <path class="prism-shell prism-shell-front" d="M403 536 C486 456 545 420 622 438 C724 461 755 560 844 568 C924 576 1002 516 1040 446 C1024 585 920 691 777 700 C627 709 543 628 465 616 C420 609 389 588 403 536Z" fill="url(#prism-glass-b)" stroke="#fff" stroke-opacity=".78" stroke-width="2"/>
+        <path d="M347 232 C449 127 576 109 707 150 C824 187 913 277 926 364" fill="none" stroke="url(#prism-edge)" stroke-width="8" stroke-linecap="round" filter="url(#prism-soft-glow)"/>
+        <path d="M305 405 C396 330 461 334 524 378 C610 438 641 542 750 560 C842 575 924 520 972 456" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M435 553 C520 483 576 472 635 492 C719 521 760 620 859 618" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="2"/>
+        <path d="M510 170 C560 145 635 148 689 172 C759 202 801 253 816 302" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
+        <g clip-path="url(#prism-window)" opacity=".72">
+          <ellipse cx="675" cy="410" rx="230" ry="178" fill="url(#prism-core)" opacity=".8"/>
+          <ellipse cx="675" cy="410" rx="180" ry="132" transform="rotate(-22 675 410)" fill="none" stroke="#fff" stroke-opacity=".76" stroke-width="2"/>
+          <ellipse cx="675" cy="410" rx="128" ry="94" transform="rotate(25 675 410)" fill="none" stroke="#d7ff36" stroke-opacity=".72" stroke-width="2"/>
+          <path d="M485 445 C565 327 702 288 836 359" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+        </g>
       </g>
-      <g class="sculpture-pebbles">
-        <circle cx="1010" cy="565" r="44" fill="url(#orb-pearl)"/>
-        <circle cx="1000" cy="551" r="12" fill="#fff" opacity=".8" filter="url(#ribbon-glow)"/>
-        <circle cx="255" cy="160" r="17" fill="#d7ff36"/>
-        <circle cx="255" cy="160" r="31" fill="none" stroke="#fff" stroke-opacity=".8"/>
+
+      <g class="prism-flare" filter="url(#prism-soft-glow)">
+        <path d="M870 170 L890 215 L940 232 L890 249 L872 296 L854 249 L806 232 L854 215Z" fill="#fff" opacity=".92"/>
+        <circle cx="330" cy="610" r="8" fill="#d7ff36"/>
+        <circle cx="1010" cy="340" r="6" fill="#fff"/>
       </g>
     </svg>
-    <svg class="hero-art hero-art-front" viewBox="0 0 1200 800" role="presentation">
-      <path class="foreground-ribbon" d="M-20 558 C180 470 280 478 415 526 C552 575 674 611 812 532 C958 450 1055 362 1230 352" fill="none" stroke="url(#ribbon-spectrum)" stroke-width="31" stroke-linecap="round"/>
-      <path d="M-20 550 C180 462 280 470 415 518 C552 567 674 603 812 524 C958 442 1055 354 1230 344" fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="3" stroke-linecap="round" filter="url(#ribbon-glow)"/>
-    </svg>
+    <div class="prism-orbit orbit-one"></div>
+    <div class="prism-orbit orbit-two"></div>
+    <div class="prism-orbit orbit-three"></div>
   </div>
-  <button class="material-orb" type="button" data-material-drag aria-label="Déplacer la petite forme lumineuse"></button>
-  <button class="material-control" type="button" data-material-transform aria-pressed="false">FAIRE ÉVOLUER LA MATIÈRE <span>↗</span></button>
-  <div class="hero-main">
-    <p class="hero-overline">PORTFOLIO — 2026 / 2027</p>
-    <h1 class="hero-title">MARIE<br><span>CABOCHE</span></h1>
-    <div class="hero-bottom">
-      <p>Gestion de projet · Événementiel<br>Communication · Design graphique</p>
-      <a class="round-link" href="#projets" aria-label="Découvrir les projets">↓</a>
+
+  <div class="prism-content">
+    <div class="prism-meta">
+      <p class="hero-overline">PORTFOLIO CRÉATIF <span>—</span> 2026 / 2027</p>
+      <p class="prism-index">01 <i></i> 04</p>
+    </div>
+    <h1 class="hero-title" id="hero-title"><span class="title-line title-first">MARIE</span><span class="title-line title-second">CABOCHE<span class="title-period">.</span></span></h1>
+    <div class="prism-bottomline">
+      <p class="prism-tagline">DES IDÉES, DES PROJETS,<br><strong>DU MOUVEMENT.</strong></p>
+      <p class="prism-fields">GESTION DE PROJET <b>·</b> ÉVÉNEMENTIEL<br>COMMUNICATION <b>·</b> DESIGN GRAPHIQUE</p>
+      <a class="prism-enter" href="#apropos" aria-label="Entrer dans le portfolio"><span>ENTRER DANS L'UNIVERS</span><i>↘</i></a>
     </div>
   </div>
+
   <a class="hero-sticker" href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer" aria-label="Découvrir mon CV"><span>GET TO<br>KNOW ME</span><b>↗</b></a>
-  <div class="hero-scroll" aria-hidden="true"><span>SCROLL POUR EXPLORER</span><i></i></div>
+
+  <button class="prism-handle" type="button" data-prism-handle aria-label="Déplacer la matière lumineuse" title="Déplacer la matière"><span></span></button>
+  <button class="prism-transform" type="button" data-prism-transform aria-pressed="false"><span class="transform-mark">✳</span><span data-transform-label>FAIRE ÉVOLUER LA MATIÈRE</span><span class="transform-arrow">↗</span></button>
+
+  <div class="prism-scroll" aria-hidden="true"><span>SCROLL POUR EXPLORER</span><i></i></div>
+  <div class="prism-coordinates" aria-hidden="true">46° 12' N&nbsp;&nbsp; 1° 33' E</div>
 </section>
 
   <div class="world-transition transition-identity" data-world-transition aria-hidden="true">
