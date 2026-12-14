@@ -3312,3 +3312,48 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   .home-world .hero-title .hero-letter{transition:none!important}
 }
 
+
+
+/* HERO — layered liquid typography, sculptural ribbons and tactile depth */
+.home-world{background-color:#d7ff36;background-image:radial-gradient(ellipse at 74% 38%,#ff7fa4 0,transparent 29%),radial-gradient(ellipse at 27% 68%,#8190ff 0,transparent 31%),linear-gradient(125deg,#d7ff36 0%,#e6ff73 43%,#c9d2ff 100%)}
+.home-world:before{opacity:.34;background:linear-gradient(115deg,transparent 49.85%,#17171718 50%,transparent 50.15%),linear-gradient(25deg,transparent 49.85%,#17171712 50%,transparent 50.15%)}
+.home-world-grid{opacity:.08;background-size:74px 74px}
+.hero-material-stage{inset:-5% -7% 0;z-index:1;overflow:visible;perspective:1400px;opacity:1}
+.hero-material-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.liquid-shadow{fill:#4d63ff;opacity:.16;filter:url(#liquid-soft);transform:translateY(24px)}
+.liquid-ribbon{fill:none;stroke:url(#liquid-spectrum);stroke-width:116;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 28px 22px #4d63ff30);opacity:.76}
+.liquid-ribbon-a{stroke-width:126;opacity:.84}
+.liquid-ribbon-b{stroke:url(#liquid-edge);stroke-width:62;opacity:.8;transform:translateY(12px)}
+.liquid-ribbon-c{stroke:#fff;stroke-width:3;opacity:.72;filter:drop-shadow(0 0 12px #fff)}
+.liquid-thread{fill:none;stroke:#fff;stroke-width:3;opacity:.82;filter:drop-shadow(0 0 10px #fff);stroke-dasharray:12 16;animation:liquid-thread-flow 18s linear infinite}
+.liquid-highlight{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.88;filter:drop-shadow(0 0 8px #fff)}
+.hero-light-orbit{position:absolute;display:block;border:1px solid #fff9;border-radius:50%;filter:drop-shadow(0 0 12px #fff);pointer-events:none}
+.hero-light-orbit-a{width:72%;height:42%;left:10%;top:24%;transform:rotate(-17deg)}
+.hero-light-orbit-b{width:40%;height:88%;left:47%;top:3%;transform:rotate(32deg);border-color:#4d63ff65}
+.home-glass-field:before{left:31%;top:14%;width:48%;height:68%;border-radius:48% 52% 38% 62% / 53% 37% 63% 47%;background:linear-gradient(130deg,#ffffff72 0%,#ffffff08 28%,#ff5e8a38 47%,#4d63ff28 72%,#ffffff30 100%);box-shadow:inset 18px 22px 40px #ffffff90,inset -20px -22px 45px #4d63ff30,0 35px 85px #4d63ff20;opacity:.72;transform:rotate(-14deg)}
+.home-glass-field:after{left:18%;top:36%;width:66%;height:27%;border:2px solid #fff9;border-left-color:#4d63ff85;border-right-color:#ff5e8a99;border-radius:50%;filter:drop-shadow(0 0 15px #fff);transform:rotate(-18deg);opacity:.82}
+.home-glass-object{z-index:2}
+.home-glass-object-one{right:13%;top:21%;width:clamp(92px,12vw,170px);height:clamp(130px,17vw,235px);border-radius:58% 42% 66% 34% / 42% 62% 38% 58%;background:linear-gradient(135deg,#fff9,#ff5e8a78 34%,#4d63ff9c 68%,#fff8);transform:rotate(24deg);box-shadow:inset 18px 12px 30px #ffffffb8,inset -18px -18px 38px #4d63ff55,0 28px 65px #17171725}
+.home-glass-object-two{left:12%;bottom:18%;width:clamp(74px,9vw,126px);height:clamp(105px,13vw,182px);border-radius:42% 58% 36% 64% / 62% 38% 62% 38%;background:linear-gradient(145deg,#fff9 0%,#4d63ff9c 38%,#ff5e8a8c 72%,#fff8);transform:rotate(-31deg)}
+.home-glass-object-three{right:34%;top:13%;width:clamp(48px,6vw,82px);height:clamp(72px,9vw,124px);border-radius:50% 50% 42% 58%;background:linear-gradient(145deg,#fff,#d7ff3680 35%,#4d63ff8c 72%,#fff9);transform:rotate(52deg)}
+.home-world .hero-main{z-index:4}
+.home-world .hero-title{position:relative;z-index:4;text-shadow:0 2px 0 #fff8,0 12px 35px #4d63ff24}
+.home-world .hero-title .hero-letter{position:relative;display:inline-block;transform:translate3d(var(--letter-x,0),var(--letter-y,0),0) rotate(var(--letter-r,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s}
+.home-world .hero-title .hero-letter.is-near{filter:drop-shadow(0 0 16px #fff) drop-shadow(0 8px 0 #ff5e8a38)}
+.home-world .hero-title span .hero-letter{color:#4d63ff}
+.home-world .hero-sticker{z-index:6}
+.home-world .hero-marquee{z-index:7}
+@keyframes liquid-thread-flow{to{stroke-dashoffset:-280}}
+@media(max-width:700px){
+ .hero-material-stage{inset:5% -44% 4% -38%;opacity:.8}
+ .liquid-ribbon{stroke-width:88}.liquid-ribbon-a{stroke-width:94}.liquid-ribbon-b{stroke-width:45}
+ .hero-light-orbit-a{width:105%;height:36%;left:-2%;top:40%}
+ .hero-light-orbit-b{width:68%;height:82%;left:30%;top:8%}
+ .home-glass-field:before{left:18%;top:20%;width:70%;height:55%}
+ .home-glass-field:after{left:4%;top:38%;width:94%;height:24%}
+ .home-glass-object-one{right:3%;top:18%;width:70px;height:100px}
+ .home-glass-object-two{left:1%;bottom:17%;width:60px;height:84px}
+ .home-glass-object-three{right:35%;top:12%;width:42px;height:62px}
+ .home-world .hero-title{font-size:clamp(68px,17.4vw,132px)}
+}
+@media(prefers-reduced-motion:reduce){.liquid-thread{animation:none!important}}
