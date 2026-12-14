@@ -1,74 +1,74 @@
-/* HERO — independent liquid-glass objects, editorial typography, restrained motion. */
+/* Homepage hero — static colour and typography study. Motion is intentionally paused. */
 .home-world.prism-hero{
- --px:0;--py:0;position:relative;isolation:isolate;overflow:hidden;
- min-height:min(940px,calc(100svh - 72px));height:calc(100svh - 72px);
- padding:0 clamp(24px,7vw,112px);display:flex;align-items:center;color:#fff;
- background:radial-gradient(ellipse at 82% 25%,#8059b9 0,transparent 35%),radial-gradient(ellipse at 16% 88%,#bd397f 0,transparent 38%),linear-gradient(118deg,#17164f 0%,#252b83 48%,#443c9b 78%,#743c83 100%);
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:calc(100svh - 72px);height:calc(100svh - 72px);
+  padding:0 clamp(24px,7vw,112px);
+  display:flex;align-items:center;
+  color:#171717;background:#d7ff36;
 }
-.home-world.prism-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.14;background-image:linear-gradient(90deg,#fff 1px,transparent 1px),linear-gradient(#fff 1px,transparent 1px);background-size:9vw 9vw;mask-image:radial-gradient(ellipse at 72% 45%,#000,transparent 78%)}
-.home-world.prism-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#10103c55,transparent 58%),radial-gradient(ellipse at center,transparent 35%,#10103f38)}
-.prism-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.12;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.prism-backlight{position:absolute;z-index:1;right:5%;top:4%;width:58vw;height:58vw;max-height:90vh;max-width:90vh;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#d8d2ff18 0 18%,#ffb8d51a 35%,transparent 68%);animation:backlight-drift 24s ease-in-out infinite alternate}
-.prism-composition{position:absolute;z-index:2;inset:0 0 0 29%;pointer-events:none;transform:translate3d(calc(var(--px)*-12px),calc(var(--py)*-9px),0);transition:transform .8s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.prism-art{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
-.art-object{transform-box:fill-box;transform-origin:center;transition:transform 1.15s cubic-bezier(.2,.7,.2,1),filter 1s}
-.object-arch{animation:arch-float 17s ease-in-out infinite alternate}
-.object-ribbon{animation:ribbon-float 21s ease-in-out infinite alternate}
-.object-orb{animation:orb-float 14s ease-in-out infinite alternate}
-.art-rails{transform-origin:60% 50%;animation:rail-drift 42s linear infinite}
-.art-sparkles{opacity:.8;animation:sparkle 5s ease-in-out infinite alternate}
-.prism-composition.is-hovered .object-arch{transform:translate(-12px,-17px) rotate(-5deg) scale(1.035)}
-.prism-composition.is-hovered .object-ribbon{transform:translate(16px,9px) rotate(3deg) scale(1.025)}
-.prism-composition.is-hovered .object-orb{transform:translate(13px,-18px) scale(1.12)}
-.prism-reflection{position:absolute;display:block;pointer-events:none;border-radius:50%;filter:blur(16px);mix-blend-mode:screen}
-.reflection-a{width:24vw;height:10vw;right:8%;top:23%;background:#ffb5d43b;transform:rotate(-25deg)}
-.reflection-b{width:19vw;height:8vw;right:30%;bottom:18%;background:#d7ff3630;transform:rotate(22deg)}
-.prism-content{position:relative;z-index:5;width:min(100%,1500px);margin:0 auto;padding:5.5vh 0 4vh;pointer-events:none}
-.prism-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(35px,6vh,78px)}
-.hero-overline,.prism-index{font:10px var(--mono);letter-spacing:.2em;color:#fff;margin:0}
-.hero-overline span{color:#d7ff36;padding:0 7px}
-.prism-index{display:flex;align-items:center;gap:12px;opacity:.76}.prism-index i{width:40px;height:1px;background:#ffffffa8}
-.home-world.prism-hero .hero-title{position:relative;z-index:5;display:flex;flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin:0;color:#fff;font-size:clamp(88px,15.3vw,228px);font-weight:800;line-height:.75;letter-spacing:-.105em;text-shadow:0 5px 0 #ffffff20,0 22px 55px #09082f78;animation:prism-title-glow 5.5s ease-in-out infinite alternate;pointer-events:auto;cursor:default}
-.home-world.prism-hero .title-line{display:block;white-space:nowrap;position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1),letter-spacing .7s}
-.home-world.prism-hero .title-first{color:#fff}.home-world.prism-hero .title-second{color:#d7ff36}.home-world.prism-hero .title-period{color:#ff8db9;letter-spacing:-.08em}
-.home-world.prism-hero .hero-title:hover .title-first{transform:translateX(12px);letter-spacing:-.09em}
-.home-world.prism-hero .hero-title:hover .title-second{transform:translateX(-5px);letter-spacing:-.09em}
-.home-world.prism-hero .hero-title:after{content:"";position:absolute;inset:-.1em -0.05em;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffffa8 49%,transparent 62%);transform:translateX(-115%);mix-blend-mode:screen}
-.home-world.prism-hero .hero-title:hover:after{animation:title-sheen 1.15s ease-out}
-.prism-bottomline{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:clamp(54px,9vh,105px);max-width:850px}
-.prism-fields{margin:0;padding-left:17px;border-left:1px solid #ffffff75;color:#fff;font:9px/1.9 var(--mono);letter-spacing:.1em;opacity:.9}.prism-fields b{color:#d7ff36;padding:0 5px}
-.prism-enter{pointer-events:auto;display:flex;align-items:center;gap:16px;white-space:nowrap;font:9px var(--mono);letter-spacing:.13em;color:#fff;border-bottom:1px solid #ffffff8a;padding:0 0 10px;transition:color .35s,border-color .35s,gap .4s}
-.prism-enter i{font-style:normal;color:#d7ff36;font-size:19px;transition:transform .4s}.prism-enter:hover{color:#d7ff36;border-color:#d7ff36;gap:25px}.prism-enter:hover i{transform:translate(4px,4px)}
-.home-world.prism-hero .hero-sticker{position:absolute;z-index:8;top:13%;right:7.5%;width:clamp(84px,8vw,116px);height:clamp(84px,8vw,116px);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:50%;background:linear-gradient(145deg,#ffd7e8,#ff6eaa 50%,#c82b82);border:1px solid #fff;color:#17134f;font:9px/1.25 var(--mono);letter-spacing:.04em;box-shadow:8px 9px 0 #11103b,0 20px 48px #08072e70;transform:rotate(10deg);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
-.home-world.prism-hero .hero-sticker b{position:absolute;right:13px;bottom:10px;font-size:18px}.home-world.prism-hero .hero-sticker:hover{transform:rotate(0) translateY(-8px) scale(1.07);box-shadow:11px 13px 0 #11103b,0 24px 54px #08072e88}
-.prism-hint{position:absolute;z-index:7;right:7.5%;bottom:17%;color:#ffffffa8;font:8px var(--mono);letter-spacing:.16em}.prism-hint span{color:#d7ff36;margin-left:8px}
-.prism-scroll{position:absolute;z-index:7;left:7.2%;bottom:25px;display:flex;align-items:center;gap:13px;color:#fff;font:8px var(--mono);letter-spacing:.18em;opacity:.82}
-.prism-scroll i{width:45px;height:1px;background:#ffffffa8;position:relative;overflow:hidden}.prism-scroll i:after{content:"";position:absolute;left:0;top:0;width:35%;height:1px;background:#d7ff36;animation:scroll-scan 2.8s ease-in-out infinite}
-.prism-coordinates{position:absolute;right:7.5%;bottom:27px;color:#ffffff70;font:8px var(--mono);letter-spacing:.12em}
-@keyframes arch-float{0%{transform:translate3d(0,0,0) rotate(-1deg)}100%{transform:translate3d(0,-12px,0) rotate(1.2deg)}}
-@keyframes ribbon-float{0%{transform:translate3d(0,0,0) rotate(1deg)}100%{transform:translate3d(8px,-9px,0) rotate(-1.3deg)}}
-@keyframes orb-float{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-9px,12px,0)}}
-@keyframes rail-drift{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes sparkle{from{opacity:.45}to{opacity:1}}
-@keyframes backlight-drift{from{transform:translate3d(-1%,1%,0) scale(.96)}to{transform:translate3d(2%,-2%,0) scale(1.04)}}
-@keyframes prism-title-glow{0%{text-shadow:0 5px 0 #ffffff20,0 22px 55px #09082f65}100%{text-shadow:0 5px 0 #ffffff2a,0 22px 65px #09082f85,0 0 34px #ffffff38}}
-@keyframes title-sheen{to{transform:translateX(115%)}}
-@keyframes scroll-scan{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
-@media(max-width:900px){.prism-composition{inset:0 -17% 0 19%;opacity:.9}.home-world.prism-hero .hero-title{font-size:clamp(82px,16vw,150px)}.prism-bottomline{margin-top:8vh}.prism-hint{right:6%;bottom:14%}.home-world.prism-hero .hero-sticker{right:6%;top:9%;width:82px;height:82px;font-size:8px}}
+.home-world.prism-hero:before,.home-world.prism-hero:after{display:none!important;content:none!important}
+.prism-content{position:relative;z-index:2;width:min(100%,1500px);margin:0 auto;padding:7vh 0 5vh}
+.home-world.prism-hero .hero-title{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  width:max-content;max-width:100%;margin:0;
+  color:#171717;font-size:clamp(88px,15.3vw,228px);
+  font-weight:800;line-height:.75;letter-spacing:-.105em;
+  text-shadow:none;animation:none;pointer-events:auto;
+}
+.home-world.prism-hero .title-line{display:block;white-space:nowrap;position:relative}
+.home-world.prism-hero .title-first{color:#171717}
+.home-world.prism-hero .title-second{color:#4d63ff}
+.home-world.prism-hero .hero-letter{
+  display:inline-block;color:inherit;transition:color .18s ease;
+}
+.home-world.prism-hero .hero-letter:hover{color:#ff5e8a}
+.home-world.prism-hero .title-period{color:#ff5e8a;letter-spacing:-.08em}
+.prism-bottomline{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
+  margin-top:clamp(54px,9vh,105px);max-width:850px
+}
+.prism-fields{
+  margin:0;padding-left:17px;border-left:1px solid #17171775;
+  color:#171717;font:9px/1.9 var(--mono);letter-spacing:.1em;opacity:1
+}
+.prism-fields b{color:#4d63ff;padding:0 5px}
+.prism-enter{
+  display:flex;align-items:center;gap:16px;white-space:nowrap;
+  font:9px var(--mono);letter-spacing:.13em;color:#171717;
+  border-bottom:1px solid #17171788;padding:0 0 10px;
+  transition:color .25s,border-color .25s
+}
+.prism-enter i{font-style:normal;color:#4d63ff;font-size:19px}
+.prism-enter:hover{color:#ff5e8a;border-color:#ff5e8a}
+.home-world.prism-hero .hero-sticker{
+  position:absolute;z-index:4;top:13%;right:7.5%;
+  width:clamp(84px,8vw,116px);height:clamp(84px,8vw,116px);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border-radius:50%;background:#ff5e8a;border:1px solid #171717;color:#171717;
+  font:9px/1.25 var(--mono);letter-spacing:.04em;
+  box-shadow:7px 7px 0 #171717;transform:rotate(10deg)
+}
+.home-world.prism-hero .hero-sticker b{position:absolute;right:13px;bottom:10px;font-size:18px}
+@media(max-width:900px){
+ .home-world.prism-hero .hero-title{font-size:clamp(82px,16vw,150px)}
+ .prism-bottomline{margin-top:8vh}
+ .home-world.prism-hero .hero-sticker{right:6%;top:9%;width:82px;height:82px;font-size:8px}
+}
 @media(max-width:600px){
- .home-world.prism-hero{height:auto;min-height:calc(100svh - 62px);padding:0 6vw;align-items:stretch}
- .home-world.prism-hero:before{background-size:18vw 18vw;opacity:.16}
- .prism-composition{inset:8% -48% 5% -5%;opacity:.68}
+ .home-world.prism-hero{height:auto;min-height:calc(100svh - 62px);padding:0 6vw}
  .prism-content{padding:14vh 0 15vh;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 62px)}
- .prism-meta{margin-bottom:clamp(38px,7vh,65px)}.hero-overline,.prism-index{font-size:7px;letter-spacing:.13em}.prism-index i{width:22px}
  .home-world.prism-hero .hero-title{font-size:clamp(62px,17.4vw,108px);line-height:.82;letter-spacing:-.105em}
- .prism-bottomline{margin-top:8vh;gap:18px;align-items:flex-end}.prism-fields{font-size:7px;padding-left:10px}.prism-enter{gap:7px;font-size:7px}
- .home-world.prism-hero .hero-sticker{top:7%;right:6%;width:70px;height:70px;font-size:7px}.home-world.prism-hero .hero-sticker b{right:9px;bottom:7px;font-size:15px}
- .prism-hint{right:6%;bottom:11%;font-size:6px}.prism-scroll{left:6%;bottom:19px;font-size:6px;gap:8px}.prism-scroll i{width:25px}.prism-coordinates{display:none}
+ .prism-bottomline{margin-top:8vh;gap:18px;align-items:flex-end}
+ .prism-fields{font-size:7px;padding-left:10px}
+ .prism-enter{gap:7px;font-size:7px}
+ .home-world.prism-hero .hero-sticker{top:7%;right:6%;width:70px;height:70px;font-size:7px}
+ .home-world.prism-hero .hero-sticker b{right:9px;bottom:7px;font-size:15px}
 }
-@media(max-width:370px){.home-world.prism-hero .hero-title{font-size:16.5vw}.prism-enter{font-size:6px}.prism-fields{font-size:6px}}
-@media(prefers-reduced-motion:reduce){.prism-backlight,.object-arch,.object-ribbon,.object-orb,.art-rails,.art-sparkles,.home-world.prism-hero .hero-title,.prism-scroll i:after{animation:none!important}.prism-composition,.art-object,.home-world.prism-hero .hero-title .title-line{transition:none!important}}
-/* Keep the existing discovery controls: non-matching projects recede, never disappear. */
+@media(max-width:370px){
+ .home-world.prism-hero .hero-title{font-size:16.5vw}
+ .prism-enter{font-size:6px}.prism-fields{font-size:6px}
+}
+/* Project discovery controls remain unchanged. */
 .project-card{transition:opacity .55s ease,filter .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
 .project-card.is-filtered-back{opacity:.28;filter:saturate(.45) blur(.35px);transform:scale(.965)}
 .project-card.is-filtered-match{opacity:1;filter:none;transform:translateY(-7px) scale(1.015);z-index:2}
