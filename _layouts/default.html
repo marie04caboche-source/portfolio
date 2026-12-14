@@ -11,21 +11,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body class="{% if page.title contains 'Média Orléans' %}theme-media{% elsif page.title contains 'TIAM' %}theme-tiam{% elsif page.title contains 'CROUS' or page.title contains 'Faire vivre la résidence' %}theme-crous{% elsif page.title contains 'Explorations' %}theme-explorations{% endif %}">
-  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-lens" aria-hidden="true"></div>
-  {% if page.title == 'Accueil' %}
-  <div class="intro-gateway" data-intro-gateway aria-label="Introduction au portfolio">
-    <div class="intro-gateway-grain" aria-hidden="true"></div>
-    <div class="intro-gateway-top"><span>MC / PORTFOLIO</span><span>GESTION · ÉVÉNEMENTIEL · DESIGN</span></div>
-    <div class="intro-gateway-depth" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      <span class="intro-gateway-cross intro-gateway-cross-a">✳</span>
-      <span class="intro-gateway-cross intro-gateway-cross-b">✳</span>
-      <span class="intro-gateway-axis"></span>
-    </div>
-    <div class="intro-gateway-mark" aria-hidden="true">MC<span>✳</span></div>
-    <div class="intro-gateway-bottom"><span>GESTION DE PROJET · ÉVÉNEMENTIEL · DESIGN</span><button type="button" data-intro-skip>PASSER L’INTRO ↗</button></div>
-  </div>
-  {% endif %}
+  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-lens" aria-hidden="true"></div> 
   <header class="site-nav">
     <a class="brand" href="{{ '/' | relative_url }}">MC<span>✳</span></a>
     <nav><a href="{{ '/' | relative_url }}#projets">PROJETS</a><a href="{{ '/a-propos/' | relative_url }}">À PROPOS</a><a href="{{ '/' | relative_url }}#contact">CONTACT</a></nav>
