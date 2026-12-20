@@ -3642,3 +3642,161 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .media-project-head .media-back-button{padding:10px 12px;font-size:8px}
  .media-intro h2{line-height:1.04!important}
 }
+
+
+/* TIAM — mise au point éditoriale 2025/2026 */
+.tiam-topbar{
+  height:54px!important;min-height:54px!important;padding:0 7vw!important;
+  border:0!important;background:#111116!important;justify-content:flex-start!important;
+}
+.tiam-topbar a{
+  display:inline-flex;align-items:center;gap:10px;color:#f4f1eb!important;
+  border:1px solid #f4f1eb55!important;padding:10px 14px!important;
+  text-decoration:none;font:9px var(--mono);letter-spacing:.1em;
+  transition:background .25s,color .25s,transform .25s;
+}
+.tiam-topbar a:hover{background:var(--tiam-acid);color:#111116!important;transform:translateY(-2px)}
+.tiam-hero{padding-top:8vh!important;padding-bottom:48px!important}
+.tiam-hero-copy{transform:translateY(1.5vh)}
+.tiam-hero-copy>.tiam-full-name{margin-bottom:10px!important}
+.tiam-hero-copy>.tiam-organizer{margin-bottom:8px!important}
+.tiam-hero-copy>.tiam-history{margin-bottom:15px!important}
+.tiam-title{
+  line-height:.86!important;margin-top:12px!important;margin-bottom:42px!important;
+  text-shadow:6px 6px 0 var(--tiam-pink),12px 12px 0 #5368ff25!important;
+}
+.tiam-title .tiam-title-t{color:#fff!important}
+.tiam-title .tiam-title-i{color:var(--tiam-acid)!important}
+.tiam-title .tiam-title-a{color:var(--tiam-pink)!important}
+.tiam-title .tiam-title-m{color:var(--tiam-blue)!important}
+.tiam-title span{transition:transform .45s cubic-bezier(.2,.8,.2,1),color .35s!important}
+.tiam-hero:hover .tiam-title .tiam-title-t{transform:translateY(-6px) rotate(-3deg)}
+.tiam-hero:hover .tiam-title .tiam-title-i{transform:translateY(5px) rotate(3deg)}
+.tiam-hero:hover .tiam-title .tiam-title-a{transform:translateY(-5px) rotate(-3deg)}
+.tiam-hero:hover .tiam-title .tiam-title-m{transform:translateY(5px) rotate(3deg)}
+.tiam-hero-baseline strong{line-height:1.02!important}
+.tiam-hero-baseline strong em{color:var(--tiam-acid)!important}
+.tiam-hero-foot{bottom:18px!important}
+.tiam-international{margin-top:0!important}
+.tiam-social-top{
+  position:relative;z-index:3;justify-content:flex-end!important;gap:28px!important;
+  padding:15px 7vw 17px!important;background:#e8e5de!important;
+  border-bottom:1px solid #11111620;
+}
+.tiam-social-top>span{color:#777;font-size:9px}
+.tiam-social-top a{
+  display:inline-flex;align-items:center;gap:10px;color:#111116!important;
+  border-bottom:2px solid var(--tiam-acid)!important;padding:7px 0!important;
+  font-weight:800;letter-spacing:.08em;
+}
+.tiam-social-top a:hover{color:#e83d70!important}
+.tiam-country-list button{
+  appearance:none;border:0;border-bottom:1px solid #ffffff55;background:transparent;
+  color:#f4f1eb;padding:4px 0 7px;cursor:pointer;
+  font:900 clamp(17px,2.3vw,30px)/1 var(--sans);letter-spacing:-.06em;
+  transition:color .25s,transform .25s,border-color .25s;
+}
+.tiam-country-list button:hover,.tiam-country-list button.is-selected{
+  color:var(--tiam-acid);border-color:var(--tiam-acid);transform:translateY(-4px);
+}
+.tiam-country-gallery[hidden]{display:none!important}
+.tiam-country-gallery{grid-column:1/-1;width:100%;margin-top:18px}
+.tiam-country-gallery-head{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff55;font:9px var(--mono);letter-spacing:.1em}
+.tiam-country-gallery-head button{border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}
+.tiam-editions{padding-top:105px!important}
+.tiam-section-head h2,.tiam-worldwide-head h2,.tiam-process-heading h2,.tiam-event-heading h2{
+  line-height:1.02!important;overflow:visible;padding-bottom:.08em;
+}
+.tiam-edition-visual{
+  display:flex;position:relative;isolation:isolate;overflow:hidden;
+  min-height:clamp(280px,34vw,460px);text-decoration:none;color:#fff;
+}
+.tiam-edition-visual .tiam-edition-number{
+  position:relative!important;z-index:2!important;opacity:1!important;
+  font-size:clamp(150px,25vw,310px)!important;transition:opacity .45s,transform .55s!important;
+}
+.tiam-edition-logo{
+  position:absolute!important;inset:10%!important;width:80%!important;height:80%!important;
+  z-index:1!important;opacity:0;object-fit:contain!important;mix-blend-mode:normal!important;
+  filter:drop-shadow(0 14px 18px #11111630);transition:opacity .45s,transform .55s!important;
+}
+.tiam-edition-visual:hover .tiam-edition-number,
+.tiam-edition-visual:focus-visible .tiam-edition-number{opacity:.08!important;transform:scale(.88) rotate(7deg)!important}
+.tiam-edition-visual:hover .tiam-edition-logo,
+.tiam-edition-visual:focus-visible .tiam-edition-logo{opacity:1;transform:scale(1.04) rotate(-2deg)}
+.tiam-edition-word{z-index:4!important;left:7%;top:8%;color:#fff!important}
+.tiam-edition-mark{z-index:4!important}
+.tiam-edition-shirt>a{display:block;min-width:0;background:#f1efeb}
+.tiam-edition-shirt>a img{display:block}
+.tiam-process{
+  padding:105px 7vw 115px!important;
+  background:
+    radial-gradient(circle at 5% 10%,#ff477e25 0 1px,transparent 2px) 0 0/18px 18px,
+    linear-gradient(125deg,#111321 0 48%,#20213a 48% 100%)!important;
+}
+.tiam-process:after{
+  content:"";position:absolute;width:42vw;aspect-ratio:1;left:-18vw;bottom:-28vw;
+  border:1px solid #d7ff3870;border-radius:50%;
+  box-shadow:0 0 0 25px #d7ff380c,0 0 0 65px #ff477e0c;pointer-events:none;
+}
+.tiam-process-heading{margin-bottom:48px!important}
+.tiam-process-heading h2{line-height:1.02!important}
+.tiam-process-editions{gap:26px!important}
+.tiam-process-edition{
+  position:relative;padding:22px!important;overflow:hidden;
+  background:#f4f1eb!important;box-shadow:0 20px 55px #0004;
+}
+.tiam-process-18{border-top:8px solid var(--tiam-pink)}
+.tiam-process-19{border-top:8px solid var(--tiam-acid)}
+.tiam-process-edition>header{font-size:9px!important;min-height:34px}
+.tiam-process-edition h3{margin:25px 0 13px!important;font-size:clamp(18px,2vw,24px)!important}
+.tiam-assets-grid{gap:12px!important}
+.tiam-assets-grid a{
+  display:grid;place-items:center;min-width:0;overflow:hidden;
+  background:#e8e5df;min-height:150px;padding:10px;
+}
+.tiam-assets-grid img{
+  display:block;width:100%;height:100%;max-height:210px;
+  object-fit:contain!important;transition:transform .4s;
+}
+.tiam-assets-grid a:hover img{transform:scale(1.045)}
+.tiam-logo-tests a{min-height:185px}
+.tiam-shirt-tests a{min-height:185px}
+.tiam-shirt-tests img{max-height:230px}
+.tiam-event-gallery{padding-top:105px!important}
+.tiam-event-heading h2{line-height:1.02!important}
+.tiam-event-grid{align-items:stretch!important}
+.tiam-event-grid figure{min-width:0}
+.tiam-event-grid figure>a{
+  display:grid;place-items:center;overflow:hidden;background:#e7e4de;
+  min-height:230px;
+}
+.tiam-event-grid img{
+  display:block;width:100%;height:clamp(230px,30vw,410px)!important;
+  object-fit:contain!important;background:#e7e4de;
+}
+.tiam-event-grid figcaption{min-height:36px;align-items:center;line-height:1.35}
+.tiam-event-grid .tiam-event-flags{grid-column:2/span 4!important;margin-top:18px!important}
+.tiam-event-grid .tiam-event-flags>a{min-height:300px}
+.tiam-event-grid .tiam-event-flags img{height:clamp(300px,38vw,500px)!important}
+.tiam-event-grid figure:nth-child(2),.tiam-event-grid figure:nth-child(5){margin-top:40px}
+@media(max-width:760px){
+  .tiam-topbar{height:50px!important;min-height:50px!important}
+  .tiam-hero{padding-top:55px!important}
+  .tiam-hero-copy{transform:none}
+  .tiam-title{margin-top:18px!important;margin-bottom:32px!important;line-height:.9!important}
+  .tiam-social-top{padding:13px 6vw!important;gap:10px!important;justify-content:space-between!important}
+  .tiam-social-top>span{font-size:7px}
+  .tiam-social-top a{font-size:8px}
+  .tiam-edition-visual{min-height:320px}
+  .tiam-edition-logo{inset:8%!important;width:84%!important;height:84%!important}
+  .tiam-process{padding:75px 6vw 85px!important}
+  .tiam-process-edition{padding:15px!important}
+  .tiam-logo-tests a,.tiam-shirt-tests a{min-height:145px}
+  .tiam-assets-grid img{max-height:175px}
+  .tiam-event-grid img{height:220px!important}
+  .tiam-event-grid .tiam-event-flags{grid-column:1/-1!important;margin-top:0!important}
+  .tiam-event-grid .tiam-event-flags>a{min-height:230px}
+  .tiam-event-grid .tiam-event-flags img{height:260px!important}
+  .tiam-event-grid figure:nth-child(2),.tiam-event-grid figure:nth-child(5){margin-top:0}
+}
