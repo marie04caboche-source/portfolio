@@ -1,7 +1,15 @@
 # TIAM — Tournoi International Alain Massif
 
-Les deux éditions sont séparées pour garder les recherches et les livrables bien identifiables.
+Un seul dossier TIAM, avec les deux éditions séparées :
 
-- `18e-edition/` : logos, t-shirts, photos et publications.
-- `19e-edition/` : logos, t-shirts, photos et publications.
-- `liens/` : compte Instagram et liens utiles.
+- `18e-edition/01-logos/` : les 4 propositions, dont le logo final.
+- `18e-edition/02-t-shirts/` : les tests et le t-shirt final proposé.
+- `18e-edition/03-photos-evenement/` : photos des équipes, matchs et coulisses.
+- `18e-edition/04-publications/` : publications liées à cette édition.
+- `19e-edition/01-logos/` : les recherches des deux pistes et les logos finaux/variantes retenues.
+- `19e-edition/02-t-shirts/` : les différentes versions, dont le t-shirt sélectionné.
+- `19e-edition/03-photos-evenement/` : photos des équipes, matchs et coulisses.
+- `19e-edition/04-publications/` : publications liées à cette édition.
+- `05-liens/` : un fichier `liens.md` avec le compte Instagram du TIAM.
+
+Dépose les versions disponibles, même proches. Ne crée pas un deuxième dossier TIAM à côté : tout doit rester ici.
