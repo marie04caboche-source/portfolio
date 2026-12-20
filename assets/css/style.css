@@ -3227,7 +3227,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .about-page .tattoo-color{z-index:1!important;opacity:.72!important;clip-path:inset(100% 0 0 0);transition:clip-path 1.65s cubic-bezier(.2,.7,.2,1)!important}
 .about-page .tattoo-color.is-drawing{clip-path:inset(0 0 0 0)}
 .about-page .tattoo-phoenix-vector{width:clamp(270px,32vw,440px)!important;height:100%!important;max-height:100%!important;right:2.5%!important;top:0!important;opacity:.15!important}
-.about-page .tattoo-phoenix-color{filter:invert(34%) sepia(88%) saturate(1830%) hue-rotate(210deg) brightness(105%) contrast(100%)}
+.about-page .tattoo-phoenix-color{width:clamp(270px,32vw,440px)!important;height:100%!important;max-height:100%!important;right:2.5%!important;top:0!important;filter:invert(34%) sepia(88%) saturate(1830%) hue-rotate(210deg) brightness(105%) contrast(100%)}
 .about-page .tattoo-scorpion-vector{width:clamp(180px,23vw,300px)!important;height:auto!important;max-height:84%!important;right:3.5%!important;top:12%!important;opacity:.17!important;filter:invert(1)}
 .about-page .tattoo-scorpion-color{width:clamp(180px,23vw,300px)!important;height:auto!important;max-height:84%!important;right:3.5%!important;top:12%!important;filter:invert(44%) sepia(94%) saturate(1300%) hue-rotate(295deg) brightness(105%) contrast(100%)}
 .about-page .tattoo-koi-vector{width:clamp(255px,33vw,430px)!important;max-height:calc(100% - 150px)!important;right:2%!important;top:75px!important;opacity:.16!important}
