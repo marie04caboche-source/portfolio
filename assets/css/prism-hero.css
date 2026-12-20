@@ -7,7 +7,7 @@
   color:#171717;background:#d7ff36;
 }
 .home-world.prism-hero:before,.home-world.prism-hero:after{display:none!important;content:none!important}
-.prism-content{position:relative;z-index:2;width:min(100%,1500px);margin:0 auto;padding:7vh 0 5vh}
+.prism-content{position:absolute;inset:0;z-index:2;width:min(100%,1500px);margin:0 auto;padding:0;display:flex;flex-direction:column;justify-content:center}
 .home-world.prism-hero .hero-title{
   position:relative;display:flex;flex-direction:column;align-items:flex-start;
   width:max-content;max-width:100%;margin:0;
@@ -84,3 +84,17 @@
 .projects-heading h2:hover .heading-dot{color:var(--pink)}
 .project-filter-feedback p:empty{display:none}
 @media(max-width:600px){.prism-enter{right:0;bottom:0}.prism-fields{font-size:8px}.prism-enter{font-size:8px}}
+
+
+/* Final homepage adjustments */
+.prism-bottomline{position:absolute;left:0;right:0;bottom:clamp(24px,4.5vh,54px);align-items:flex-end}
+.prism-enter{bottom:0;right:0}
+.prism-fields{font-size:12px}
+.project-heading-letters>span{transition:color .18s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+.project-heading-letters>span:hover{color:var(--pink);transform:translateY(-9px) rotate(-5deg)}
+.coming-note{display:block;width:100%;text-align:center;font-size:12px;letter-spacing:.1em;margin:125px auto 0}
+@media(max-width:600px){
+ .prism-bottomline{bottom:24px}
+ .prism-fields{font-size:8px}
+ .coming-note{margin-top:70px;font-size:9px}
+}
