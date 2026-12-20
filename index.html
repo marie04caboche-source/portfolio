@@ -17,16 +17,6 @@ title: Accueil
     <a class="hero-sticker" href="{{ '/cv-marie.pdf' | relative_url }}" target="_blank" rel="noreferrer" aria-label="Découvrir mon CV"><span>GET TO<br>KNOW ME</span><b>↗</b></a>
   </section>
 
-  <div class="world-transition transition-identity" data-world-transition aria-hidden="true">
-    <div class="transition-world">
-      <span class="transition-caption">01 — CHANGER DE PERSPECTIVE</span>
-      <i class="transition-glass transition-glass-a"></i>
-      <i class="transition-glass transition-glass-b"></i>
-      <i class="transition-glass transition-glass-c"></i>
-      <span class="transition-core"></span>
-    </div>
-  </div>
-
   <section class="intro section-pad" id="apropos">
         <div class="intro-grid">
       <h2 class="reveal">DE L’IDÉE<br>À QUELQUE CHOSE<br>DE <em>CONCRET</em>.</h2>
@@ -39,18 +29,8 @@ title: Accueil
     <div class="skill-strip" aria-label="Explorer les projets par compétence"><button class="skill-link" type="button" data-skill-filter="gestion" aria-pressed="false">GESTION DE PROJET</button><button class="skill-link" type="button" data-skill-filter="evenementiel" aria-pressed="false">ÉVÉNEMENTIEL</button><button class="skill-link" type="button" data-skill-filter="communication" aria-pressed="false">COMMUNICATION</button><button class="skill-link" type="button" data-skill-filter="visuel" aria-pressed="false">CRÉATION VISUELLE</button></div>
   </section>
 
-  <div class="world-transition transition-projects" data-world-transition aria-hidden="true">
-    <div class="transition-world">
-      <span class="transition-caption">02 — ENTRER DANS LES PROJETS</span>
-      <i class="transition-glass transition-glass-a"></i>
-      <i class="transition-glass transition-glass-b"></i>
-      <i class="transition-glass transition-glass-c"></i>
-      <span class="transition-core"></span>
-    </div>
-  </div>
-
   <section class="projects section-pad" id="projets">
-    <div class="projects-heading"><h2 class="reveal">LES PROJETS<span class="heading-dot">.</span></h2><div class="project-filter-feedback"><p data-project-filter-status aria-live="polite">TOUS LES PROJETS</p><button type="button" data-project-filter-reset hidden>TOUT AFFICHER ↗</button></div></div>
+    <div class="projects-heading"><h2 class="reveal" aria-label="Les projets"><span class="project-heading-letters" aria-hidden="true"><span>L</span><span>E</span><span>S</span><span>&nbsp;</span><span>P</span><span>R</span><span>O</span><span>J</span><span>E</span><span>T</span><span>S</span></span><span class="heading-dot">.</span></h2><div class="project-filter-feedback"><p data-project-filter-status aria-live="polite"></p><button type="button" data-project-filter-reset hidden>TOUT AFFICHER ↗</button></div></div>
     <div class="project-grid">
       {% assign sorted_projects = site.projects | sort: "year" | reverse %}
       {% for project in sorted_projects %}
@@ -62,16 +42,6 @@ title: Accueil
     </div>
     <p class="coming-note">D’AUTRES PROJETS ARRIVENT BIENTÔT <span>✳</span></p>
   </section>
-
-  <div class="world-transition transition-contact" data-world-transition aria-hidden="true">
-    <div class="transition-world">
-      <span class="transition-caption">03 — OUVRIR LA SUITE</span>
-      <i class="transition-glass transition-glass-a"></i>
-      <i class="transition-glass transition-glass-b"></i>
-      <i class="transition-glass transition-glass-c"></i>
-      <span class="transition-core"></span>
-    </div>
-  </div>
 
   <section class="contact section-pad" id="contact">
     <p class="eyebrow">UN PROJET, UNE IDÉE, UNE OPPORTUNITÉ ?</p>
