@@ -1,5 +1,6 @@
 /* Homepage has no pointer-driven hero effects while its static art direction is being set. */
 (() => {
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const filters=[...document.querySelectorAll("[data-skill-filter]")];
  const cards=[...document.querySelectorAll(".project-card[data-skills]")];
  const status=document.querySelector("[data-project-filter-status]");
