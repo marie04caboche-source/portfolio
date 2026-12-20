@@ -3302,3 +3302,11 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:48px!important}
  .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{top:12%!important}
 }
+
+/* Tattoo opacity balance: quiet linework beneath the animated colour layer. */
+.about-page .tattoo-phoenix-vector{opacity:.11!important}
+.about-page .tattoo-phoenix-color{opacity:.48!important}
+@media(max-width:700px){
+ .about-page .tattoo-phoenix-vector{opacity:.09!important}
+ .about-page .tattoo-phoenix-color{opacity:.42!important}
+}
