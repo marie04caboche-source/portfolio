@@ -274,3 +274,22 @@
     window.addEventListener("resize", updateSignature);
     updateSignature();
   });
+
+/* À propos: retrigger the coloured tattoo line reveal as each section enters view. */
+(() => {
+  const sections = document.querySelectorAll(".about-page .about-intro, .about-page .about-method, .about-page .about-toolbox, .about-page .about-path");
+  if (!sections.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const layers = [...document.querySelectorAll(".about-page .tattoo-color")];
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    layers.forEach(layer => layer.classList.add("is-drawing"));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const layer = entry.target.querySelector(".tattoo-color");
+      if (layer) layer.classList.toggle("is-drawing", entry.isIntersecting);
+    });
+  }, {threshold:0.08, rootMargin:"-5% 0px -5% 0px"});
+  sections.forEach(section => observer.observe(section));
+})();
