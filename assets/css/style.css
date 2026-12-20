@@ -3527,3 +3527,32 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .tiam-social-link a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:7px;transition:color .25s,transform .25s}
 .tiam-social-link a:hover{color:#e83d70;transform:translateY(-3px)}
 @media(max-width:600px){.tiam-social-link{align-items:flex-start;flex-direction:column;gap:13px}}
+
+
+/* À PROPOS — corrections ciblées demandées */
+.about-hero-band{overflow:hidden!important}
+.about-band-track{display:flex!important;gap:0!important;width:max-content!important;min-width:0!important}
+.about-band-track>span{flex:0 0 auto!important;display:block!important;white-space:nowrap!important;padding:0!important;margin:0!important;letter-spacing:.14em!important}
+.about-hero-band b{display:inline-block!important;padding:0 13px!important;margin:0!important}
+.about-page .tattoo-color{
+  clip-path:inset(calc((1 - var(--tattoo-progress, 0))*100%) 0 0 0)!important;
+  opacity:.56!important;transition:clip-path .08s linear!important;
+}
+.about-page .tattoo-color.is-drawing{clip-path:inset(0 0 0 0)!important}
+.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{
+  width:clamp(170px,20vw,270px)!important;max-height:78%!important;
+  right:2.5%!important;left:auto!important;top:7%!important;transform:none!important;
+}
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-vector,
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-color,
+.about-page .about-method:hover .tattoo-scorpion-vector,
+.about-page .about-method:hover .tattoo-scorpion-color{transform:none!important}
+.about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:0!important;right:2%!important}
+.about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{left:auto!important;right:2.5%!important;top:11%!important}
+@media(max-width:700px){
+ .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{width:125px!important;right:-5px!important;top:7%!important;max-height:76%!important}
+ .about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:0!important;right:-8px!important}
+ .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{left:auto!important;right:-8px!important;top:12%!important}
+}
+.about-page .about-hover-letter{display:inline-block;transform:translateY(0) rotate(0);transition:color .18s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+.about-page .about-hover-letter:hover{color:var(--pink)!important;transform:translateY(-9px) rotate(-5deg)}
