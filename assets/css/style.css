@@ -3556,3 +3556,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 }
 .about-page .about-hover-letter{display:inline-block;transform:translateY(0) rotate(0);transition:color .18s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
 .about-page .about-hover-letter:hover{color:var(--pink)!important;transform:translateY(-9px) rotate(-5deg)}
+
+/* Progression du tracé pilotée par une variable en pourcentage (compatible navigateurs). */
+.about-page .tattoo-color{clip-path:inset(var(--tattoo-clip,100%) 0 0 0)!important}
+.about-page h2 em:hover{transform:none!important;filter:none!important}
