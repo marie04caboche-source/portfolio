@@ -275,22 +275,29 @@
     updateSignature();
   });
 
-/* À propos: retrigger the coloured tattoo line reveal as each section enters view. */
+/* À propos: animations fiables au défilement et au survol des illustrations. */
 (() => {
-  const sections = document.querySelectorAll(".about-page .about-intro, .about-page .about-method, .about-page .about-toolbox, .about-page .about-path");
+  const sections = [...document.querySelectorAll(".about-page .about-intro, .about-page .about-method, .about-page .about-toolbox, .about-page .about-path")];
   if (!sections.length) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const layers = [...document.querySelectorAll(".about-page .tattoo-color")];
+  const activate = (section, active) => {
+    section.classList.toggle("is-tattoo-active", active);
+    section.querySelectorAll(".tattoo-color").forEach(layer => {
+      if (active) {
+        layer.classList.remove("is-drawing");
+        void layer.offsetWidth;
+        layer.classList.add("is-drawing");
+      } else {
+        layer.classList.remove("is-drawing");
+      }
+    });
+  };
   if (reduceMotion || !("IntersectionObserver" in window)) {
-    layers.forEach(layer => layer.classList.add("is-drawing"));
+    sections.forEach(section => activate(section, true));
     return;
   }
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const layers = entry.target.querySelectorAll(".tattoo-color");
-      entry.target.classList.toggle("is-tattoo-active", entry.isIntersecting);
-      layers.forEach(layer => layer.classList.toggle("is-drawing", entry.isIntersecting));
-    });
-  }, {threshold:0.08, rootMargin:"-5% 0px -5% 0px"});
+    entries.forEach(entry => activate(entry.target, entry.isIntersecting));
+  }, {threshold:0.01, rootMargin:"-12% 0px -12% 0px"});
   sections.forEach(section => observer.observe(section));
 })();
