@@ -3390,3 +3390,79 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .contact h2 .contact-question{color:var(--paper)!important}
 .contact h2:hover .contact-parle{color:#171717!important;transform:translateY(-5px) rotate(-2deg)}
 .contact h2:hover .contact-question{color:var(--blue)!important;transform:translate(8px,-5px) rotate(8deg)}
+
+
+/* TIAM — real project assets and team archive */
+.tiam-edition-visual{isolation:isolate}
+.tiam-edition-logo{
+  position:relative;z-index:2;width:min(64%,390px);height:72%;
+  object-fit:contain;filter:drop-shadow(0 16px 18px #11111635);
+  mix-blend-mode:multiply;transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.tiam-edition:hover .tiam-edition-logo{transform:scale(1.055) rotate(-2deg)}
+.tiam-edition-number{position:absolute;z-index:0;opacity:.16}
+.tiam-edition-mark{z-index:3}
+.tiam-edition-shirt{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(130px,.85fr);
+  gap:20px;align-items:center;padding:18px 4px 8px;border-top:1px solid #11111620;
+}
+.tiam-edition-shirt img{width:100%;height:220px;object-fit:contain;background:#f1efeb}
+.tiam-edition-shirt small{display:block;font:9px var(--mono);letter-spacing:.1em;color:#777;margin-bottom:10px}
+.tiam-edition-shirt strong{display:block;font-size:clamp(17px,2vw,24px);line-height:1.05;letter-spacing:-.05em}
+.tiam-process{
+  padding:110px 7vw 120px;background:#111321;color:#f4f1eb;position:relative;overflow:hidden;
+}
+.tiam-process:before{content:"";position:absolute;width:60vw;aspect-ratio:1;border:1px solid #ff477e55;border-radius:50%;right:-25vw;top:-18vw;box-shadow:0 0 0 35px #5368ff12,0 0 0 85px #d7ff380a;pointer-events:none}
+.tiam-process-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:end;position:relative;z-index:1;margin-bottom:60px}
+.tiam-process-heading .tiam-kicker{grid-column:1/-1;color:#c7c2d7}
+.tiam-process-heading h2{font-size:clamp(55px,8vw,112px);line-height:.83;letter-spacing:-.1em;margin:0;font-weight:950}
+.tiam-process-heading h2 em{font-style:normal;color:var(--tiam-acid)}
+.tiam-process-heading>p:last-child{max-width:380px;color:#c7c2d7;font-size:14px;line-height:1.65;margin:0 0 4px}
+.tiam-process-editions{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative;z-index:1}
+.tiam-process-edition{padding:22px;background:#f4f1eb;color:#111321;min-width:0}
+.tiam-process-edition>header{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #11132135;font:9px var(--mono);letter-spacing:.1em}
+.tiam-process-edition>header b{color:#777;font-weight:400}
+.tiam-process-edition h3{font-size:20px;letter-spacing:-.05em;margin:22px 0 12px}
+.tiam-assets-grid{display:grid;gap:10px}
+.tiam-logo-tests{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiam-logo-tests img{width:100%;height:180px;object-fit:contain;background:#e8e5df;padding:12px}
+.tiam-shirt-tests{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiam-shirt-tests img{width:100%;height:190px;object-fit:contain;background:#e8e5df;padding:8px}
+.tiam-event-gallery{padding:110px 7vw 120px;background:#f4f1eb;color:#111321}
+.tiam-event-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:end;margin-bottom:48px}
+.tiam-event-heading .tiam-kicker{grid-column:1/-1}
+.tiam-event-heading h2{font-size:clamp(50px,7vw,100px);line-height:.84;letter-spacing:-.1em;margin:0;font-weight:950}
+.tiam-event-heading h2 em{font-style:normal;color:var(--tiam-blue)}
+.tiam-event-heading>p:last-child{max-width:350px;color:#666;font-size:14px;line-height:1.6;margin:0}
+.tiam-event-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:start}
+.tiam-event-grid figure{grid-column:span 2;margin:0;background:#fff;padding:9px;box-shadow:0 12px 32px #11111612}
+.tiam-event-grid figure:nth-child(2),.tiam-event-grid figure:nth-child(5){margin-top:55px}
+.tiam-event-grid figure:nth-child(4){grid-column:2/span 2}
+.tiam-event-grid img{display:block;width:100%;height:clamp(180px,23vw,310px);object-fit:cover;background:#e7e4de}
+.tiam-event-grid figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 3px 4px;font:10px var(--mono);letter-spacing:.06em}
+.tiam-event-grid figcaption span{color:#888;text-align:right;font-size:8px}
+.tiam-team-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiam-team-photo{margin:0;min-width:0;background:#f4f1eb;padding:8px;color:#111321}
+.tiam-team-photo img{display:block;width:100%;height:clamp(140px,18vw,235px);object-fit:cover;background:#dedbd5}
+.tiam-team-photo figcaption{padding:10px 3px 3px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tiam-team-photo-empty{grid-column:1/-1;color:#c8c4d4;font:10px var(--mono);letter-spacing:.08em}
+@media(max-width:760px){
+  .tiam-edition-shirt{grid-template-columns:1fr;gap:10px}
+  .tiam-edition-shirt img{height:210px}
+  .tiam-process{padding:78px 6vw 85px}
+  .tiam-process-heading,.tiam-event-heading{display:block}
+  .tiam-process-heading h2,.tiam-event-heading h2{font-size:clamp(52px,14vw,82px)}
+  .tiam-process-heading>p:last-child,.tiam-event-heading>p:last-child{margin-top:22px;font-size:13px}
+  .tiam-process-editions{grid-template-columns:1fr;gap:18px}
+  .tiam-process-edition{padding:16px}
+  .tiam-logo-tests img{height:145px}
+  .tiam-shirt-tests img{height:160px}
+  .tiam-event-gallery{padding:78px 6vw 85px}
+  .tiam-event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tiam-event-grid figure,.tiam-event-grid figure:nth-child(4){grid-column:span 1;margin-top:0}
+  .tiam-event-grid figure:nth-child(5){grid-column:1/-1}
+  .tiam-event-grid img{height:180px}
+  .tiam-team-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tiam-team-photo{padding:6px}
+  .tiam-team-photo img{height:145px}
+}
