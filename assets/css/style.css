@@ -3611,3 +3611,34 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .creative-slide .creative-art img{padding:12px 12px 64px}
  .creative-slide-caption{min-height:58px}
 }
+
+
+/* Média Orléans — ajustements ciblés demandés */
+.media-project-head{align-items:center}
+.media-project-head .media-back-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 18px;background:var(--media-ink);color:var(--media-paper);
+  border:1px solid var(--media-ink);font:10px var(--mono);letter-spacing:.1em;
+  transition:transform .25s,background .25s,color .25s;
+}
+.media-project-head .media-back-button:hover{transform:translateY(-3px);background:var(--media-yellow);color:var(--media-ink)}
+.media-hero h1{margin-top:24px!important}
+.media-hero-baseline{margin-top:0}
+.media-hero-foot{justify-content:flex-end}
+.media-intro-grid{padding-top:27px!important}
+.media-intro h2{line-height:1.02!important}
+.media-intro h2 span{
+  display:inline-block;transform:translateY(0);
+  transition:color .22s ease,transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.media-intro h2:hover span{color:var(--media-orange);transform:translateY(-7px) rotate(-1.5deg)}
+.media-intro h2 em span{color:var(--media-blue)}
+.media-intro h2:hover em span{color:var(--media-orange)}
+.media-hero h1,.media-work-group h2,.media-footer strong{transition:color .25s,transform .3s}
+.media-hero h1:hover,.media-work-group h2:hover,.media-footer strong:hover{transform:translateY(-5px)}
+.media-work-group h2:hover{color:var(--media-yellow)}
+@media(max-width:800px){
+ .media-intro-grid{padding-top:28px!important}
+ .media-project-head .media-back-button{padding:10px 12px;font-size:8px}
+ .media-intro h2{line-height:1.04!important}
+}
