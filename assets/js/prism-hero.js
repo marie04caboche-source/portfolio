@@ -15,7 +15,7 @@
      card.classList.toggle("is-filtered-back",Boolean(active&&!match));if(match)count++;
    });
    filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.skillFilter===active)));
-   if(status)status.textContent=active?labels[active]+" · "+count+(count===1?" PROJET":" PROJETS"):"TOUS LES PROJETS · "+count;
+   if(status)status.textContent=active?labels[active]:"";
    if(reset)reset.hidden=!active;
  };
  filters.forEach(b=>b.addEventListener("click",()=>{
