@@ -27,7 +27,7 @@ Une grande partie de mon travail a consisté à faire le lien entre les différe
 - Échanger avec les prestataires — traiteurs, groupes de musique, loueurs de matériel — et suivre les besoins logistiques.
 - Participer aux réunions de coordination avec les agences, les partenaires, le protocole, les cabinets et les intervenants.
 
-<figure class="assises-photo photo-right"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/04-photo%20stands.JPG' | relative_url }}" alt="Les stands et espaces d’exposition des Assises"><figcaption>Les espaces d’exposition et les stands partenaires.</figcaption></figure>
+<figure class="assises-photo photo-right"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/04-photo%20stands.JPG' | relative_url }}" alt="La soirée de gala des Assises Européennes de la Transition Énergétique"><figcaption>La soirée de gala, l’un des temps forts de l’événement.</figcaption></figure>
 
 ## Faire vivre l’engagement écoresponsable
 
@@ -52,17 +52,17 @@ En complément de mes missions de coordination, j’ai réalisé plusieurs suppo
 
 La préparation des espaces, l’accueil des participants et les rencontres font aussi partie du travail d’organisation.
 
-<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/07-photo%20disposition%20salle.JPG' | relative_url }}" alt="La disposition de la salle"><figcaption>Préparation des espaces de conférence.</figcaption></figure>
+<figure class="assises-photo assises-conference-crop"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/07-photo%20disposition%20salle.JPG' | relative_url }}" alt="La préparation des espaces de conférence"><figcaption>Préparation des espaces de conférence.</figcaption></figure>
 
-<figure class="assises-photo photo-right photo-small"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/08-photo%20trophée.JPG' | relative_url }}" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
+<figure class="assises-photo photo-right photo-small"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/08-photo%20trophe%CC%81e.JPG' | relative_url }}" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
 
-<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/09-photo%20conférence.JPG' | relative_url }}" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/09-photo%20confe%CC%81rence.JPG' | relative_url }}" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
 
 ## Documents réalisés
 
-- [Affiche d’accueil de l’événement]({{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche%20accueil%20soirée.png' | relative_url }})
-- [Menu du dîner d’accueil — mise en page graphique]({{ '/projets-a-deposer/01-assises-transition-energetique/02-Menu%20Dîner%20d%27accueil.pdf' | relative_url }})
-- [Charte éthique du traiteur]({{ '/projets-a-deposer/01-assises-transition-energetique/03-charte%20éthique%20traiteur.pdf' | relative_url }})
+- [Affiche d’accueil de l’événement]({{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche%20accueil%20soire%CC%81e.png' | relative_url }})
+- [Menu du dîner d’accueil — mise en page graphique]({{ '/projets-a-deposer/01-assises-transition-energetique/02-Menu%20Dîner%20d%27accueil.pdf' | relative_url }})
+- [Charte éthique du traiteur]({{ '/projets-a-deposer/01-assises-transition-energetique/03-charte%20e%CC%81thique%20traiteur.pdf' | relative_url }})
 - [Programme interne de l’édition 2026]({{ '/projets-a-deposer/01-assises-transition-energetique/Programme%20AETE%202026.pdf' | relative_url }})
 
 Le programme interne rassemble le déroulé prévisionnel des Assises, les conférences et les intervenants. C’est un document de travail qui permet de mieux comprendre l’ampleur et le contenu de l’événement.
