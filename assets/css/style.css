@@ -3310,3 +3310,76 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .about-page .tattoo-phoenix-vector{opacity:.09!important}
  .about-page .tattoo-phoenix-color{opacity:.42!important}
 }
+
+
+/* ===== Ajustements de finition — décembre 2026 ===== */
+/* Home: remonter légèrement le bloc d'introduction sans toucher au hero ni aux projets. */
+.intro-grid{padding-top:62px!important}
+@media(max-width:700px){.intro-grid{padding-top:46px!important}}
+
+/* À propos: bandeau noir réellement animé, sans dépendre d'un script. */
+.about-hero-band{display:block!important;overflow:hidden!important;position:relative!important;width:calc(100% + 10vw)!important}
+.about-band-track{display:flex!important;width:max-content!important;min-width:max-content!important;align-items:center!important;animation:about-band-scroll 26s linear infinite!important;will-change:transform}
+.about-band-track>span{display:block!important;flex:0 0 auto!important;white-space:nowrap!important;padding-right:2.5rem!important}
+@keyframes about-band-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.about-hero-band:hover .about-band-track{animation-play-state:paused!important}
+
+/* À propos: illustrations — scroll reveal + hover stable. */
+.about-page .tattoo-vector{will-change:transform,clip-path;transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .65s ease,clip-path 1.1s cubic-bezier(.2,.7,.2,1)!important}
+.about-page .tattoo-color{clip-path:inset(100% 0 0 0);opacity:.56!important}
+.about-page .tattoo-color.is-drawing{clip-path:inset(0 0 0 0)}
+.about-page .about-intro.is-tattoo-active .tattoo-phoenix-vector,
+.about-page .about-intro.is-tattoo-active .tattoo-phoenix-color{transform:translate(-8px,-5px) scale(1.015)}
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-vector,
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-color{transform:translate(-5px,-4px) rotate(1deg)}
+.about-page .about-toolbox.is-tattoo-active .tattoo-koi-vector,
+.about-page .about-toolbox.is-tattoo-active .tattoo-koi-color{transform:translate(-5px,-7px) rotate(-1deg)}
+.about-page .about-path.is-tattoo-active .tattoo-sunmoon-vector,
+.about-page .about-path.is-tattoo-active .tattoo-sunmoon-color{transform:translateY(-4px)}
+.about-page .about-intro:hover .tattoo-phoenix-vector,.about-page .about-intro:hover .tattoo-phoenix-color{transform:translate(-18px,-10px) rotate(-2deg) scale(1.045)!important}
+.about-page .about-method:hover .tattoo-scorpion-vector,.about-page .about-method:hover .tattoo-scorpion-color{transform:translate(-12px,-8px) rotate(3deg) scale(1.045)!important}
+.about-page .about-toolbox:hover .tattoo-koi-vector,.about-page .about-toolbox:hover .tattoo-koi-color{transform:translate(-12px,-12px) rotate(-3deg) scale(1.045)!important}
+.about-page .about-path:hover .tattoo-sunmoon-vector,.about-page .about-path:hover .tattoo-sunmoon-color{transform:translateY(-10px) rotate(2deg) scale(1.025)!important}
+/* Phénix: presque toute la hauteur de son chapitre. */
+.about-page .tattoo-phoenix-vector,.about-page .tattoo-phoenix-color{width:clamp(390px,49vw,690px)!important;height:100%!important;max-height:none!important;right:0!important;top:0!important;object-fit:contain!important;object-position:right center!important}
+.about-page .tattoo-phoenix-vector{opacity:.12!important}
+.about-page .tattoo-phoenix-color{opacity:.5!important}
+/* Scorpion: taille affirmée, lisible à côté du contenu. */
+.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{width:clamp(210px,26vw,350px)!important;max-height:88%!important;right:2.5%!important;top:6%!important}
+/* Koi: remontés pour ne plus être masqués par le contenu. */
+.about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{width:clamp(255px,33vw,430px)!important;max-height:calc(100% - 90px)!important;right:2%!important;top:18px!important}
+/* Soleil/lune: un peu plus compacts, dans la hauteur du chapitre. */
+.about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{width:clamp(155px,19vw,245px)!important;height:auto!important;max-height:68%!important;left:2.5%!important;top:16%!important}
+@media(max-width:700px){
+ .about-page .tattoo-phoenix-vector,.about-page .tattoo-phoenix-color{width:clamp(210px,58vw,310px)!important;right:-15px!important;height:100%!important}
+ .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{width:135px!important;right:-8px!important;top:8%!important}
+ .about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{width:175px!important;right:-8px!important;top:12px!important}
+ .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{width:112px!important;left:-9px!important;top:16%!important;max-height:65%!important}
+}
+
+/* Contact: never leave essential links hidden if reveal observation is delayed. */
+.contact .reveal,.contact .contact-bottom,.contact .contact-bottom a,.contact footer{opacity:1!important;visibility:visible!important;transform:none!important}
+.contact h2 span{color:var(--blue)!important;display:inline-block;transition:transform .28s ease,color .28s ease}
+.contact h2:hover span{color:var(--paper)!important;transform:translate(8px,-5px) rotate(8deg)}
+.contact h2{line-height:.9!important}
+.contact-bottom{position:relative;z-index:2}
+.contact-bottom>div a,.contact-mail{display:inline-block;position:relative;z-index:2}
+
+/* Assises: readable headings and compact editorial image figures. */
+.assises-world .detail-hero h1{line-height:1.02!important;letter-spacing:-.085em!important}
+.assises-world .detail-body h2{line-height:1.24!important;margin-top:64px!important;margin-bottom:24px!important}
+.assises-world .detail-body h3{line-height:1.3!important}
+.assises-world .assises-photo{width:min(54%,430px);margin:38px 0 48px;display:block;position:relative}
+.assises-world .assises-photo img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;object-position:left center;border:1px solid rgba(239,244,232,.24);box-shadow:8px 8px 0 rgba(22,184,176,.12)}
+.assises-world .assises-photo figcaption{margin-top:13px;font:10px/1.5 var(--mono);letter-spacing:.07em;color:var(--a-cream);opacity:.82;min-height:2.5em}
+.assises-world .assises-photo.photo-right{margin-left:auto}
+.assises-world .assises-photo.photo-small{width:min(43%,340px)}
+.assises-world .energy-turbine{opacity:1!important;z-index:0!important}
+.assises-world .energy-panels{opacity:.88!important;z-index:0!important}
+.assises-world .energy-scene{pointer-events:none}
+@media(max-width:700px){
+ .assises-world .detail-hero h1{line-height:1.06!important}
+ .assises-world .detail-body h2{line-height:1.22!important}
+ .assises-world .assises-photo,.assises-world .assises-photo.photo-small{width:78%;margin:30px 0 38px}
+ .assises-world .assises-photo.photo-right{margin-left:auto}
+}
