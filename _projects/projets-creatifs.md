@@ -3,14 +3,14 @@ skills: [visuel]
 title: "Explorations créatives"
 category: "PROJET CRÉATIF"
 year: "2026"
-summary: "Une sélection de recherches et de projets mêlant design, communication, culture et expérimentation."
+summary: "Une galerie de travaux de cours et d’explorations personnelles : recherches graphiques, dessins, concepts visuels et projets culturels."
 cover: ""
 featured: true
-role: "Recherche, conception et direction artistique"
+role: "Recherche visuelle, conception graphique et expérimentations personnelles ou académiques"
 tools: "Design graphique · Créativité · Stratégie · Présentation"
 ---
 ## Une collection en mouvement
 
-Cette rubrique rassemble des projets académiques et personnels : concepts de marque, recherches visuelles, projets de design et explorations créatives.
+Cette galerie rassemble une sélection de travaux de cours et d’explorations personnelles : dessins, recherches visuelles, supports de communication et projets culturels.
 
-Ajoute ici tes images, tes documents et les explications de tes projets au fil de leur évolution.
+Les visuels sont présentés en galerie et peuvent être ouverts individuellement pour être observés en grand format.
