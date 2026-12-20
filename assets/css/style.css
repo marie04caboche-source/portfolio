@@ -796,6 +796,23 @@ body:has(.assises-world) .nav-availability i { background: var(--a-lime); box-sh
   color: var(--a-lime);
 }
 .assises-world .detail-top span { color: rgba(239,244,232,.68); }
+
+.assises-world .detail-top .assises-back-button{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 18px;border:1px solid var(--a-lime);
+  background:var(--a-lime);color:#171717!important;
+  font:700 10px/1.2 var(--mono);letter-spacing:.08em;
+  text-decoration:none;border-radius:2px;
+  transition:transform .25s,background .25s,color .25s;
+}
+.assises-world .detail-top .assises-back-button:hover{
+  transform:translateY(-3px);background:transparent;color:var(--a-lime)!important;
+}
+@media(max-width:700px){
+  .assises-world .detail-top{align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .assises-world .detail-top .assises-back-button{font-size:9px;padding:11px 13px}
+}
+
 .assises-world .detail-hero {
   position: relative;
   padding: 70px 0 42px;
