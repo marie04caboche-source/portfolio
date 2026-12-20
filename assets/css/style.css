@@ -3383,3 +3383,10 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .assises-world .assises-photo,.assises-world .assises-photo.photo-small{width:78%;margin:30px 0 38px}
  .assises-world .assises-photo.photo-right{margin-left:auto}
 }
+
+
+/* Contact title: colour the word, not only the punctuation. */
+.contact h2 .contact-parle{color:var(--blue)!important}
+.contact h2 .contact-question{color:var(--paper)!important}
+.contact h2:hover .contact-parle{color:#171717!important;transform:translateY(-5px) rotate(-2deg)}
+.contact h2:hover .contact-question{color:var(--blue)!important;transform:translate(8px,-5px) rotate(8deg)}
