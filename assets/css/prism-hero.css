@@ -24,17 +24,17 @@
 .home-world.prism-hero .hero-letter:hover{color:#ff5e8a}
 .home-world.prism-hero .title-period{color:#ff5e8a;letter-spacing:-.08em}
 .prism-bottomline{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
-  margin-top:clamp(54px,9vh,105px);max-width:850px
+  position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
+  margin:0;max-width:none
 }
 .prism-fields{
   margin:0;padding-left:17px;border-left:1px solid #17171775;
-  color:#171717;font:9px/1.9 var(--mono);letter-spacing:.1em;opacity:1
+  color:#171717;font:12px/1.9 var(--mono);letter-spacing:.1em;opacity:1
 }
 .prism-fields b{color:#4d63ff;padding:0 5px}
 .prism-enter{
   display:flex;align-items:center;gap:16px;white-space:nowrap;
-  font:9px var(--mono);letter-spacing:.13em;color:#171717;
+  font:11px var(--mono);letter-spacing:.13em;color:#171717;
   border-bottom:1px solid #17171788;padding:0 0 10px;
   transition:color .25s,border-color .25s
 }
@@ -45,13 +45,13 @@
   width:clamp(84px,8vw,116px);height:clamp(84px,8vw,116px);
   display:flex;align-items:center;justify-content:center;text-align:center;
   border-radius:50%;background:#ff5e8a;border:1px solid #171717;color:#171717;
-  font:9px/1.25 var(--mono);letter-spacing:.04em;
+  font:12px/1.25 var(--mono);letter-spacing:.04em;
   box-shadow:7px 7px 0 #171717;transform:rotate(10deg)
 }
 .home-world.prism-hero .hero-sticker b{position:absolute;right:13px;bottom:10px;font-size:18px}
 @media(max-width:900px){
  .home-world.prism-hero .hero-title{font-size:clamp(82px,16vw,150px)}
- .prism-bottomline{margin-top:8vh}
+ .prism-bottomline{margin-top:0}
  .home-world.prism-hero .hero-sticker{right:6%;top:9%;width:82px;height:82px;font-size:8px}
 }
 @media(max-width:600px){
@@ -59,9 +59,9 @@
  .prism-content{padding:14vh 0 15vh;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 62px)}
  .home-world.prism-hero .hero-title{font-size:clamp(62px,17.4vw,108px);line-height:.82;letter-spacing:-.105em}
  .prism-bottomline{margin-top:8vh;gap:18px;align-items:flex-end}
- .prism-fields{font-size:7px;padding-left:10px}
- .prism-enter{gap:7px;font-size:7px}
- .home-world.prism-hero .hero-sticker{top:7%;right:6%;width:70px;height:70px;font-size:7px}
+ .prism-fields{font-size:8px;padding-left:10px}
+ .prism-enter{gap:7px;font-size:8px}
+ .home-world.prism-hero .hero-sticker{top:7%;right:6%;width:70px;height:70px;font-size:9px}
  .home-world.prism-hero .hero-sticker b{right:9px;bottom:7px;font-size:15px}
 }
 @media(max-width:370px){
@@ -75,3 +75,12 @@
 .project-filter-feedback [data-project-filter-reset]{border:0;background:transparent;color:inherit;font:9px var(--mono);letter-spacing:.1em;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .project-filter-feedback [data-project-filter-reset][hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.project-card{transition:none!important}}
+
+/* Homepage refinements — readable sticker/fields, bottom-right entry, project-title hover. */
+.prism-enter{position:absolute;right:0;bottom:0}
+.project-heading-letters>span{display:inline-block;transition:color .18s ease}
+.project-heading-letters>span:hover{color:var(--pink)}
+.projects-heading h2 .heading-dot{display:inline-block;transition:color .18s ease}
+.projects-heading h2:hover .heading-dot{color:var(--pink)}
+.project-filter-feedback p:empty{display:none}
+@media(max-width:600px){.prism-enter{right:0;bottom:0}.prism-fields{font-size:8px}.prism-enter{font-size:8px}}
