@@ -307,29 +307,53 @@
     updateSignature();
   });
 
-/* À propos: animations fiables au défilement et au survol des illustrations. */
+/* À propos : tracé progressif des tatouages et survol des titres comme sur l'accueil. */
 (() => {
-  const sections = [...document.querySelectorAll(".about-page .about-intro, .about-page .about-method, .about-page .about-toolbox, .about-page .about-path")];
-  if (!sections.length) return;
+  const page = document.querySelector(".about-page");
+  if (!page) return;
+  const sections = [...page.querySelectorAll(".about-intro, .about-method, .about-toolbox, .about-path")];
+  const layers = sections.flatMap(section => [...section.querySelectorAll(".tattoo-color")]);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const activate = (section, active) => {
-    section.classList.toggle("is-tattoo-active", active);
-    section.querySelectorAll(".tattoo-color").forEach(layer => {
-      if (active) {
-        layer.classList.remove("is-drawing");
-        void layer.offsetWidth;
-        layer.classList.add("is-drawing");
-      } else {
-        layer.classList.remove("is-drawing");
-      }
-    });
-  };
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    sections.forEach(section => activate(section, true));
-    return;
+  if (reduceMotion) {
+    layers.forEach(layer => layer.classList.add("is-drawing"));
+  } else {
+    let frame = null;
+    const updateTattooProgress = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const viewport = window.innerHeight || document.documentElement.clientHeight;
+        sections.forEach(section => {
+          const rect = section.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
+          section.style.setProperty("--tattoo-progress", progress.toFixed(4));
+          section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-progress", progress.toFixed(4)));
+        });
+      });
+    };
+    window.addEventListener("scroll", updateTattooProgress, {passive:true});
+    window.addEventListener("resize", updateTattooProgress);
+    updateTattooProgress();
   }
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => activate(entry.target, entry.isIntersecting));
-  }, {threshold:0.01, rootMargin:"-12% 0px -12% 0px"});
-  sections.forEach(section => observer.observe(section));
+  page.querySelectorAll("h1,h2,h3").forEach(heading => {
+    if (heading.dataset.lettersReady === "true") return;
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const value = node.nodeValue;
+      if (!value || !value.trim()) return;
+      const fragment = document.createDocumentFragment();
+      [...value].forEach(char => {
+        if (char.trim() === "") fragment.append(document.createTextNode(char));
+        else {
+          const letter = document.createElement("span");
+          letter.className = "about-hover-letter";
+          letter.textContent = char;
+          fragment.append(letter);
+        }
+      });
+      node.parentNode.replaceChild(fragment, node);
+    });
+    heading.dataset.lettersReady = "true";
+  });
 })();
