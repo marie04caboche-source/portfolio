@@ -3244,3 +3244,61 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{width:120px!important;max-height:68%!important;right:-5px!important;left:auto!important;top:8%!important}
  .about-hero-band{width:calc(100% + 10vw);margin-left:-5vw;margin-right:-5vw}
 }
+
+
+/* Marie's latest visual refinements — December 2026 */
+/* Navigation: make the availability link easier to spot without changing the white band. */
+.site-nav nav a,.nav-availability{font-size:11px}
+.nav-availability{gap:10px}
+@media(max-width:700px){.site-nav nav a{font-size:9px}.nav-availability{font-size:9px}}
+
+/* Homepage intro: lift the content and remove the oversized decorative circle. */
+.intro-grid{padding-top:72px}
+.intro:after{content:none!important;display:none!important}
+@media(max-width:700px){.intro-grid{padding-top:52px}}
+
+/* À propos: refine the hero wording and make the black marquee more legible. */
+.about-hero-bottom>p{max-width:560px}
+.about-hero-band{background:#171717;color:#f5f1e9}
+.about-band-track>span{font-size:11px;letter-spacing:.14em}
+.about-hero-band b{color:#d7ff36;padding:0 24px}
+
+/* The four original tattoo illustrations animate on section hover and as they enter view. */
+.about-page .tattoo-vector{
+ transition:transform .75s cubic-bezier(.2,.75,.25,1),opacity .75s ease!important;
+}
+.about-page .tattoo-color{
+ opacity:.52!important;
+ transition:clip-path 1.65s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.75,.25,1),opacity .75s ease!important;
+}
+.about-page .about-intro:hover .tattoo-phoenix-vector,
+.about-page .about-intro:hover .tattoo-phoenix-color{transform:translate(-9px,-7px) rotate(-2deg) scale(1.035)}
+.about-page .about-method:hover .tattoo-scorpion-vector,
+.about-page .about-method:hover .tattoo-scorpion-color{transform:translate(-7px,-5px) rotate(2deg) scale(1.025)}
+.about-page .about-toolbox:hover .tattoo-koi-vector,
+.about-page .about-toolbox:hover .tattoo-koi-color{transform:translate(-8px,-7px) rotate(-2deg) scale(1.025)}
+.about-page .about-path:hover .tattoo-sunmoon-vector,
+.about-page .about-path:hover .tattoo-sunmoon-color{transform:translateY(8px) rotate(2deg)}
+.about-page .tattoo-phoenix-vector,.about-page .tattoo-phoenix-color{width:clamp(300px,36vw,480px)!important;opacity:.11!important}
+.about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:35px!important}
+.about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{top:11%!important}
+.about-page .about-toolbox .about-index{border-color:#17171755!important}
+
+/* Give the two lower skill bars a little more breathing room. */
+.about-skills article:nth-child(4) .skill-level{transform:translateY(7px)}
+.about-skills article:nth-child(5) .skill-level{transform:translateY(10px)}
+
+/* Every highlighted word in headings gets a small, consistent hover movement. */
+.about-page h2 em,.intro h2 em,.experience h2 em{
+ display:inline-block;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease;
+}
+.about-page h2 em:hover,.intro h2 em:hover,.experience h2 em:hover{
+ transform:translateY(-5px) rotate(-1deg);
+ filter:saturate(1.2);
+}
+@media(max-width:700px){
+ .about-page .tattoo-phoenix-vector,.about-page .tattoo-phoenix-color{width:165px!important}
+ .about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:48px!important}
+ .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{top:12%!important}
+}
