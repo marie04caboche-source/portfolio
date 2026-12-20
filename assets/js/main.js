@@ -223,7 +223,7 @@
           const figure = document.createElement("figure");
           figure.className = "tiam-team-photo";
           const img = document.createElement("img");
-          img.src = base + "/projets-a-deposer/03-tiam/06-photos-equipes/" + encodeURIComponent(file).replace(/%2F/g, "/");
+          img.src = base + "/projets-a-deposer/03-tiam/06-photos-equipes/" + encodeURIComponent(file.normalize("NFD")).replace(/%2F/g, "/").replace(/'/g, "%27");
           img.alt = "Photo de l’équipe " + label + " au TIAM";
           img.loading = "lazy";
           const caption = document.createElement("figcaption");
