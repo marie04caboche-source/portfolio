@@ -137,7 +137,7 @@ layout: default
   <footer class="media-footer"><span>MÉDIA ORLÉANS / COMMUNICATION & DESIGN GRAPHIQUE</span><strong>LES IDÉES<br><em>PRENNENT FORME.</em></strong><a href="{{ '/' | relative_url }}#projets">RETOUR AUX PROJETS ↗</a></footer>
 </main>
 {% elsif page.title contains "TIAM" %}
-<main class="tiam-world">
+<main class="tiam-world" data-baseurl="{{ site.baseurl }}">
   <div class="tiam-noise" aria-hidden="true"></div>
   <div class="tiam-orbit-lines" aria-hidden="true"><i></i><i></i><i></i></div>
   <header class="tiam-topbar">
@@ -194,10 +194,8 @@ layout: default
       </div>
       <div class="tiam-country-gallery" data-tiam-country-gallery hidden aria-live="polite">
         <div class="tiam-country-gallery-head"><span>TEAM ARCHIVE / <b data-tiam-country-name></b></span><button type="button" data-tiam-country-close aria-label="Fermer">×</button></div>
-        <div class="tiam-team-photo-grid">
-          <div class="tiam-team-photo-placeholder">PHOTO ÉQUIPE<br>À INTÉGRER</div>
-          <div class="tiam-team-photo-placeholder">PHOTO ÉQUIPE<br>À INTÉGRER</div>
-          <div class="tiam-team-photo-placeholder">PHOTO ÉQUIPE<br>À INTÉGRER</div>
+        <div class="tiam-team-photo-grid" data-team-photo-grid>
+          <p class="tiam-team-photo-empty">Sélectionne un pays pour découvrir les équipes.</p>
         </div>
       </div>
       <span class="tiam-country-end">AND MORE ON THE COURT ↗</span>
@@ -216,24 +214,85 @@ layout: default
         <div class="tiam-edition-top"><span>TIAM / VISUAL IDENTITY</span><span>01 — 18e ÉDITION</span></div>
         <div class="tiam-edition-visual">
           <span class="tiam-edition-number">18</span>
-          <span class="tiam-edition-word">EDITION</span>
-          <span class="tiam-edition-ball" aria-hidden="true"></span>
+          <span class="tiam-edition-word">OFFICIAL LOGO</span>
+          <img class="tiam-edition-logo" src="{{ '/projets-a-deposer/03-tiam/18e-edition/01-logos/Logo final.png' | relative_url }}" alt="Logo final de la 18e édition du TIAM">
           <span class="tiam-edition-mark">HOME<br>COURT</span>
         </div>
-        <div class="tiam-edition-bottom"><strong>18e édition</strong><span>LOGO · TEE-SHIRT · COMMUNICATION</span></div>
+        <div class="tiam-edition-bottom"><strong>18e édition</strong><span>IDENTITÉ VISUELLE · TEXTILE</span></div>
+        <div class="tiam-edition-shirt">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/02-t-shirts/tshirt final.png' | relative_url }}" alt="Tee-shirt final proposé pour la 18e édition">
+          <div><small>TEXTILE DESIGN / 01</small><strong>Le tee-shirt de l’édition</strong></div>
+        </div>
       </article>
       <article class="tiam-edition tiam-edition-19">
         <div class="tiam-edition-top"><span>TIAM / VISUAL IDENTITY</span><span>02 — 19e ÉDITION</span></div>
         <div class="tiam-edition-visual">
           <span class="tiam-edition-number">19</span>
-          <span class="tiam-edition-word">EDITION</span>
-          <span class="tiam-edition-ball" aria-hidden="true"></span>
+          <span class="tiam-edition-word">OFFICIAL LOGO</span>
+          <img class="tiam-edition-logo" src="{{ '/projets-a-deposer/03-tiam/19e-edition/01-logos/Logo final.png' | relative_url }}" alt="Logo final de la 19e édition du TIAM">
           <span class="tiam-edition-mark">AWAY<br>COURT</span>
         </div>
-        <div class="tiam-edition-bottom"><strong>19e édition</strong><span>LOGO · TEE-SHIRT · COMMUNICATION</span></div>
+        <div class="tiam-edition-bottom"><strong>19e édition</strong><span>IDENTITÉ VISUELLE · TEXTILE</span></div>
+        <div class="tiam-edition-shirt">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/02-t-shirts/Tshirt final.png' | relative_url }}" alt="Tee-shirt final proposé pour la 19e édition">
+          <div><small>TEXTILE DESIGN / 02</small><strong>Le tee-shirt de l’édition</strong></div>
+        </div>
       </article>
     </div>
-    <div class="tiam-compare-note"><span>18 → 19</span><p>Une même compétition, deux propositions graphiques. Les créations originales viendront prendre place ici.</p><span>KEEP MOVING ↗</span></div>
+    <div class="tiam-compare-note"><span>18 → 19</span><p>Une même compétition, deux propositions graphiques. Chaque édition possède son propre langage visuel, du logo au textile.</p><span>KEEP MOVING ↗</span></div>
+  </section>
+
+  <section class="tiam-process" id="recherches">
+    <div class="tiam-process-heading">
+      <p class="tiam-kicker"><span></span> FROM FIRST DRAFT TO FINAL DESIGN</p>
+      <h2>TESTER.<br><em>COMPOSER.</em><br>CHOISIR.</h2>
+      <p>Les pistes explorées pour construire les identités des deux éditions : recherches de logos, ajustements graphiques et déclinaisons textiles.</p>
+    </div>
+    <div class="tiam-process-editions">
+      <article class="tiam-process-edition">
+        <header><span>18e ÉDITION</span><b>01 / RECHERCHES</b></header>
+        <h3>Identité visuelle</h3>
+        <div class="tiam-assets-grid tiam-logo-tests">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/01-logos/test 1.svg' | relative_url }}" alt="Première piste de logo de la 18e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/01-logos/Test 2.svg' | relative_url }}" alt="Deuxième piste de logo de la 18e édition">
+        </div>
+        <h3>Déclinaisons textiles</h3>
+        <div class="tiam-assets-grid tiam-shirt-tests">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/02-t-shirts/Tshirt v1.png' | relative_url }}" alt="Première version du tee-shirt de la 18e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/02-t-shirts/tshirt v2.png' | relative_url }}" alt="Deuxième version du tee-shirt de la 18e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/02-t-shirts/tshirt v3.png' | relative_url }}" alt="Troisième version du tee-shirt de la 18e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/18e-edition/02-t-shirts/tshirt v4.png' | relative_url }}" alt="Quatrième version du tee-shirt de la 18e édition">
+        </div>
+      </article>
+      <article class="tiam-process-edition">
+        <header><span>19e ÉDITION</span><b>02 / RECHERCHES</b></header>
+        <h3>Identité visuelle</h3>
+        <div class="tiam-assets-grid tiam-logo-tests">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/01-logos/Test 1.png' | relative_url }}" alt="Première piste de logo de la 19e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/01-logos/Test 2.png' | relative_url }}" alt="Deuxième piste de logo de la 19e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/01-logos/Test 3.png' | relative_url }}" alt="Troisième piste de logo de la 19e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/01-logos/Test 4.png' | relative_url }}" alt="Quatrième piste de logo de la 19e édition">
+        </div>
+        <h3>Déclinaisons textiles</h3>
+        <div class="tiam-assets-grid tiam-shirt-tests">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/02-t-shirts/%20tshirt%20Test%201.png' | relative_url }}" alt="Première version du tee-shirt de la 19e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/02-t-shirts/%20tshirt%20Test%202.png' | relative_url }}" alt="Deuxième version du tee-shirt de la 19e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/02-t-shirts/%20tshirt%20Test%203.png' | relative_url }}" alt="Troisième version du tee-shirt de la 19e édition">
+          <img src="{{ '/projets-a-deposer/03-tiam/19e-edition/02-t-shirts/%20tshirt%20Test%204.png' | relative_url }}" alt="Quatrième version du tee-shirt de la 19e édition">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tiam-event-gallery">
+    <div class="tiam-event-heading"><p class="tiam-kicker"><span></span> ON THE COURT</p><h2>THE TOURNAMENT<br><em>IN ACTION.</em></h2><p>Au-delà de l’identité graphique, le TIAM prend vie sur le terrain, au contact des équipes et du public.</p></div>
+    <div class="tiam-event-grid">
+      <figure><img src="{{ '/projets-a-deposer/03-tiam/18e-edition/03-photos-evenement/01.png' | relative_url }}" alt="Photo de la 18e édition du TIAM"><figcaption>18e ÉDITION <span>01 / MATCH & ÉVÉNEMENT</span></figcaption></figure>
+      <figure><img src="{{ '/projets-a-deposer/03-tiam/18e-edition/03-photos-evenement/02.png' | relative_url }}" alt="Autre temps fort de la 18e édition du TIAM"><figcaption>18e ÉDITION <span>02 / TEMPS FORT</span></figcaption></figure>
+      <figure><img src="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/03.png' | relative_url }}" alt="Photo de la 19e édition du TIAM"><figcaption>19e ÉDITION <span>01 / MATCH & ÉVÉNEMENT</span></figcaption></figure>
+      <figure><img src="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/drapeau.png' | relative_url }}" alt="Drapeaux et dimension internationale du TIAM"><figcaption>19e ÉDITION <span>02 / DIMENSION INTERNATIONALE</span></figcaption></figure>
+      <figure><img src="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/public.png' | relative_url }}" alt="Public présent lors de la 19e édition du TIAM"><figcaption>19e ÉDITION <span>03 / LE PUBLIC</span></figcaption></figure>
+    </div>
   </section>
 
   <section class="tiam-work-strip">
