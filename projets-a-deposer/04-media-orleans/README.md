@@ -1,13 +1,11 @@
-# Média Orléans
+# Média Orléans — Communication sportive
 
-Dépose ici les éléments de ce projet.
+Dépose ici les affiches, recherches graphiques, visuels de match et photos liés à Média Orléans.
 
-## Nommage conseillé
-- `01-nom-du-visuel.jpg` pour les images
-- `02-nom-du-document.pdf` pour les PDF
-- `03-nom-de-la-video.mp4` pour les vidéos
-- `sources/` pour les fichiers de travail (PSD, AI, INDD, etc.), si nécessaire
+- `01-urban-contest/` : affiche Urban Contest et éventuelles déclinaisons.
+- `02-crown-games/` : affiche Crown Games et tests graphiques.
+- `03-finale-tiam/` : visuel de victoire, score à la mi-temps et compositions des deux équipes. Tu peux déposer les 12 compositions : on fera le tri ensemble.
+- `04-photos-evenements/` : photos des matchs, événements et coulisses.
+- `05-liens/` : compte ou archives du média.
 
-Garde les noms simples, sans accents ni espaces. Si tu as plusieurs versions, ajoute `-v1`, `-v2`, etc.
-
-Tu peux déposer les fichiers tels quels : on fera le tri ensemble avant de choisir ce qui sera publié sur le portfolio.
+Dépose les versions disponibles, même si certaines se ressemblent. On sélectionnera ensemble les plus intéressantes pour le portfolio.
