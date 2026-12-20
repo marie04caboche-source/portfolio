@@ -11,5 +11,6 @@ Un seul dossier TIAM, avec les deux éditions séparées :
 - `19e-edition/03-photos-evenement/` : photos des équipes, matchs et coulisses.
 - `19e-edition/04-publications/` : publications liées à cette édition.
 - `05-liens/` : un fichier `liens.md` avec le compte Instagram du TIAM.
+- `06-photos-equipes/` : photos dédiées aux équipes, à part des photos générales des événements.
 
 Dépose les versions disponibles, même proches. Ne crée pas un deuxième dossier TIAM à côté : tout doit rester ici.
