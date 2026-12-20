@@ -179,12 +179,28 @@
     }
   }
 
-  // TIAM: reveal a country-specific team-photo area, ready for the real images.
+  // TIAM: country archive populated with the team's real photographs.
   const countryGallery = document.querySelector("[data-tiam-country-gallery]");
   if (countryGallery) {
+    const tiamPage = document.querySelector(".tiam-world");
+    const base = (tiamPage?.dataset.baseurl || "").replace(/\/$/, "");
     const countryButtons = [...document.querySelectorAll(".tiam-country-list [data-country]")];
     const countryName = countryGallery.querySelector("[data-tiam-country-name]");
+    const photoGrid = countryGallery.querySelector("[data-team-photo-grid]");
     const closeCountry = countryGallery.querySelector("[data-tiam-country-close]");
+    const teams = {
+      "BÉNIN": [["Bénin.png","Bénin"]],
+      "ESPAGNE": [["Horta-espagne.png","Horta — Espagne"]],
+      "POLOGNE": [["Wroclaw-pologne.png","Wrocław — Pologne"]],
+      "BELGIQUE": [["belgique.png","Belgique"]],
+      "FRANCE": [
+        ["Blois.png","Blois"],["Boulogne.png","Boulogne"],
+        ["Chécy.png","Chécy"],["Denain.png","Denain"],
+        ["Les sables d'olonne.png","Les Sables-d’Olonne"],
+        ["Orléans.png","Orléans"],["Paris XIV.png","Paris XIV"],
+        ["nanterre.png","Nanterre"]
+      ]
+    };
     const closeCountryGallery = () => {
       countryGallery.hidden = true;
       countryButtons.forEach((button) => {
@@ -196,14 +212,30 @@
       const wasSelected = button.classList.contains("is-selected");
       closeCountryGallery();
       if (wasSelected) return;
+      const country = button.dataset.country;
+      const photos = teams[country] || [];
       button.classList.add("is-selected");
       button.setAttribute("aria-expanded", "true");
-      if (countryName) countryName.textContent = button.dataset.country;
+      if (countryName) countryName.textContent = country;
+      if (photoGrid) {
+        photoGrid.replaceChildren();
+        photos.forEach(([file, label]) => {
+          const figure = document.createElement("figure");
+          figure.className = "tiam-team-photo";
+          const img = document.createElement("img");
+          img.src = base + "/projets-a-deposer/03-tiam/06-photos-equipes/" + encodeURIComponent(file).replace(/%2F/g, "/");
+          img.alt = "Photo de l’équipe " + label + " au TIAM";
+          img.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          caption.textContent = label;
+          figure.append(img, caption);
+          photoGrid.append(figure);
+        });
+      }
       countryGallery.hidden = false;
     }));
     closeCountry?.addEventListener("click", closeCountryGallery);
   }
-
 
   // Média Orléans: la lumière et les compositions réagissent au mouvement et au scroll.
   const mediaPage = document.querySelector(".media-orleans-world");
