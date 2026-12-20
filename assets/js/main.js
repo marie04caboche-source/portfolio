@@ -326,7 +326,7 @@
           const rect = section.getBoundingClientRect();
           const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
           section.style.setProperty("--tattoo-progress", progress.toFixed(4));
-          section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-progress", progress.toFixed(4)));
+          section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-clip", ((1 - progress) * 100).toFixed(2) + "%"));
         });
       });
     };
