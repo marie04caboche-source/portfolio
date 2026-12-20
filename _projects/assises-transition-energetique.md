@@ -27,51 +27,31 @@ Une grande partie de mon travail a consisté à faire le lien entre les différe
 - Échanger avec les prestataires — traiteurs, groupes de musique, loueurs de matériel — et suivre les besoins logistiques.
 - Participer aux réunions de coordination avec les agences, les partenaires, le protocole, les cabinets et les intervenants.
 
-## Faire vivre l’engagement écoresponsable
-
-La démarche Éco-Manifestation a constitué un volet important de cette édition. J’ai pris part à son suivi et à sa mise en œuvre, dans le cadre d’un événement qui a obtenu le **niveau 3, le plus élevé du label**.
-
-Concrètement, cela s’est notamment traduit par un travail avec les traiteurs autour des engagements de l’événement : produits locaux, propositions végétariennes et prise en compte de leurs pratiques. À partir des informations recueillies auprès de l’un des traiteurs, j’ai également conçu une charte éthique adaptée à son activité.
-
-## Concevoir les supports utiles à l’événement
-
-En complément de mes missions de coordination, j’ai réalisé plusieurs supports graphiques en fonction des besoins de l’équipe organisatrice.
-
-- Concevoir l’affiche d’accueil de l’événement, diffusée sur les écrans du stade Gaston-Gérard puis réutilisée pendant le congrès.
-- Mettre en page le menu du dîner d’accueil à partir des contenus définis avec le traiteur.
-- Créer la charte éthique du traiteur à partir des informations recueillies.
-- Apporter un soutien graphique à différents besoins de communication de l’événement.
-
 <figure class="assises-photo photo-right"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/04-photo%20stands.JPG' | relative_url }}" alt="Les stands et espaces d’exposition des Assises"><figcaption>Les espaces d’exposition et les stands partenaires.</figcaption></figure>
 
 ## Faire vivre l’engagement écoresponsable
 
-
-
 La démarche Éco-Manifestation a constitué un volet important de cette édition. J’ai pris part à son suivi et à sa mise en œuvre, dans le cadre d’un événement qui a obtenu le **niveau 3, le plus élevé du label**.
 
 Concrètement, cela s’est notamment traduit par un travail avec les traiteurs autour des engagements de l’événement : produits locaux, propositions végétariennes et prise en compte de leurs pratiques. À partir des informations recueillies auprès de l’un des traiteurs, j’ai également conçu une charte éthique adaptée à son activité.
-
 
 <figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/05-photo%20madame%20la%20maire.JPG' | relative_url }}" alt="Échange avec Nathalie Koenders, maire de Dijon"><figcaption>Un échange avec Nathalie Koenders, maire de Dijon.</figcaption></figure>
 
 ## Concevoir les supports utiles à l’événement
 
-
-
 En complément de mes missions de coordination, j’ai réalisé plusieurs supports graphiques en fonction des besoins de l’équipe organisatrice.
 
 - Concevoir l’affiche d’accueil de l’événement, diffusée sur les écrans du stade Gaston-Gérard puis réutilisée pendant le congrès.
 - Mettre en page le menu du dîner d’accueil à partir des contenus définis avec le traiteur.
 - Créer la charte éthique du traiteur à partir des informations recueillies.
 - Apporter un soutien graphique à différents besoins de communication de l’événement.
-
 
 <figure class="assises-photo photo-right photo-small"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/06-photo%20accueil.JPG' | relative_url }}" alt="L’espace d’accueil du congrès"><figcaption>L’accueil des congressistes.</figcaption></figure>
 
 ## Les coulisses et les temps forts
 
 La préparation des espaces, l’accueil des participants et les rencontres font aussi partie du travail d’organisation.
+
 <figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/07-photo%20disposition%20salle.JPG' | relative_url }}" alt="La disposition de la salle"><figcaption>Préparation des espaces de conférence.</figcaption></figure>
 
 <figure class="assises-photo photo-right photo-small"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/08-photo%20trophée.JPG' | relative_url }}" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
