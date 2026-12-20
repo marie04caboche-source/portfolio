@@ -287,8 +287,9 @@
   }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      const layer = entry.target.querySelector(".tattoo-color");
-      if (layer) layer.classList.toggle("is-drawing", entry.isIntersecting);
+      const layers = entry.target.querySelectorAll(".tattoo-color");
+      entry.target.classList.toggle("is-tattoo-active", entry.isIntersecting);
+      layers.forEach(layer => layer.classList.toggle("is-drawing", entry.isIntersecting));
     });
   }, {threshold:0.08, rootMargin:"-5% 0px -5% 0px"});
   sections.forEach(section => observer.observe(section));
