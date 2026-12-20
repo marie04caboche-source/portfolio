@@ -3385,6 +3385,21 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 }
 
 
+/* Assises: crop dédié à la photo de préparation des espaces de conférence. */
+.assises-world .assises-photo.assises-conference-crop img{
+  width:100%!important;
+  height:250px!important;
+  max-height:250px!important;
+  object-fit:cover!important;
+  object-position:center 52%!important;
+}
+@media(max-width:700px){
+  .assises-world .assises-photo.assises-conference-crop img{
+    height:210px!important;
+    max-height:210px!important;
+  }
+}
+
 /* Contact title: colour the word, not only the punctuation. */
 .contact h2 .contact-parle{color:var(--blue)!important}
 .contact h2 .contact-question{color:var(--paper)!important}
