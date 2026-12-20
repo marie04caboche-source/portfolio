@@ -3560,3 +3560,22 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 /* Progression du tracé pilotée par une variable en pourcentage (compatible navigateurs). */
 .about-page .tattoo-color{clip-path:inset(var(--tattoo-clip,100%) 0 0 0)!important}
 .about-page h2 em:hover{transform:none!important;filter:none!important}
+
+/* CONTACT — rose vif uniforme, sans voile pastel. */
+.contact{background:#ff5e8a!important}
+.contact:after{background:transparent!important;opacity:0!important;box-shadow:none!important}
+.contact{background-image:none!important}
+
+/* EXPLORATIONS CRÉATIVES — retour au carrousel-coverflow prévu. */
+.creative-stage{overflow:visible}
+.creative-slide .creative-art{display:block;background:#f5f1e9}
+.creative-slide .creative-art img{display:block;width:100%;height:100%;object-fit:contain;padding:22px 22px 72px;background:#f5f1e9;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.creative-slide.is-active .creative-art img{filter:saturate(1)}
+.creative-slide.is-before .creative-art img,.creative-slide.is-after .creative-art img{filter:saturate(.72) brightness(.88)}
+.creative-slide.is-active:hover .creative-art img{transform:scale(1.025)}
+.creative-slide-caption{background:linear-gradient(90deg,#f5f1e9 0%,#f5f1e9ed 80%,transparent);padding:12px 14px;inset:auto 0 0;min-height:66px}
+.creative-carousel{touch-action:pan-y}
+@media(max-width:700px){
+ .creative-slide .creative-art img{padding:12px 12px 64px}
+ .creative-slide-caption{min-height:58px}
+}
