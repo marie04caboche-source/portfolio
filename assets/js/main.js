@@ -307,6 +307,25 @@
     updateSignature();
   });
 
+/* Accueil : reprendre le mouvement lettre par lettre du grand titre sur le mot CONCRET. */
+(() => {
+  document.querySelectorAll(".intro h2 em").forEach(word => {
+    if (word.dataset.lettersReady === "true") return;
+    const text = word.textContent || "";
+    word.textContent = "";
+    [...text].forEach(char => {
+      if (char.trim() === "") word.append(document.createTextNode(char));
+      else {
+        const letter = document.createElement("span");
+        letter.className = "hero-letter";
+        letter.textContent = char;
+        word.append(letter);
+      }
+    });
+    word.dataset.lettersReady = "true";
+  });
+})();
+
 /* À propos : tracé progressif des tatouages et survol des titres comme sur l'accueil. */
 (() => {
   const page = document.querySelector(".about-page");
@@ -326,6 +345,7 @@
           const rect = section.getBoundingClientRect();
           const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
           section.style.setProperty("--tattoo-progress", progress.toFixed(4));
+          section.classList.toggle("is-tattoo-active", progress > 0.02 && progress < 0.98);
           section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-clip", ((1 - progress) * 100).toFixed(2) + "%"));
         });
       });
