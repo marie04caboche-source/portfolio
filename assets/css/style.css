@@ -3895,3 +3895,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   .about-page .about-band-track{animation:none!important}
   .about-page .tattoo-color{animation:none!important}
 }
+
+
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-vector,
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-color{transform:translateY(-50%)!important}
