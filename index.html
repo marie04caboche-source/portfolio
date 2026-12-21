@@ -35,7 +35,7 @@ title: Accueil
       {% assign sorted_projects = site.projects | sort: "year" | reverse %}
       {% for project in sorted_projects %}
       <a class="project-card reveal" data-skills="{{ project.skills | join: ' ' }}" href="{{ project.url | relative_url }}">
-        <div class="project-visual visual-{{ forloop.index0 | modulo: 4 }}" aria-hidden="true"></div>
+        <div class="project-visual visual-{{ forloop.index0 | modulo: 4 }}" data-project-visual="{{ project.title | slugify }}" aria-hidden="true"><span class="visual-art"><i></i><i></i><i></i></span><span class="visual-spark">✳</span><span class="project-number">0{{ forloop.index }}</span></div>
         <div class="project-meta"><div><h3>{{ project.title }}</h3><p>{{ project.category }}</p></div>{% if project.year != empty %}<span>{{ project.year }}</span>{% endif %}</div>
       </a>
       {% endfor %}
