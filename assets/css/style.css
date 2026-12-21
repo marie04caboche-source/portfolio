@@ -4008,15 +4008,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   background:transparent!important;border:0!important;box-shadow:none!important;
   pointer-events:none;
 }
-.tiam-world .tiam-topbar.tiam-floating-back>a{
-  pointer-events:auto;display:inline-flex;align-items:center;
-  padding:10px 15px;border:1px solid #11132155!important;
-  background:transparent!important;color:#111321!important;
-  text-decoration:none;transition:transform .25s,color .25s,border-color .25s;
-}
-.tiam-world .tiam-topbar.tiam-floating-back>a:hover{
-  transform:translateY(-3px);color:var(--tiam-pink)!important;border-color:var(--tiam-pink)!important;
-}
+.tiam-world .tiam-topbar.tiam-floating-back>a{pointer-events:auto}
 .tiam-world .tiam-hero{min-height:min(790px,100svh)!important}
 .tiam-world .tiam-social-top{
   background:transparent!important;border:0!important;box-shadow:none!important;
@@ -4033,7 +4025,6 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 @media(max-width:760px){
   .crous-back-button{margin:16px 6vw 0;padding:10px 13px;font-size:9px}
   .tiam-world .tiam-topbar.tiam-floating-back{padding:13px 6vw 0!important}
-  .tiam-world .tiam-topbar.tiam-floating-back>a{font-size:8px;padding:8px 11px}
   .tiam-world .tiam-hero{min-height:min(790px,100svh)!important;padding-top:68px!important}
   .tiam-world .tiam-social-top{padding:13px 6vw!important}
   .tiam-team-photo-grid.is-single{grid-template-columns:minmax(0,1fr)!important}
