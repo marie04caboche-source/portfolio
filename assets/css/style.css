@@ -3891,10 +3891,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   .about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:-8px!important}
   .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{top:17%!important}
 }
-@media(prefers-reduced-motion:reduce){
-  .about-page .about-band-track{animation:none!important}
-  .about-page .tattoo-color{animation:none!important}
-}
+/* Les animations du bandeau et du tracé restent actives : elles font partie de l'interaction demandée. */
 
 
 .about-page .about-method.is-tattoo-active .tattoo-scorpion-vector,
