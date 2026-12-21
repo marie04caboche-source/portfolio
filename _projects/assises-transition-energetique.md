@@ -27,7 +27,7 @@ Une grande partie de mon travail a consisté à faire le lien entre les différe
 - Échanger avec les prestataires — traiteurs, groupes de musique, loueurs de matériel — et suivre les besoins logistiques.
 - Participer aux réunions de coordination avec les agences, les partenaires, le protocole, les cabinets et les intervenants.
 
-<figure class="assises-photo photo-right"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/04-photo%20stands.JPG' | relative_url }}" alt="La soirée de gala des Assises Européennes de la Transition Énergétique"><figcaption>La soirée de gala, l’un des temps forts de l’événement.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/04-photo stands.JPG' | relative_url }}" alt="La soirée de gala des Assises Européennes de la Transition Énergétique"><figcaption>La soirée de gala, l’un des temps forts de l’événement.</figcaption></figure>
 
 ## Faire vivre l’engagement écoresponsable
 
@@ -35,7 +35,7 @@ La démarche Éco-Manifestation a constitué un volet important de cette éditio
 
 Concrètement, cela s’est notamment traduit par un travail avec les traiteurs autour des engagements de l’événement : produits locaux, propositions végétariennes et prise en compte de leurs pratiques. À partir des informations recueillies auprès de l’un des traiteurs, j’ai également conçu une charte éthique adaptée à son activité.
 
-<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/05-photo%20madame%20la%20maire.JPG' | relative_url }}" alt="Échange avec Nathalie Koenders, maire de Dijon"><figcaption>Un échange avec Nathalie Koenders, maire de Dijon.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/05-photo madame la maire.JPG' | relative_url }}" alt="Échange avec Nathalie Koenders, maire de Dijon"><figcaption>Un échange avec Nathalie Koenders, maire de Dijon.</figcaption></figure>
 
 ## Concevoir les supports utiles à l’événement
 
@@ -46,24 +46,24 @@ En complément de mes missions de coordination, j’ai réalisé plusieurs suppo
 - Créer la charte éthique du traiteur à partir des informations recueillies.
 - Apporter un soutien graphique à différents besoins de communication de l’événement.
 
-<figure class="assises-photo photo-right photo-small"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/06-photo%20accueil.JPG' | relative_url }}" alt="L’espace d’accueil du congrès"><figcaption>L’accueil des congressistes.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/06-photo accueil.JPG' | relative_url }}" alt="L’espace d’accueil du congrès"><figcaption>L’accueil des congressistes.</figcaption></figure>
 
 ## Les coulisses et les temps forts
 
 La préparation des espaces, l’accueil des participants et les rencontres font aussi partie du travail d’organisation.
 
-<figure class="assises-photo assises-conference-crop"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/07-photo%20disposition%20salle.JPG' | relative_url }}" alt="La préparation des espaces de conférence"><figcaption>Préparation des espaces de conférence.</figcaption></figure>
+<figure class="assises-photo assises-portrait"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/07-photo disposition salle.JPG' | relative_url }}" alt="La préparation des espaces de conférence"><figcaption>Préparation des espaces de conférence.</figcaption></figure>
 
-<figure class="assises-photo photo-right photo-small"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/08-photo%20trophe%CC%81e.JPG' | relative_url }}" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/08-photo trophée.JPG' | relative_url }}" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
 
-<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/09-photo%20confe%CC%81rence.JPG' | relative_url }}" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/09-photo conférence.JPG' | relative_url }}" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
 
 ## Documents réalisés
 
-- [Affiche d’accueil de l’événement]({{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche%20accueil%20soire%CC%81e.png' | relative_url }})
-- [Menu du dîner d’accueil — mise en page graphique]({{ '/projets-a-deposer/01-assises-transition-energetique/02-Menu%20Di%CC%82ner%20d%27accueil.pdf' | relative_url }})
-- [Charte éthique du traiteur]({{ '/projets-a-deposer/01-assises-transition-energetique/03-charte%20e%CC%81thique%20traiteur.pdf' | relative_url }})
-- [Programme interne de l’édition 2026]({{ '/projets-a-deposer/01-assises-transition-energetique/Programme%20AETE%202026.pdf' | relative_url }})
+- [Affiche d’accueil de l’événement]({{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche accueil soirée.png' | relative_url }})
+- [Menu du dîner d’accueil — mise en page graphique]({{ "/projets-a-deposer/01-assises-transition-energetique/02-Menu Dîner d'accueil.pdf" | relative_url }})
+- [Charte éthique du traiteur]({{ '/projets-a-deposer/01-assises-transition-energetique/03-charte éthique traiteur.pdf' | relative_url }})
+- [Programme interne de l’édition 2026]({{ '/projets-a-deposer/01-assises-transition-energetique/Programme AETE 2026.pdf' | relative_url }})
 
 Le programme interne rassemble le déroulé prévisionnel des Assises, les conférences et les intervenants. C’est un document de travail qui permet de mieux comprendre l’ampleur et le contenu de l’événement.
 
