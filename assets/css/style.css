@@ -3567,7 +3567,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .about-band-track>span{flex:0 0 auto!important;display:block!important;white-space:nowrap!important;padding:0!important;margin:0!important;letter-spacing:.14em!important}
 .about-hero-band b{display:inline-block!important;padding:0 13px!important;margin:0!important}
 .about-page .tattoo-color{
-  clip-path:inset(calc((1 - var(--tattoo-progress, 0))*100%) 0 0 0)!important;
+  clip-path:inset(calc((1 - var(--tattoo-progress, 0))*100%) 0 0 0);
   opacity:.56!important;transition:clip-path .08s linear!important;
 }
 .about-page .tattoo-color.is-drawing{clip-path:inset(0 0 0 0)!important}
@@ -3590,7 +3590,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .about-page .about-hover-letter:hover{color:var(--pink)!important;transform:translateY(-9px) rotate(-5deg)}
 
 /* Progression du tracé pilotée par une variable en pourcentage (compatible navigateurs). */
-.about-page .tattoo-color{clip-path:inset(var(--tattoo-clip,100%) 0 0 0)!important}
+.about-page .tattoo-color{clip-path:inset(0 0 var(--tattoo-clip,100%) 0)}
 .about-page h2 em:hover{transform:none!important;filter:none!important}
 
 /* CONTACT — rose vif uniforme, sans voile pastel. */
@@ -3857,7 +3857,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 /* Tatouages : apparition de haut en bas au fil du scroll, puis nouveau tracé coloré au survol. */
 .about-page .tattoo-color{
   z-index:1!important;pointer-events:auto!important;cursor:crosshair!important;
-  clip-path:inset(0 0 var(--tattoo-clip,100%) 0)!important;
+  clip-path:inset(0 0 var(--tattoo-clip,100%) 0);
   transition:clip-path .08s linear,filter .35s ease!important;
 }
 .about-page .tattoo-vector{pointer-events:none!important}
@@ -3871,7 +3871,6 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   opacity:.92!important;
   transition:filter .35s ease,opacity .35s ease!important;
 }
-.about-page .tattoo-color:hover{clip-path:inset(0 0 0 0)!important}
 
 /* Repositionnement précis des illustrations. */
 .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{
