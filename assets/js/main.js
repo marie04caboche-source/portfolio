@@ -86,6 +86,7 @@
     let active = 0;
     const gallery = creativeCarousel.closest(".creative-gallery");
     const atmosphere = gallery?.querySelector(".creative-atmosphere");
+    const context = gallery?.querySelector("[data-creative-context]");
     const renderGallery = () => {
       slides.forEach((slide, index) => {
         slide.classList.remove("is-active", "is-before", "is-after");
@@ -96,7 +97,8 @@
       });
       if (counter) counter.textContent = String(active + 1).padStart(2, "0");
       if (progress) progress.style.width = ((active + 1) / slides.length * 100) + "%";
-      if (gallery) gallery.dataset.active = String(active % 3);
+      if (gallery) { gallery.dataset.active = String(active % 3); gallery.dataset.theme = slides[active].dataset.theme || "ink"; }
+      if (context) context.textContent = slides[active].dataset.context || "";
       if (atmosphere) atmosphere.querySelectorAll(".atmo-shape").forEach((shape,index) => {
         shape.style.filter = "hue-rotate(" + (active * 42 + index * 7) + "deg)";
       });
