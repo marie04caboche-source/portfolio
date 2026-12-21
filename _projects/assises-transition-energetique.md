@@ -60,10 +60,12 @@ La préparation des espaces, l’accueil des participants et les rencontres font
 
 ## Documents réalisés
 
-- [Affiche d’accueil de l’événement]({{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche accueil soirée.png' | relative_url }})
-- [Menu du dîner d’accueil — mise en page graphique]({{ "/projets-a-deposer/01-assises-transition-energetique/02-Menu Dîner d'accueil.pdf" | relative_url }})
-- [Charte éthique du traiteur]({{ '/projets-a-deposer/01-assises-transition-energetique/03-charte éthique traiteur.pdf' | relative_url }})
-- [Programme interne de l’édition 2026]({{ '/projets-a-deposer/01-assises-transition-energetique/Programme AETE 2026.pdf' | relative_url }})
+<ul class="assises-documents">
+  <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche accueil soirée.png' | relative_url }}" target="_blank" rel="noreferrer">Affiche d’accueil de l’événement ↗</a></li>
+  <li><a href="{{ "/projets-a-deposer/01-assises-transition-energetique/02-Menu Dîner d'accueil.pdf" | relative_url }}" target="_blank" rel="noreferrer">Menu du dîner d’accueil — mise en page graphique ↗</a></li>
+  <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/03-charte éthique traiteur.pdf' | relative_url }}" target="_blank" rel="noreferrer">Charte éthique du traiteur ↗</a></li>
+  <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/Programme AETE 2026.pdf' | relative_url }}" target="_blank" rel="noreferrer">Programme interne de l’édition 2026 ↗</a></li>
+</ul>
 
 Le programme interne rassemble le déroulé prévisionnel des Assises, les conférences et les intervenants. C’est un document de travail qui permet de mieux comprendre l’ampleur et le contenu de l’événement.
 
