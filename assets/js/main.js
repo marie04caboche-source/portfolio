@@ -146,6 +146,20 @@
         });
       });
     }
+    let wheelTotal = 0;
+    let lastWheelStep = 0;
+    creativeCarousel.addEventListener("wheel", (event) => {
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (Math.abs(delta) < 2) return;
+      event.preventDefault();
+      wheelTotal += delta;
+      const now = Date.now();
+      if (Math.abs(wheelTotal) >= 38 && now - lastWheelStep > 480) {
+        move(wheelTotal > 0 ? 1 : -1);
+        wheelTotal = 0;
+        lastWheelStep = now;
+      }
+    }, { passive: false });
     renderGallery();
   }
 
