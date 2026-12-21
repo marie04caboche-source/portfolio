@@ -3984,3 +3984,58 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .assises-world .assises-back-button{display:inline-flex;position:relative;z-index:8}
 @media(max-width:700px){.assises-world .assises-photo,.assises-world .assises-photo.photo-right,.assises-world .assises-photo.photo-small{width:92%!important;margin:30px auto 40px!important}.assises-world .assises-photo.assises-portrait{width:78%!important}}
 
+
+
+/* Ajustements de navigation et de composition — CROUS, Média Orléans, TIAM */
+.crous-back-button{
+  position:relative;z-index:12;display:inline-flex;align-items:center;
+  margin:22px 6vw 0;padding:12px 18px;
+  background:var(--crous-ink);color:var(--crous-paper);
+  border:1px solid var(--crous-ink);text-decoration:none;
+  font:10px var(--mono);letter-spacing:.1em;
+  transition:transform .25s,background .25s,color .25s;
+}
+.crous-back-button:hover{transform:translateY(-3px);background:var(--crous-yellow);color:var(--crous-ink)}
+.media-orleans-world .media-project-head{
+  background:transparent!important;border:0!important;
+  box-shadow:none!important;
+}
+.media-orleans-world .media-project-head .media-back-button{position:relative;z-index:12}
+.tiam-world .tiam-topbar.tiam-floating-back{
+  position:absolute!important;z-index:20!important;top:0;left:0;width:100%;
+  height:auto!important;min-height:0!important;padding:18px 7vw 0!important;
+  display:flex!important;justify-content:flex-start!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  pointer-events:none;
+}
+.tiam-world .tiam-topbar.tiam-floating-back>a{
+  pointer-events:auto;display:inline-flex;align-items:center;
+  padding:10px 15px;border:1px solid #11132155!important;
+  background:transparent!important;color:#111321!important;
+  text-decoration:none;transition:transform .25s,color .25s,border-color .25s;
+}
+.tiam-world .tiam-topbar.tiam-floating-back>a:hover{
+  transform:translateY(-3px);color:var(--tiam-pink)!important;border-color:var(--tiam-pink)!important;
+}
+.tiam-world .tiam-hero{min-height:min(790px,100svh)!important}
+.tiam-world .tiam-social-top{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:#f4f1eb!important;padding:15px 7vw 17px!important;
+}
+.tiam-world .tiam-social-top>span{color:#c9c6dc!important}
+.tiam-world .tiam-social-top a{
+  color:var(--tiam-acid)!important;border-color:var(--tiam-acid)!important;
+}
+.tiam-world .tiam-social-top a:hover{color:var(--tiam-pink)!important}
+.tiam-team-photo-grid.is-single{grid-template-columns:minmax(0,360px)!important;justify-content:center}
+.tiam-team-photo-grid.is-single .tiam-team-photo{width:100%;max-width:360px;justify-self:center}
+.tiam-team-photo-grid.is-single .tiam-team-photo img{height:clamp(170px,24vw,280px)}
+@media(max-width:760px){
+  .crous-back-button{margin:16px 6vw 0;padding:10px 13px;font-size:9px}
+  .tiam-world .tiam-topbar.tiam-floating-back{padding:13px 6vw 0!important}
+  .tiam-world .tiam-topbar.tiam-floating-back>a{font-size:8px;padding:8px 11px}
+  .tiam-world .tiam-hero{min-height:min(790px,100svh)!important;padding-top:68px!important}
+  .tiam-world .tiam-social-top{padding:13px 6vw!important}
+  .tiam-team-photo-grid.is-single{grid-template-columns:minmax(0,1fr)!important}
+  .tiam-team-photo-grid.is-single .tiam-team-photo{max-width:300px}
+}
