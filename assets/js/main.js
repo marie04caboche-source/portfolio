@@ -234,6 +234,7 @@
       button.setAttribute("aria-expanded", "true");
       if (countryName) countryName.textContent = country;
       if (photoGrid) {
+        photoGrid.classList.toggle("is-single", photos.length === 1);
         photoGrid.replaceChildren();
         photos.forEach(([file, label]) => {
           const figure = document.createElement("figure");
