@@ -3800,3 +3800,99 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   .tiam-event-grid .tiam-event-flags img{height:260px!important}
   .tiam-event-grid figure:nth-child(2),.tiam-event-grid figure:nth-child(5){margin-top:0}
 }
+
+
+/* Ajustements demandés — accueil et page À propos */
+.intro-grid{padding-top:54px!important}
+.intro-grid>h2,.intro-grid>.intro-copy{position:relative;top:-12px}
+.intro h2 em .hero-letter{
+  display:inline-block;transform:translate3d(0,0,0) rotate(0);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),color .22s ease,filter .28s;
+  will-change:transform;
+}
+.intro h2 em .hero-letter:hover{
+  transform:translate3d(0,-9px,35px) rotate(-5deg);
+  color:var(--pink)!important;filter:drop-shadow(4px 8px 0 #ff5e8a55);
+}
+@media(max-width:700px){.intro-grid{padding-top:42px!important}.intro-grid>h2,.intro-grid>.intro-copy{top:-7px}}
+
+/* Bandeau noir : deux pistes identiques, défilement continu, jamais bloqué au survol. */
+.about-page .about-hero-band{
+  display:block!important;position:relative!important;overflow:hidden!important;
+  width:calc(100% + 10vw)!important;margin-left:-5vw!important;margin-right:-5vw!important;
+  padding:0!important;white-space:nowrap!important;
+}
+.about-page .about-band-track{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  gap:0!important;width:max-content!important;min-width:max-content!important;
+  animation:about-band-reliable 18s linear infinite!important;
+  animation-play-state:running!important;transform:translate3d(0,0,0);
+  will-change:transform;
+}
+.about-page .about-band-track>span{
+  display:flex!important;align-items:center!important;flex:0 0 max-content!important;
+  width:max-content!important;white-space:nowrap!important;padding:13px 0!important;margin:0!important;
+}
+.about-page .about-band-track b{display:inline-block!important;flex:none!important;padding:0 22px!important}
+@keyframes about-band-reliable{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.about-page .about-hero-band:hover .about-band-track{animation-play-state:running!important}
+@media(max-width:700px){
+  .about-page .about-band-track{animation-duration:15s!important}
+  .about-page .about-band-track>span{padding:12px 0!important}
+  .about-page .about-band-track b{padding:0 13px!important}
+}
+
+/* Titres : interactions contrastées et mots qui restent sur leur ligne. */
+.about-page .about-hero h1 .about-hover-letter:hover{color:#4d63ff!important}
+.about-page .toolbox-heading h2 em .about-hover-letter:hover,
+.about-page .about-path h2 em .about-hover-letter:hover,
+.about-page .about-next h2 em .about-hover-letter:hover{color:#4d63ff!important}
+.about-page .about-method h2 em .about-hover-letter:hover{color:#d7ff36!important}
+.about-page .about-intro-grid h2 em{white-space:nowrap;font-size:.82em;line-height:1.12}
+.about-page .about-intro h2{line-height:1.12!important}
+@media(max-width:700px){
+  .about-page .about-intro-grid h2 em{font-size:.76em}
+}
+
+/* Tatouages : apparition de haut en bas au fil du scroll, puis nouveau tracé coloré au survol. */
+.about-page .tattoo-color{
+  z-index:1!important;pointer-events:auto!important;cursor:crosshair!important;
+  clip-path:inset(0 0 var(--tattoo-clip,100%) 0)!important;
+  transition:clip-path .08s linear,filter .35s ease!important;
+}
+.about-page .tattoo-vector{pointer-events:none!important}
+@keyframes tattoo-hover-redraw{
+  from{clip-path:inset(0 0 100% 0)}
+  to{clip-path:inset(0 0 0 0)}
+}
+.about-page .tattoo-color:hover{
+  animation:tattoo-hover-redraw 1.05s cubic-bezier(.2,.7,.2,1) both;
+  filter:hue-rotate(125deg) saturate(1.8) drop-shadow(0 0 5px currentColor) drop-shadow(0 0 14px currentColor)!important;
+  opacity:.92!important;
+  transition:filter .35s ease,opacity .35s ease!important;
+}
+.about-page .tattoo-color:hover{clip-path:inset(0 0 0 0)!important}
+
+/* Repositionnement précis des illustrations. */
+.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{
+  top:50%!important;right:3.5%!important;left:auto!important;
+  transform:translateY(-50%)!important;max-height:72%!important;
+}
+.about-page .about-method:hover .tattoo-scorpion-vector,
+.about-page .about-method:hover .tattoo-scorpion-color{transform:translateY(-50%)!important}
+.about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:-12px!important}
+.about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{top:17%!important}
+@media(max-width:700px){
+  .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{
+    width:118px!important;right:2px!important;top:50%!important;max-height:58%!important;
+    transform:translateY(-50%)!important;
+  }
+  .about-page .about-method:hover .tattoo-scorpion-vector,
+  .about-page .about-method:hover .tattoo-scorpion-color{transform:translateY(-50%)!important}
+  .about-page .tattoo-koi-vector,.about-page .tattoo-koi-color{top:-8px!important}
+  .about-page .tattoo-sunmoon-vector,.about-page .tattoo-sunmoon-color{top:17%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-page .about-band-track{animation:none!important}
+  .about-page .tattoo-color{animation:none!important}
+}
