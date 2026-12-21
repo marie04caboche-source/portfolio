@@ -142,6 +142,7 @@ layout: default
 </main>
 {% elsif page.title contains "Faire vivre la résidence" or page.title contains "CROUS" %}
 <main class="crous-life">
+  <a class="crous-back-button" href="{{ '/' | relative_url }}#projets">← RETOUR AUX PROJETS</a>
   <div class="crous-grain" aria-hidden="true"></div>
   <section class="crous-hero">
     <div class="crous-hero-copy">
@@ -219,13 +220,13 @@ layout: default
     <div><p>03 / CE QUE J’EN GARDE</p><h2>DE L’IDÉE<br>À <em>L’IMAGE.</em></h2></div>
     <p>Une première porte ouverte sur la création : comprendre comment une intention devient un message, comment une image attire l’attention et comment la communication peut faire vivre un projet collectif.</p>
   </section>
-  <footer class="crous-footer"><span>CROUS ORLÉANS / 2025—2026</span><strong>FAIRE VIVRE<br><em>LE COLLECTIF.</em></strong><a href="{{ '/' | relative_url }}#projets">RETOUR AUX PROJETS ↗</a></footer>
+  <footer class="crous-footer"><span>CROUS ORLÉANS / 2025—2026</span><strong>FAIRE VIVRE<br><em>LE COLLECTIF.</em></strong></footer>
 </main>
 {% elsif page.title contains "Média Orléans" %}
 <main class="media-orleans-world">
   <div class="media-grain" aria-hidden="true"></div>
   <div class="media-orbit media-orbit-one" aria-hidden="true"></div><div class="media-orbit media-orbit-two" aria-hidden="true"></div>
-  <header class="media-project-head"><a class="media-back-button" href="{{ '/' | relative_url }}#projets">← RETOUR AUX PROJETS</a><span>ORLÉANS</span></header>
+  <header class="media-project-head"><a class="media-back-button" href="{{ '/' | relative_url }}#projets">← RETOUR AUX PROJETS</a></header>
   <section class="media-hero">
     <div class="media-hero-copy"><h1>MÉDIA<br><em>ORLÉANS.</em></h1>
       <div class="media-hero-baseline"><strong>COMMUNICATION<br><em>& DESIGN GRAPHIQUE.</em></strong></div>
@@ -269,13 +270,13 @@ layout: default
       <figure><a href="{{ '/projets-a-deposer/04-media-orleans/04-photos-evenements/04.jpg' | relative_url }}" target="_blank"><img loading="lazy" src="{{ '/projets-a-deposer/04-media-orleans/04-photos-evenements/04.jpg' | relative_url }}" alt="Photo d’événement Média Orléans 4"></a><figcaption>PHOTO / 04</figcaption></figure>
     </div></div>
   </section>
-  <footer class="media-footer"><strong>LES IDÉES<br><em>PRENNENT FORME.</em></strong><a href="{{ '/' | relative_url }}#projets">RETOUR AUX PROJETS ↗</a></footer>
+  <footer class="media-footer"><strong>LES IDÉES<br><em>PRENNENT FORME.</em></strong></footer>
 </main>
 {% elsif page.title contains "TIAM" %}
 <main class="tiam-world" data-baseurl="{{ site.baseurl }}">
   <div class="tiam-noise" aria-hidden="true"></div>
   <div class="tiam-orbit-lines" aria-hidden="true"><i></i><i></i><i></i></div>
-  <header class="tiam-topbar">
+  <header class="tiam-topbar tiam-floating-back">
     <a href="{{ '/' | relative_url }}#projets">← RETOUR AUX PROJETS</a>
   </header>
 
@@ -418,9 +419,17 @@ layout: default
     <div class="tiam-event-grid">
       <figure><a href="{{ '/projets-a-deposer/03-tiam/18e-edition/03-photos-evenement/01.png' | relative_url }}" target="_blank"><img src="{{ '/projets-a-deposer/03-tiam/18e-edition/03-photos-evenement/01.png' | relative_url }}" alt="Photo de match lors de la 18e édition du TIAM"></a><figcaption>18e ÉDITION · 2025</figcaption></figure>
       <figure><a href="{{ '/projets-a-deposer/03-tiam/18e-edition/03-photos-evenement/02.png' | relative_url }}" target="_blank"><img src="{{ '/projets-a-deposer/03-tiam/18e-edition/03-photos-evenement/02.png' | relative_url }}" alt="Temps fort de la 18e édition du TIAM"></a><figcaption>18e ÉDITION · 2025</figcaption></figure>
-      <figure><a href="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/03.png' | relative_url }}" target="_blank"><img src="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/03.png' | relative_url }}" alt="Photo de match lors de la 19e édition du TIAM"></a><figcaption>19e ÉDITION · 2026</figcaption></figure>
       <figure class="tiam-event-flags"><a href="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/drapeau.png' | relative_url }}" target="_blank"><img src="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/drapeau.png' | relative_url }}" alt="Drapeaux des pays représentés au TIAM"></a><figcaption>UNE COMPÉTITION INTERNATIONALE</figcaption></figure>
       <figure><a href="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/public.png' | relative_url }}" target="_blank"><img src="{{ '/projets-a-deposer/03-tiam/19e-edition/03-photos-evenement/public.png' | relative_url }}" alt="Public présent lors de la 19e édition du TIAM"></a><figcaption>19e ÉDITION · 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tiam-work-strip">
+    <div class="tiam-work-title"><span>LE TRAVAIL DE CRÉATION</span><strong>LOGO.<br>TEXTILE.<br>COMMUNICATION.</strong></div>
+    <div class="tiam-work-items">
+      <div><span>01</span><strong>LOGO</strong><small>IDENTITÉ DE L’ÉDITION</small></div>
+      <div><span>02</span><strong>TEE-SHIRT</strong><small>DÉCLINAISON TEXTILE</small></div>
+      <div><span>03</span><strong>COMMUNICATION</strong><small>SUPPORTS & VISIBILITÉ</small></div>
     </div>
   </section>
 </main>
