@@ -598,3 +598,26 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   });
   renderLibrary();updateLogo();
 })();
+
+
+  // Motto easter egg: persist the alternate art direction across non-project pages.
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const isProjectPage = Boolean(document.querySelector(".project-detail"));
+  const applyAlternateUniverse = (enabled) => {
+    if (isProjectPage) return;
+    document.body.classList.toggle("alternate-universe", enabled);
+    document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+      button.setAttribute("aria-pressed", String(enabled));
+      button.setAttribute("aria-label", enabled ? "Revenir à l’univers visuel d’origine" : "Changer l’univers visuel du portfolio");
+    });
+  };
+  if (!isProjectPage) {
+    const savedTheme = localStorage.getItem("portfolio-alternate-universe") === "true";
+    applyAlternateUniverse(savedTheme);
+  }
+  themeToggle?.addEventListener("click", () => {
+    if (isProjectPage) return;
+    const enabled = !document.body.classList.contains("alternate-universe");
+    localStorage.setItem("portfolio-alternate-universe", String(enabled));
+    applyAlternateUniverse(enabled);
+  });
