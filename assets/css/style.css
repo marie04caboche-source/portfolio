@@ -4051,5 +4051,4 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .about-page .about-signature:hover .signature-words>*:nth-child(1){transform:translateY(-5px);color:#4d63ff}
 .about-page .about-signature:hover .signature-words>*:nth-child(2){transform:translateY(-10px) scale(1.035);color:#ff5e8a}
 .about-page .about-signature:hover .signature-words>*:nth-child(3){transform:translateY(-5px);color:#4d63ff}
-/* Couvertures : jaune plein, sans ouverture circulaire au survol. */
-.project-card:hover .project-visual:after{-webkit-mask:none!important;mask:none!important}
+
