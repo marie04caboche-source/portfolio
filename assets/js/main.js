@@ -104,7 +104,7 @@
     const prev = creativeCarousel.querySelector(".creative-arrow-prev");
     const next = creativeCarousel.querySelector(".creative-arrow-next");
     let active = 0;
-    const gallery = creativeCarousel.closest(".creative-gallery");
+    const gallery = creativeCarousel.closest(".creative-gallery, .crous-project-gallery");
     const atmosphere = gallery?.querySelector(".creative-atmosphere");
     const context = gallery?.querySelector("[data-creative-context]");
     const renderGallery = () => {
@@ -380,7 +380,7 @@
         const viewport = window.innerHeight || document.documentElement.clientHeight;
         sections.forEach(section => {
           const rect = section.getBoundingClientRect();
-          const progress = Math.max(0, Math.min(1, (viewport * 1.5 - rect.top) / (viewport * 1.5)));
+          const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
           section.style.setProperty("--tattoo-progress", progress.toFixed(4));
           section.classList.toggle("is-tattoo-active", progress > 0.02 && progress < 0.98);
           section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-clip", ((1 - progress) * 100).toFixed(2) + "%"));
@@ -437,4 +437,60 @@
     node.parentNode.replaceChild(fragment, node);
   });
   title.dataset.lettersReady = "true";
+})();
+
+/* Titres des pages projets : survol lettre par lettre, sans inclinaison latérale. */
+(() => {
+  const selectors = [
+    ".crous-story h2", ".crous-section-heading h2", ".crous-visual-note h2",
+    ".media-hover-title", ".media-footer strong",
+    ".tiam-section-head h2", ".tiam-process-heading h2", ".tiam-event-heading h2"
+  ];
+  document.querySelectorAll(selectors.join(",")).forEach(heading => {
+    if (heading.dataset.projectLettersReady === "true") return;
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const value = node.nodeValue || "";
+      if (!value.trim()) return;
+      const fragment = document.createDocumentFragment();
+      [...value].forEach(char => {
+        if (char.trim() === "") fragment.append(document.createTextNode(char));
+        else {
+          const letter = document.createElement("span");
+          letter.className = "project-hover-letter";
+          letter.textContent = char;
+          fragment.append(letter);
+        }
+      });
+      node.parentNode.replaceChild(fragment, node);
+    });
+    heading.dataset.projectLettersReady = "true";
+  });
+})();
+
+/* Contact : reprendre le survol standard des titres, sans rotation. */
+(() => {
+  const heading = document.querySelector(".contact h2");
+  if (!heading || heading.dataset.contactLettersReady === "true") return;
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const value = node.nodeValue || "";
+    if (!value.trim()) return;
+    const fragment = document.createDocumentFragment();
+    [...value].forEach(char => {
+      if (char.trim() === "") fragment.append(document.createTextNode(char));
+      else {
+        const letter = document.createElement("span");
+        letter.className = "contact-hover-letter";
+        letter.textContent = char;
+        fragment.append(letter);
+      }
+    });
+    node.parentNode.replaceChild(fragment, node);
+  });
+  heading.dataset.contactLettersReady = "true";
 })();
