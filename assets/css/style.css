@@ -4685,3 +4685,15 @@ body.alternate-universe .about-page .tattoo-vector:hover{
 .about-page .about-method.is-tattoo-active .tattoo-vector,
 .about-page .about-toolbox.is-tattoo-active .tattoo-vector,
 .about-page .about-path.is-tattoo-active .tattoo-vector{transform:none!important}
+
+
+/* Contact — écran complet, sans défilement. */
+body.is-contact-page{height:100svh;overflow:hidden}
+body.is-contact-page main{height:calc(100svh - 72px);overflow:hidden}
+body.is-contact-page .contact.section-pad{height:100%;min-height:0;padding:clamp(22px,4.5vh,52px) 8vw 16px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+body.is-contact-page .contact>.eyebrow{margin-top:clamp(16px,5vh,54px);margin-bottom:0}
+body.is-contact-page .contact h2{font-size:clamp(66px,13.8vw,190px);line-height:.72;margin:clamp(18px,3vh,32px) 0 auto}
+body.is-contact-page .contact-bottom{flex-shrink:0;padding-bottom:clamp(18px,3.5vh,34px)}
+body.is-contact-page footer{flex-shrink:0}
+@media(max-width:700px){body.is-contact-page main{height:calc(100svh - 62px)}body.is-contact-page .contact.section-pad{padding:22px 6vw 13px}body.is-contact-page .contact>.eyebrow{margin-top:clamp(14px,3vh,28px)}body.is-contact-page .contact h2{font-size:clamp(68px,18vw,112px);margin:20px 0 auto}body.is-contact-page .contact-bottom{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:14px;padding-bottom:18px}body.is-contact-page .contact-mail{font-size:clamp(17px,4.6vw,27px);line-height:1.05}body.is-contact-page .contact-bottom>div{font-size:8px;gap:10px;text-align:right}body.is-contact-page footer{font-size:7px;padding-top:12px}}
+@media(max-height:650px){body.is-contact-page .contact.section-pad{padding-top:15px}body.is-contact-page .contact>.eyebrow{margin-top:10px}body.is-contact-page .contact h2{font-size:clamp(58px,11vw,130px);margin-top:14px}body.is-contact-page .contact-bottom{padding-bottom:12px}}
