@@ -4264,3 +4264,103 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .contact h2:hover .contact-question{color:var(--paper)!important;transform:none!important}
 
 @media(max-width:700px){.crous-hero h1{font-size:clamp(42px,10.5vw,82px)!important}}
+
+
+/* Ajustements validés après retour visuel — 29 décembre. */
+
+/* Aperçus ronds des projets : ancrage bas-gauche, légèrement hors cadre. */
+.project-preview-lens{
+  left:-2%!important;
+  top:auto!important;
+  bottom:-13%!important;
+  transform:none!important;
+}
+.project-card:hover .project-preview-lens{left:-2%!important;bottom:-13%!important}
+.project-visual:after{display:none!important}
+
+/* Les pages affichées dans les ronds ne montrent pas leur navigation de retour :
+   on garde uniquement les flèches interactives de la carte d'accueil. */
+html.is-project-preview .site-nav,
+html.is-project-preview .assises-back-button,
+html.is-project-preview .detail-top,
+html.is-project-preview .crous-back-button,
+html.is-project-preview .creative-back,
+html.is-project-preview .media-project-head,
+html.is-project-preview .tiam-back-button,
+html.is-project-preview .back-projects,
+html.is-project-preview .media-back-button{display:none!important}
+
+/* À propos : scorpion remonté, tracé terminé avant le bas de chaque section,
+   et véritables zones de survol sur les dessins. */
+.about-page .tattoo-scorpion-vector,
+.about-page .tattoo-scorpion-color{top:34%!important;transform:translateY(-50%)!important}
+.about-page .tattoo-color{
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  z-index:3!important;
+}
+.about-page .tattoo-vector{pointer-events:none!important}
+.about-page .tattoo-color:hover{
+  animation:tattoo-hover-redraw 1.05s cubic-bezier(.2,.7,.2,1) both!important;
+  filter:brightness(0) saturate(100%) invert(57%) sepia(82%) saturate(1600%) hue-rotate(275deg) brightness(105%) contrast(102%) drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 14px #ff5e8a)!important;
+  opacity:.98!important;
+}
+@media(max-width:700px){
+  .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:31%!important}
+}
+
+/* CROUS : ne jamais couper un mot ; la résidence reste d'un seul tenant,
+   et FORME occupe sa propre ligne. */
+.crous-hero h1,.crous-story h2,.crous-section-heading h2{
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  hyphens:none!important;
+}
+.crous-hero h1 em{white-space:nowrap!important}
+.crous-story h2 em,.crous-section-heading h2 em{display:inline-block}
+.crous-section-heading h2 em{white-space:normal!important}
+.crous-creative-carousel .creative-slide-caption span{
+  transform:translateX(10px);
+}
+
+/* Média Orléans : l'ensemble du titre réagit au survol, même si le pointeur
+   passe sur les mots déjà structurés en plusieurs lignes. */
+.media-hover-title .project-hover-letter{
+  display:inline-block;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),color .25s ease,text-shadow .3s ease;
+}
+.media-hover-title:hover .project-hover-letter{
+  transform:translateY(-7px)!important;
+  color:#ff5e8a!important;
+  text-shadow:0 4px 14px #ff5e8a30;
+}
+.media-final-grid figcaption{display:none!important}
+
+/* Explorations — Croc : palette plus vive, contrastée et saturée. */
+.creative-gallery[data-theme="croc"]{
+  --cg-bg:#160d36;
+  --cg-ink:#fff8ff;
+  --cg-accent:#ff2bd6;
+  --cg-secondary:#c8ff00;
+  background:
+    radial-gradient(ellipse at 18% 22%,#ff2bd6 0%,transparent 34%),
+    radial-gradient(ellipse at 82% 78%,#00e5ff 0%,transparent 36%),
+    linear-gradient(135deg,#10072d 0%,#32106b 48%,#101b55 100%)!important;
+}
+.creative-gallery[data-theme="croc"] .creative-gallery-texture{
+  opacity:.32!important;
+  background-image:radial-gradient(#c8ff00 1.2px,transparent 1.2px)!important;
+  background-size:17px 17px!important;
+  mask-image:none!important;
+}
+.creative-gallery[data-theme="croc"] .atmo-ring{
+  border-color:#c8ff00!important;
+  box-shadow:0 0 0 18px #ff2bd655,0 0 0 46px #00e5ff40!important;
+}
+.creative-gallery[data-theme="croc"] .atmo-ribbon{
+  background:linear-gradient(90deg,transparent,#ff2bd6,#c8ff00,#00e5ff,transparent)!important;
+}
+.creative-gallery[data-theme="croc"] .creative-slide-caption{
+  background:#ff2bd6!important;
+  color:#160d36!important;
+}
