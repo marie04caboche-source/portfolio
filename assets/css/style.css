@@ -4151,3 +4151,59 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 /* CROUS — titre interactif, dans la continuité des autres pages projet. */
 .crous-hero h1 .crous-hover-letter{display:inline-block;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
 .crous-hero h1 .crous-hover-letter:hover{color:var(--crous-orange)!important;transform:translateY(-7px) rotate(-3deg);text-shadow:3px 5px 0 rgba(244,91,131,.18)}
+
+
+/* CROUS — visuels choisis et galerie éditoriale */
+.crous-poster{overflow:hidden;padding:0!important;background:#fff!important}
+.crous-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.crous-poster-one{width:min(54%,290px);aspect-ratio:.72}
+.crous-poster-two{width:min(48%,255px);aspect-ratio:.72}
+.crous-mission-card{min-height:455px;justify-content:flex-start;gap:18px}
+.crous-mission-card>span{display:block;margin-bottom:2px}
+.crous-mission-card .crous-mission-image{display:block;width:100%;height:165px;object-fit:cover;position:relative;z-index:1}
+.crous-mission-card .crous-mission-image-design{object-fit:contain;background:#fff4e7;padding:8px}
+.crous-mission-card strong{position:relative;z-index:1}
+.crous-mission-card p{position:relative;z-index:1;margin:0}
+.crous-mission-card i{z-index:0;top:12px;right:12px;font-size:48px}
+.crous-gallery-group{margin-top:62px}
+.crous-poster-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:18px}
+.crous-poster-grid figure{grid-column:span 3}
+.crous-poster-grid figure:nth-child(1){grid-column:span 6;grid-row:span 2}
+.crous-poster-grid figure:nth-child(2){grid-column:span 3}
+.crous-poster-grid figure:nth-child(3){grid-column:span 3}
+.crous-poster-grid figure:nth-child(4n+5){grid-column:span 4}
+.crous-poster-grid figure:nth-child(4n+6){grid-column:span 4}
+.crous-poster-grid figure:nth-child(4n+7){grid-column:span 4}
+.crous-poster-grid img{height:clamp(170px,22vw,300px);object-fit:contain;background:#eee8dd}
+.crous-poster-grid figure:nth-child(1) img{height:clamp(420px,48vw,650px)}
+.crous-gallery-columns{align-items:start;margin-top:55px}
+.crous-gallery-columns .crous-gallery-group{margin-top:0}
+.crous-two-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crous-two-grid img{height:clamp(190px,24vw,310px)}
+.crous-life-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+.crous-life-grid img{height:clamp(220px,30vw,360px)}
+.crous-visual-note{grid-template-columns:1fr .85fr;gap:clamp(30px,6vw,90px);align-items:center}
+.crous-visual-note-copy{max-width:680px}
+.crous-visual-note-copy>p:first-child{font:9px var(--mono);letter-spacing:.12em}
+.crous-visual-note-copy>p:last-child{font-size:15px;line-height:1.8;max-width:590px;margin-top:32px}
+.crous-visual-note-art{display:block;padding:14px;background:#fff;box-shadow:16px 18px 0 #29223820;transform:rotate(2deg);transition:transform .4s,box-shadow .4s}
+.crous-visual-note-art:hover{transform:rotate(0) translateY(-6px);box-shadow:20px 24px 0 #29223820}
+.crous-visual-note-art img{display:block;width:100%;max-height:620px;object-fit:contain}
+@media(max-width:850px){
+ .crous-poster-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .crous-poster-grid figure,.crous-poster-grid figure:nth-child(n){grid-column:span 3;grid-row:auto}
+ .crous-poster-grid figure:nth-child(1){grid-column:span 6}
+ .crous-poster-grid figure:nth-child(1) img{height:480px}
+ .crous-visual-note{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .crous-mission-card{min-height:0;padding:20px}
+ .crous-mission-card .crous-mission-image{height:190px}
+ .crous-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .crous-poster-grid figure,.crous-poster-grid figure:nth-child(n){grid-column:span 1}
+ .crous-poster-grid figure:nth-child(1){grid-column:1/-1}
+ .crous-poster-grid figure:nth-child(1) img{height:420px}
+ .crous-poster-grid img{height:210px}
+ .crous-visual-note{grid-template-columns:1fr;padding:65px 6vw}
+ .crous-visual-note-art{max-width:420px;margin:0 auto}
+}
