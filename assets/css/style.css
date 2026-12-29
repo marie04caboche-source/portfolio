@@ -4441,3 +4441,18 @@ html.is-project-preview .media-back-button{display:none!important}
   .crous-footer{grid-template-columns:1fr!important}
   .crous-footer>strong{grid-column:1/-1!important;grid-row:auto!important}
 }
+
+
+/* CROUS — conserver l'alignement historique du grand titre dans le bandeau final,
+   même après retrait du petit libellé. */
+.crous-footer{
+  grid-template-columns:1fr 2fr auto!important;
+}
+.crous-footer>strong{
+  grid-column:2!important;
+  grid-row:auto!important;
+}
+@media(max-width:700px){
+  .crous-footer{grid-template-columns:1fr 1fr!important}
+  .crous-footer>strong{grid-column:1/-1!important;grid-row:2!important}
+}
