@@ -79,6 +79,26 @@
   const creativeCarousel = document.querySelector("[data-creative-carousel]");
   if (creativeCarousel) {
     const slides = [...creativeCarousel.querySelectorAll(".creative-slide")];
+    const title = creativeCarousel.closest(".creative-gallery")?.querySelector(".creative-gallery-intro h1");
+    if (title && title.dataset.lettersReady !== "true") {
+      const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+        [...(node.nodeValue || "")].forEach(char => {
+          if (char.trim() === "") fragment.append(document.createTextNode(char));
+          else {
+            const letter = document.createElement("span");
+            letter.className = "hero-letter";
+            letter.textContent = char;
+            fragment.append(letter);
+          }
+        });
+        node.parentNode.replaceChild(fragment, node);
+      });
+      title.dataset.lettersReady = "true";
+    }
     const counter = creativeCarousel.querySelector(".creative-counter b");
     const progress = creativeCarousel.querySelector(".creative-progress i");
     const prev = creativeCarousel.querySelector(".creative-arrow-prev");
