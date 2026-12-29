@@ -4262,3 +4262,5 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 
 .contact h2:hover .contact-parle{color:var(--blue)!important;transform:none!important}
 .contact h2:hover .contact-question{color:var(--paper)!important;transform:none!important}
+
+@media(max-width:700px){.crous-hero h1{font-size:clamp(42px,10.5vw,82px)!important}}
