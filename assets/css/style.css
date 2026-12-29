@@ -4177,11 +4177,11 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .project-visual{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#d7ff36!important}
 .project-visual:before{display:none!important}
 .project-preview-lens{position:absolute;z-index:1;left:50%;top:50%;width:clamp(125px,18vw,220px);aspect-ratio:1;border:1px solid #171717;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);transition:width .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
-.project-page-preview{position:absolute;left:0;top:0;width:1200px;height:850px;border:0;pointer-events:none;background:#fff;transform:scale(.18);transform-origin:top left}
+.project-page-preview{position:absolute;left:0;top:0;width:1200px;height:1200px;border:0;pointer-events:none;background:#fff;transform:scale(.18);transform-origin:top left}
 .project-preview-arrow{position:absolute;z-index:3;top:18px;right:20px;font-size:clamp(20px,3vw,34px);line-height:1;color:#171717}
 .project-card:hover .project-preview-lens{width:clamp(190px,27vw,330px);box-shadow:0 12px 45px #17171722}
-.project-card:hover .project-page-preview{transform:scale(.23)}
-@media(max-width:700px){.project-preview-lens{width:56vw}.project-card:hover .project-preview-lens{width:74vw}.project-page-preview{transform:scale(.18)}}
+.project-card:hover .project-page-preview{transform:scale(.27)}
+@media(max-width:700px){.project-preview-lens{width:56vw}.project-card:hover .project-preview-lens{width:74vw}.project-page-preview{transform:scale(.18)}.project-card:hover .project-page-preview{transform:scale(.23)}}
 
 /* À propos : progression du tatouage pendant le passage dans la section, position fixe et recoloration verticale au survol. */
 .about-page .tattoo-vector,.about-page .tattoo-color,
