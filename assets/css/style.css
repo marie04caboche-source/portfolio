@@ -4679,3 +4679,9 @@ body.alternate-universe .about-page .tattoo-vector:hover{
  body.alternate-universe{transition:none}
  .signature-words[data-theme-toggle]{transition:none}
 }
+
+/* Scroll position must never animate or recolour the tattoo artwork. */
+.about-page .about-intro.is-tattoo-active .tattoo-vector,
+.about-page .about-method.is-tattoo-active .tattoo-vector,
+.about-page .about-toolbox.is-tattoo-active .tattoo-vector,
+.about-page .about-path.is-tattoo-active .tattoo-vector{transform:none!important}
