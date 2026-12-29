@@ -4175,6 +4175,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 
 /* Couvertures de l'accueil : aperçu réel de chaque page dans le cercle jaune. */
 .project-visual{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#d7ff36!important}
+.project-visual:before{display:none!important}
 .project-preview-lens{position:absolute;z-index:1;left:50%;top:50%;width:clamp(125px,18vw,220px);aspect-ratio:1;border:1px solid #171717;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);transition:width .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
 .project-page-preview{position:absolute;left:0;top:0;width:1200px;height:850px;border:0;pointer-events:none;background:#fff;transform:scale(.18);transform-origin:top left}
 .project-preview-arrow{position:absolute;z-index:3;top:18px;right:20px;font-size:clamp(20px,3vw,34px);line-height:1;color:#171717}
@@ -4207,7 +4208,7 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .project-hover-letter:hover{transform:translateY(-7px)!important;color:var(--crous-orange,#ff5e8a)!important;text-shadow:0 4px 12px #ff5e8a22}
 .crous-hero h1 .crous-hover-letter:hover{transform:translateY(-7px)!important;rotate:0deg!important}
 .media-hover-title .project-hover-letter:hover,.media-footer .project-hover-letter:hover{transform:translateY(-7px)!important;rotate:0deg!important}
-.media-hover-title:hover,.media-hover-title span:hover,.media-hover-title em:hover{transform:none!important;rotate:0deg!important}
+.media-hover-title:hover{transform:none!important;rotate:0deg!important}
 .media-final-group{padding:clamp(24px,4vw,54px);background:linear-gradient(135deg,#14141c,#29203b 58%,#3b2448);color:#fff!important;position:relative;overflow:hidden}
 .media-final-group:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ff5e8a22 60%,#ff9b3d22);pointer-events:none}
 .media-final-group h2,.media-final-group .media-work-grid{position:relative;z-index:1}
@@ -4258,3 +4259,6 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .tiam-team-photo-grid.is-single .tiam-team-photo img{display:block;width:auto!important;height:auto!important;max-width:min(72vw,560px)!important;max-height:62vh!important;object-fit:contain!important}
 .tiam-team-photo-grid:not(.is-single) .tiam-team-photo img{height:clamp(140px,18vw,235px)!important;object-fit:cover!important}
 .tiam-work-strip{display:none!important}
+
+.contact h2:hover .contact-parle{color:var(--blue)!important;transform:none!important}
+.contact h2:hover .contact-question{color:var(--paper)!important;transform:none!important}
