@@ -4146,3 +4146,8 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   font:10px/1.6 var(--mono);
   letter-spacing:.04em;
 }
+
+
+/* CROUS — titre interactif, dans la continuité des autres pages projet. */
+.crous-hero h1 .crous-hover-letter{display:inline-block;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
+.crous-hero h1 .crous-hover-letter:hover{color:var(--crous-orange)!important;transform:translateY(-7px) rotate(-3deg);text-shadow:3px 5px 0 rgba(244,91,131,.18)}
