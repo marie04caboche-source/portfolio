@@ -4608,3 +4608,74 @@ html.is-project-preview .media-back-button{display:none!important}
 .tiam-event-gallery{background:linear-gradient(135deg,#151b3d 0%,#28214e 55%,#3c234a 100%)!important;color:#f8f5ef!important}
 .tiam-event-gallery .tiam-event-heading h2{color:#f8f5ef!important}
 .tiam-event-gallery .tiam-event-track figure{background:#302b4d!important;border:5px solid #fff2}
+
+
+/* Tattoo hover glow — the original linework stays neutral until hovered. */
+.about-page .tattoo-vector{
+  pointer-events:auto!important;
+  cursor:pointer;
+  opacity:.17!important;
+  filter:none!important;
+  transition:opacity .28s ease,filter .32s ease,transform .32s ease!important;
+}
+.about-page .tattoo-vector:hover{
+  opacity:.62!important;
+  filter:drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 13px #ff5e8a99) drop-shadow(0 0 24px #d7ff3666)!important;
+  transform:scale(1.025);
+}
+.about-page .tattoo-color{display:none!important;opacity:0!important;clip-path:none!important}
+.about-page .about-intro:hover .tattoo-phoenix-vector,
+.about-page .about-method:hover .tattoo-scorpion-vector,
+.about-page .about-toolbox:hover .tattoo-koi-vector,
+.about-page .about-path:hover .tattoo-sunmoon-vector{transform:none!important}
+.about-page .tattoo-vector:hover{transform:scale(1.025)!important}
+.signature-words[data-theme-toggle]{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;
+  padding:0;cursor:pointer;font-family:inherit;text-align:center;
+  transition:transform .35s ease,filter .35s ease;
+}
+.signature-words[data-theme-toggle]:hover{transform:scale(1.035);filter:drop-shadow(0 0 15px #d7ff3655)}
+.signature-words[data-theme-toggle]:focus-visible{outline:2px solid var(--pink);outline-offset:12px}
+.signature-words[data-theme-toggle] strong{transition:color .35s ease,text-shadow .35s ease}
+.signature-words[data-theme-toggle]:hover strong{text-shadow:0 0 24px #d7ff3680}
+
+/* Alternate visual identity — activated by the motto, never on project case pages. */
+body.alternate-universe{
+  --ink:#f5f1e9;--paper:#171321;--acid:#ff5e8a;--pink:#d7ff36;--blue:#8f7bff;
+  --line:rgba(245,241,233,.22);
+  background:var(--paper);color:var(--ink);
+  transition:background .55s ease,color .55s ease;
+}
+body.alternate-universe .site-nav{background:rgba(23,19,33,.91);border-color:var(--line);color:var(--ink)}
+body.alternate-universe .brand span{color:var(--pink)}
+body.alternate-universe .hero{background:#282039;color:var(--ink)}
+body.alternate-universe .hero-title span{color:var(--pink)}
+body.alternate-universe .hero-sticker{background:var(--acid);color:#171717;box-shadow:7px 7px 0 var(--ink)}
+body.alternate-universe .hero-marquee{background:#f5f1e9;color:#171321}
+body.alternate-universe .hero-marquee span{color:#8f7bff}
+body.alternate-universe .intro,body.alternate-universe .about-page{background:var(--paper);color:var(--ink)}
+body.alternate-universe .projects{background:#242033;color:var(--ink)}
+body.alternate-universe .project-meta p{color:#b9b2c8}
+body.alternate-universe .experience{background:#51418d;color:#fff}
+body.alternate-universe .contact{background:#d7ff36;color:#171717}
+body.alternate-universe .about-hero{background:#282039;color:var(--ink)}
+body.alternate-universe .about-hero h1 em{color:var(--pink)}
+body.alternate-universe .about-hero-band{background:#f5f1e9;color:#171321}
+body.alternate-universe .about-hero-band b{color:#8f7bff}
+body.alternate-universe .about-signature{background:#302643;color:#f5f1e9}
+body.alternate-universe .about-signature .signature-words strong{color:var(--pink)}
+body.alternate-universe .about-next{background:var(--paper);color:var(--ink)}
+body.alternate-universe .about-page .about-index{color:#b9b2c8}
+body.alternate-universe .about-page .about-next-links a{border-color:var(--ink)}
+body.alternate-universe .about-page .about-back{color:var(--ink)}
+body.alternate-universe .site-nav a:hover{color:var(--pink)}
+body.alternate-universe .skill-strip{border-color:var(--line)}
+body.alternate-universe .project-meta h3,body.alternate-universe .projects-heading h2{color:var(--ink)}
+body.alternate-universe .coming-note{color:var(--ink)}
+body.alternate-universe .about-page .tattoo-vector:hover{
+  filter:drop-shadow(0 0 6px #d7ff36) drop-shadow(0 0 16px #ff5e8a99)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.alternate-universe{transition:none}
+ .signature-words[data-theme-toggle]{transition:none}
+}
