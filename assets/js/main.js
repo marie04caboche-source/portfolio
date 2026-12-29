@@ -630,7 +630,8 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   const lengths=strokes.map(shape=>{
     try{return typeof shape.getTotalLength==="function"?shape.getTotalLength():0;}catch(_){return 0;}
   });
-  artwork.addEventListener("pointerenter",()=>{
+  artwork.addEventListener("pointerover",(event)=>{
+    if(artwork.contains(event.relatedTarget))return;
     strokes.forEach((shape,index)=>{
       const length=lengths[index];if(!length)return;
       shape.style.transition="none";
