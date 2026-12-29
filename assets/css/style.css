@@ -4742,3 +4742,19 @@ body.alternate-universe .about-toolbox h2 em{color:#51418d!important}
 body.alternate-universe .about-toolbox .about-index,
 body.alternate-universe .about-toolbox .toolbox-heading>p,
 body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
+
+/* Tous les tatouages réagissent uniquement lorsque le pointeur touche leurs traits SVG. */
+.about-page .tattoo-vector{pointer-events:none!important;opacity:.34!important;filter:none!important;transition:opacity .28s ease,filter .32s ease!important}
+.about-page .tattoo-vector path,.about-page .tattoo-vector line,.about-page .tattoo-vector polyline,
+.about-page .tattoo-vector circle,.about-page .tattoo-vector ellipse{pointer-events:stroke!important;fill:none!important;stroke:currentColor!important;stroke-width:1.15}
+.about-page .tattoo-vector:hover{opacity:.82!important;filter:drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 14px #ff5e8a99) drop-shadow(0 0 22px #d7ff3666)!important}
+.about-page .about-intro .tattoo-phoenix-vector{color:#171717!important}
+.about-page .about-method .tattoo-scorpion-vector{color:#f5f1e9!important;top:4%!important}
+.about-page .about-toolbox .tattoo-koi-vector{color:#171717!important}
+.about-page .about-path .tattoo-sunmoon-vector{color:#f5f1e9!important}
+.about-page .tattoo-scorpion-vector{top:4%!important}
+.about-page .tattoo-sunmoon-vector{opacity:.48!important;filter:none!important}
+@media(max-width:700px){
+ .about-page .tattoo-scorpion-vector{top:4%!important}
+ .about-page .tattoo-sunmoon-vector{opacity:.42!important}
+}
