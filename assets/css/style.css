@@ -4515,3 +4515,96 @@ html.is-project-preview .media-back-button{display:none!important}
 .tiam-process-toggle>summary::-webkit-details-marker{display:none}
 .tiam-process-toggle>summary i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border:1px solid currentColor;border-radius:50%;font-size:17px;transition:transform .3s,background .3s}
 .tiam-process-toggle[open]>summary i{transform:rotate(45deg);background:var(--tiam-acid);color:#17151b}
+
+
+/* Ajustements demandés — miniatures, CROUS, Média Orléans et atelier TIAM. */
+/* Les aperçus ronds occupent mieux leur cadre, sans laisser la page miniature trop petite. */
+.project-preview-lens{width:clamp(190px,22vw,270px)!important;aspect-ratio:1!important}
+.project-page-preview{width:1400px!important;height:1400px!important;transform:scale(.17)!important;transform-origin:top left!important}
+.project-card:hover .project-preview-lens{width:clamp(260px,29vw,350px)!important}
+.project-card:hover .project-page-preview{transform:scale(.25)!important}
+@media(max-width:700px){.project-preview-lens{width:62vw!important}.project-card:hover .project-preview-lens{width:78vw!important}.project-page-preview{transform:scale(.17)!important}.project-card:hover .project-page-preview{transform:scale(.21)!important}}
+
+/* CROUS : titres répartis sur deux lignes, avec davantage d'air. */
+.crous-story h2{line-height:1.04!important;letter-spacing:-.085em!important}
+.crous-story h2 em{display:inline-block;margin-top:.08em}
+.crous-visual-note-copy h2{line-height:1.13!important;margin-bottom:22px!important}
+.crous-visual-note-copy h2 em{display:inline-block;margin-top:.08em}
+.crous-visual-note-art{position:relative;isolation:isolate;transform:rotate(-5deg)!important;box-shadow:17px 20px 0 #29223824!important}
+.crous-visual-note-art:before,.crous-visual-note-art:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.crous-visual-note-art:before{width:72%;height:72%;right:-13%;top:-12%;border:2px solid #ff5e8a;border-radius:48% 52% 42% 58%;transform:rotate(18deg);box-shadow:0 0 0 13px #ff5e8a18,0 0 0 28px #4d63ff12}
+.crous-visual-note-art:after{width:64px;height:64px;left:-42px;bottom:12%;background:#d7ff36;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%);filter:drop-shadow(3px 4px 0 #171717)}
+.crous-visual-note-art:hover{transform:rotate(-2deg) translateY(-7px)!important}
+@media(max-width:700px){.crous-visual-note-art{transform:rotate(-3deg)!important}.crous-visual-note-art:hover{transform:rotate(-1deg) translateY(-5px)!important}}
+
+/* Média Orléans : affiches dans le hero, titres réactifs, comparateurs mieux cadrés. */
+.media-hero-art{width:min(43vw,520px)!important;height:min(54vw,590px)!important;right:7%!important;top:17%!important}
+.media-hero-poster{position:absolute;margin:0;width:58%;height:78%;padding:9px 9px 34px;background:#fff;box-shadow:15px 20px 0 #17171722;overflow:hidden;transition:transform .65s cubic-bezier(.2,.8,.2,1);display:block}
+.media-hero-poster img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f1eb}
+.media-hero-poster span{position:absolute;left:10px;right:8px;bottom:10px;color:#171717;font:8px var(--mono);letter-spacing:.08em}
+.media-hero-poster-back{left:3%;top:4%;transform:rotate(-9deg)}
+.media-hero-poster-front{right:2%;bottom:3%;transform:rotate(7deg)}
+.media-hero-art:hover .media-hero-poster-back{transform:translate(-9px,-7px) rotate(-13deg)}
+.media-hero-art:hover .media-hero-poster-front{transform:translate(9px,7px) rotate(11deg)}
+.media-hero-art .media-flash,.media-hero-art .media-asterisk{z-index:4}
+.media-hover-title .project-hover-letter,.media-hero h1 .project-hover-letter{transition:color .25s ease!important}
+.media-hover-title .project-hover-letter:hover,.media-hero h1 .project-hover-letter:hover{transform:none!important;color:#ff5e8a!important;text-shadow:0 0 18px #ff5e8a35}
+.media-hover-title:hover .project-hover-letter{transform:none!important}
+.media-work-description{color:#25212a!important}
+.media-work-group h2{color:#171717!important}
+.media-final-group h2{color:#171717!important}
+.media-final-group h2 .project-hover-letter:hover{color:#d7ff36!important}
+.media-compare{height:clamp(320px,39vw,520px)!important;min-height:0!important;background:#f3eee7!important;border:8px solid #fff!important}
+.media-compare-image{background:#f3eee7!important}
+.media-compare-image img{object-fit:contain!important;object-position:center center!important;padding:10px!important}
+.media-final-comparisons .media-compare{height:clamp(310px,36vw,450px)!important}
+.media-final-kept img{object-position:center center!important}
+@media(max-width:700px){.media-hero-art{width:75vw!important;height:92vw!important;right:5%!important;top:auto!important;bottom:65px!important}.media-compare{height:360px!important}.media-final-comparisons .media-compare{height:340px!important}}
+
+/* Atelier textile interactif du TIAM. */
+.tiam-shirt-lab{position:relative;padding:clamp(70px,9vw,125px) clamp(22px,6vw,90px);background:linear-gradient(135deg,#d9e3ff 0%,#e9dcf5 48%,#f7dce5 100%);color:#17151b;overflow:hidden}
+.tiam-shirt-lab:before{content:"";position:absolute;width:52vw;aspect-ratio:1;border:1px solid #17151b20;border-radius:50%;right:-16vw;top:-20vw;box-shadow:0 0 0 35px #fff2,0 0 0 75px #fff2;pointer-events:none}
+.tiam-shirt-lab>*{position:relative;z-index:1}
+.tiam-shirt-lab-head{max-width:760px;margin:0 auto 45px}
+.tiam-shirt-lab-head h2{font-size:clamp(45px,8vw,105px);line-height:.86;letter-spacing:-.09em;margin:22px 0}
+.tiam-shirt-lab-head h2 em{font-style:normal;color:#4d63ff}
+.tiam-shirt-lab-head>p:last-child{max-width:570px;font-size:15px;line-height:1.7}
+.tiam-shirt-workbench{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+.tiam-shirt-preview-panel{background:#f7f3ed;border:1px solid #17151b20;padding:16px;box-shadow:12px 14px 0 #17151b12}
+.tiam-shirt-preview-top,.tiam-shirt-preview-foot{display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);letter-spacing:.09em}
+.tiam-shirt-stage{min-height:490px;display:grid;place-items:center;perspective:1100px;overflow:hidden}
+.tiam-shirt-rotation{position:relative;width:min(100%,390px);aspect-ratio:420/460;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tiam-shirt-rotation.is-back{transform:rotateY(180deg)}
+.tiam-shirt-rotation.is-tilted{transform:rotateY(18deg) rotateZ(-5deg)}
+.tiam-shirt-rotation.is-back.is-tilted{transform:rotateY(198deg) rotateZ(-5deg)}
+.tiam-shirt-face{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center}
+.tiam-shirt-back{transform:rotateY(180deg)}
+.tiam-shirt-shape{width:100%;height:100%;filter:drop-shadow(8px 13px 10px #17151b22)}
+.tiam-shirt-shape path:first-child{fill:var(--shirt-color,#f8f8f5);transition:fill .25s}
+.tiam-shirt-back>span{position:absolute;bottom:20%;font:10px var(--mono);letter-spacing:.12em;color:#777}
+.tiam-shirt-applied-logo{position:absolute;left:var(--logo-x,50%);top:var(--logo-y,47%);width:var(--logo-size,34%);height:auto;max-height:38%;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:left .15s,top .15s,width .15s}
+.tiam-shirt-control-block{padding:18px 0;border-top:1px solid #17151b25}
+.tiam-shirt-control-block>label,.tiam-shirt-control-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:13px;font:10px var(--mono);letter-spacing:.1em}
+.tiam-shirt-control-block select{width:100%;padding:13px 14px;background:#fff;border:1px solid #17151b30;font:12px var(--sans);color:#17151b}
+.tiam-shirt-colors{display:flex;gap:12px;flex-wrap:wrap}
+.tiam-shirt-colors button{width:31px;height:31px;border:2px solid #fff;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #17151b55;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tiam-shirt-colors button:hover{transform:scale(1.13)}
+.tiam-shirt-colors button.is-selected{box-shadow:0 0 0 2px #17151b;transform:scale(1.12)}
+.tiam-shirt-logo-library{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tiam-shirt-logo-choice{min-height:92px;border:1px solid #17151b22;background:#fff;padding:7px;display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.tiam-shirt-logo-choice img{width:100%;height:76px;object-fit:contain}
+.tiam-shirt-logo-choice:hover{transform:translateY(-3px);border-color:#4d63ff}
+.tiam-shirt-logo-choice.is-selected{border:2px solid #4d63ff;background:#f0efff}
+.tiam-shirt-sliders label{margin:12px 0 6px}
+.tiam-shirt-sliders input{width:100%;accent-color:#4d63ff}
+.tiam-shirt-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tiam-shirt-actions button{border:1px solid #17151b;background:#17151b;color:#fff;padding:11px 13px;font:9px var(--mono);letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.tiam-shirt-actions button:hover{background:#d7ff36;color:#17151b;transform:translateY(-2px)}
+.tiam-shirt-hint{font-size:12px;line-height:1.6;color:#514b5a}
+@media(max-width:800px){.tiam-shirt-workbench{grid-template-columns:1fr}.tiam-shirt-stage{min-height:390px}.tiam-shirt-logo-library{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tiam-shirt-rotation,.tiam-shirt-applied-logo,.tiam-shirt-logo-choice{transition:none!important}}
+
+/* Le bandeau du tournoi reste dans la palette de la page, jamais sur blanc. */
+.tiam-event-gallery{background:linear-gradient(135deg,#151b3d 0%,#28214e 55%,#3c234a 100%)!important;color:#f8f5ef!important}
+.tiam-event-gallery .tiam-event-heading h2{color:#f8f5ef!important}
+.tiam-event-gallery .tiam-event-track figure{background:#302b4d!important;border:5px solid #fff2}
