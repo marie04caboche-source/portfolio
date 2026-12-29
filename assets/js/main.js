@@ -446,7 +446,7 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   const selectors = [
     ".crous-story h2", ".crous-section-heading h2", ".crous-visual-note h2",
     ".media-hover-title", ".media-footer strong",
-    ".tiam-section-head h2", ".tiam-process-heading h2", ".tiam-event-heading h2"
+    ".tiam-section-head h2", ".tiam-process-heading h2", ".tiam-event-heading h2", ".tiam-shirt-lab-head h2"
   ];
   document.querySelectorAll(selectors.join(",")).forEach(heading => {
     if (heading.dataset.projectLettersReady === "true") return;
@@ -529,7 +529,7 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
 (() => {
   const editor=document.querySelector("[data-shirt-editor]");
   if(!editor)return;
-  const base="{{ '/projets-a-deposer/03-tiam/' | relative_url }}";
+  const base=editor.dataset.assetBase || "/portfolio/projets-a-deposer/03-tiam/";
   const editions={
     "18":[
       {name:"Logo final",src:base+"18e-edition/01-logos/Logo%20final.png"},
