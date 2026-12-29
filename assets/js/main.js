@@ -414,3 +414,27 @@
     heading.dataset.lettersReady = "true";
   });
 })();
+
+
+/* CROUS — animation de survol lettre par lettre du titre principal. */
+(() => {
+  const title = document.querySelector(".crous-hero h1");
+  if (!title || title.dataset.lettersReady === "true") return;
+  const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const fragment = document.createDocumentFragment();
+    [...(node.nodeValue || "")].forEach(char => {
+      if (char.trim() === "") fragment.append(document.createTextNode(char));
+      else {
+        const letter = document.createElement("span");
+        letter.className = "crous-hover-letter";
+        letter.textContent = char;
+        fragment.append(letter);
+      }
+    });
+    node.parentNode.replaceChild(fragment, node);
+  });
+  title.dataset.lettersReady = "true";
+})();
