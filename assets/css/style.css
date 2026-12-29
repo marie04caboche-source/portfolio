@@ -4503,3 +4503,15 @@ html.is-project-preview .media-back-button{display:none!important}
 .tiam-process-edition>h3{margin-top:24px}
 @media(max-width:700px){.media-final-comparisons{grid-template-columns:1fr}.media-compare{min-height:260px}.media-photo-track figure,.tiam-event-track figure{width:75vw}}
 @media(prefers-reduced-motion:reduce){.media-photo-track,.tiam-event-track{animation:none}}
+
+/* Média Orléans — chaque événement possède son propre champ graphique. */
+.media-work-group{padding:clamp(22px,3vw,42px);border-radius:4px;overflow:hidden}
+.media-work-group:nth-of-type(1){background:radial-gradient(circle at 88% 12%,#f8a65d44,transparent 35%),linear-gradient(125deg,#fff1df,#f7dfd1)}
+.media-work-group:nth-of-type(2){background:radial-gradient(circle at 12% 90%,#8d7aff30,transparent 36%),linear-gradient(125deg,#e7e5ff,#d8e3f7)}
+.media-work-group:nth-of-type(3){background:radial-gradient(circle at 90% 15%,#f4a1b344,transparent 38%),linear-gradient(125deg,#f9e4ed,#f2d9d4)}
+.media-work-group:nth-of-type(4){background:radial-gradient(circle at 12% 10%,#a2d8d344,transparent 40%),linear-gradient(125deg,#e0f0eb,#e5e9f4)}
+.tiam-process-toggle{margin-top:12px;border-top:1px solid currentColor}
+.tiam-process-toggle>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 0;cursor:pointer;font:11px var(--mono);letter-spacing:.1em}
+.tiam-process-toggle>summary::-webkit-details-marker{display:none}
+.tiam-process-toggle>summary i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border:1px solid currentColor;border-radius:50%;font-size:17px;transition:transform .3s,background .3s}
+.tiam-process-toggle[open]>summary i{transform:rotate(45deg);background:var(--tiam-acid);color:#17151b}
