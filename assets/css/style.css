@@ -4030,3 +4030,26 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
   .tiam-team-photo-grid.is-single{grid-template-columns:minmax(0,1fr)!important}
   .tiam-team-photo-grid.is-single .tiam-team-photo{max-width:300px}
 }
+
+/* Ajustements du 29 décembre — accueil et À propos */
+.intro-grid{align-items:start!important}
+.intro-grid>h2,.intro-grid>.intro-copy{top:-12px!important}
+@media(max-width:700px){.intro-grid{align-items:start!important}.intro-grid>h2,.intro-grid>.intro-copy{top:-7px!important}}
+.about-page .about-method h2 em .about-hover-letter{display:inline-block;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.about-page .about-method h2 em .about-hover-letter:hover{color:#ff5e8a!important;transform:translateY(-5px)}
+.about-page .tattoo-vector,.about-page .tattoo-color{transition:filter .45s ease,opacity .45s ease!important}
+.about-page .about-intro:hover .tattoo-phoenix-vector,.about-page .about-intro:hover .tattoo-phoenix-color,
+.about-page .about-method:hover .tattoo-scorpion-vector,.about-page .about-method:hover .tattoo-scorpion-color,
+.about-page .about-toolbox:hover .tattoo-koi-vector,.about-page .about-toolbox:hover .tattoo-koi-color,
+.about-page .about-path:hover .tattoo-sunmoon-vector,.about-page .about-path:hover .tattoo-sunmoon-color{transform:none!important}
+.about-page .tattoo-color:hover{animation:none!important;filter:hue-rotate(145deg) saturate(1.75) brightness(1.08) drop-shadow(0 0 5px currentColor) drop-shadow(0 0 13px currentColor)!important;opacity:.94!important}
+.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:42%!important}
+@media(max-width:700px){.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:43%!important}}
+.about-page .about-band-track>span{flex:0 0 max-content!important;min-width:100vw!important;justify-content:space-around!important;box-sizing:border-box!important}
+.about-page .about-band-track{animation-duration:22s!important}
+.about-page .about-signature .signature-words>*{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1),color .4s ease}
+.about-page .about-signature:hover .signature-words>*:nth-child(1){transform:translateY(-5px);color:#4d63ff}
+.about-page .about-signature:hover .signature-words>*:nth-child(2){transform:translateY(-10px) scale(1.035);color:#ff5e8a}
+.about-page .about-signature:hover .signature-words>*:nth-child(3){transform:translateY(-5px);color:#4d63ff}
+/* Couvertures : jaune plein, sans ouverture circulaire au survol. */
+.project-card:hover .project-visual:after{-webkit-mask:none!important;mask:none!important}
