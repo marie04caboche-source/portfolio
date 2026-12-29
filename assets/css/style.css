@@ -4697,3 +4697,30 @@ body.is-contact-page .contact-bottom{flex-shrink:0;padding-bottom:clamp(18px,3.5
 body.is-contact-page footer{flex-shrink:0}
 @media(max-width:700px){body.is-contact-page main{height:calc(100svh - 62px)}body.is-contact-page .contact.section-pad{padding:22px 6vw 13px}body.is-contact-page .contact>.eyebrow{margin-top:clamp(14px,3vh,28px)}body.is-contact-page .contact h2{font-size:clamp(68px,18vw,112px);margin:20px 0 auto}body.is-contact-page .contact-bottom{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:14px;padding-bottom:18px}body.is-contact-page .contact-mail{font-size:clamp(17px,4.6vw,27px);line-height:1.05}body.is-contact-page .contact-bottom>div{font-size:8px;gap:10px;text-align:right}body.is-contact-page footer{font-size:7px;padding-top:12px}}
 @media(max-height:650px){body.is-contact-page .contact.section-pad{padding-top:15px}body.is-contact-page .contact>.eyebrow{margin-top:10px}body.is-contact-page .contact h2{font-size:clamp(58px,11vw,130px);margin-top:14px}body.is-contact-page .contact-bottom{padding-bottom:12px}}
+
+
+/* Ajustements validés après retour — atelier TIAM, bulles et tatouages. */
+/* L'aperçu rond reste rempli même au repos : le document intérieur couvre toute la bulle. */
+.project-preview-lens{background:#fff!important}
+.project-page-preview{transform:scale(.195)!important}
+@media(max-width:700px){.project-page-preview{transform:scale(.18)!important}}
+
+/* Atelier textile : titre aligné à gauche et animé lettre par lettre. */
+.tiam-shirt-lab-head{max-width:1160px!important;margin:0 auto 45px!important}
+.tiam-shirt-lab-head h2{margin-left:0!important;margin-right:auto!important}
+.tiam-shirt-lab-head h2 .project-hover-letter{display:inline-block;transition:color .22s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+.tiam-shirt-lab-head h2 .project-hover-letter:hover{color:#ff5e8a!important;transform:translateY(-5px) rotate(-3deg)}
+.tiam-shirt-lab-head h2 em .project-hover-letter:hover{color:#17151b!important}
+
+/* Tournoi en action : contraste renforcé et détails graphiques discrets. */
+.tiam-event-gallery{position:relative;isolation:isolate;overflow:hidden}
+.tiam-event-gallery:before,.tiam-event-gallery:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #d7ff3670;border-radius:50%}
+.tiam-event-gallery:before{width:clamp(240px,34vw,470px);aspect-ratio:1;right:-8%;top:7%;box-shadow:0 0 0 24px #d7ff3610,0 0 0 52px #ff5e8a12}
+.tiam-event-gallery:after{width:clamp(130px,18vw,240px);aspect-ratio:1;left:-4%;bottom:3%;border-color:#ff5e8a99;box-shadow:0 0 0 18px #ff5e8a12,0 0 0 38px #d7ff3610}
+.tiam-event-heading{position:relative}
+.tiam-event-heading>p:last-child{color:#f8f5ef!important;font-weight:600!important;text-shadow:0 1px 12px #151b3d}
+
+/* À propos : scorpion remonté ; soleil et lune plus lisibles au repos. */
+.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:4%!important}
+.about-page .tattoo-sunmoon-vector{opacity:.52!important;filter:invert(1)!important}
+.about-page .tattoo-sunmoon-vector:hover{opacity:.9!important;filter:invert(1) drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 14px #ff5e8a99)!important}
