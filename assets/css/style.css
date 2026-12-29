@@ -4469,3 +4469,37 @@ html.is-project-preview .media-back-button{display:none!important}
 @media(max-width:600px){
   .media-work-description{font-size:13px;line-height:1.65;margin-bottom:18px}
 }
+
+/* Média Orléans — comparateurs interactifs et bandeau photo continu. */
+.media-compare{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(250px,34vw,460px);background:#17151b;border:10px solid #fff;box-shadow:0 12px 30px #17151b12}
+.media-compare-image{position:absolute;inset:0;display:grid;place-items:center;background:#e9e4dc}
+.media-compare-image img{width:100%;height:100%;object-fit:contain;display:block}
+.media-compare-top{clip-path:inset(0 0 0 var(--compare))}
+.media-compare-divider{position:absolute;z-index:3;top:0;bottom:0;left:var(--compare);width:2px;background:#fff;box-shadow:0 0 0 1px #17151b55;pointer-events:none}
+.media-compare-divider:after{content:"↔";position:absolute;left:50%;top:50%;translate:-50% -50%;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#17151b;font-size:18px;box-shadow:0 3px 14px #0003}
+.media-compare input{position:absolute;z-index:5;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.media-compare-label{position:absolute;z-index:4;top:12px;padding:7px 10px;background:#17151be8;color:#fff;font:9px var(--mono);letter-spacing:.08em;pointer-events:none}
+.media-compare-label-left{left:12px}.media-compare-label-right{right:12px}
+.media-final-comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.media-final-kept{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.media-final-kept figure{margin:0;background:#fff;padding:10px;box-shadow:0 12px 30px #17151b12}
+.media-final-kept img{display:block;width:100%;height:clamp(180px,24vw,320px);object-fit:contain;background:#e9e4dc}
+.media-final-kept figcaption{padding:12px 5px 4px;font:10px var(--mono);letter-spacing:.08em}
+.media-photo-marquee,.tiam-event-marquee{overflow:hidden;position:relative;width:100%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.media-photo-track,.tiam-event-track{display:flex;width:max-content;gap:16px;animation:media-photo-scroll 34s linear infinite}
+.media-photo-track:hover,.tiam-event-track:hover{animation-play-state:paused}
+.media-photo-track figure,.tiam-event-track figure{flex:0 0 auto;width:clamp(220px,27vw,390px);height:clamp(180px,22vw,300px);margin:0;overflow:hidden;background:#e9e4dc}
+.media-photo-track img,.tiam-event-track img{width:100%;height:100%;object-fit:cover;display:block}
+.media-photo-copy,.tiam-event-copy{display:flex;gap:16px}
+@keyframes media-photo-scroll{to{transform:translateX(calc(-50% - 8px))}}
+/* TIAM — recherches masquées derrière des déclencheurs légers. */
+.tiam-process-edition{padding:0 0 18px}
+.tiam-process-edition>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0;border-top:1px solid currentColor}
+.tiam-process-edition>summary::-webkit-details-marker{display:none}
+.tiam-process-edition>summary>span{font:10px var(--mono);letter-spacing:.1em;flex-basis:100%}
+.tiam-process-edition>summary>b{display:inline-flex;align-items:center;gap:12px;font-size:clamp(15px,1.8vw,22px);letter-spacing:-.04em}
+.tiam-process-edition>summary i{font-style:normal;display:inline-grid;place-items:center;width:27px;height:27px;border:1px solid currentColor;border-radius:50%;transition:transform .3s,background .3s}
+.tiam-process-edition[open]>summary i{transform:rotate(45deg);background:var(--tiam-acid);color:#17151b}
+.tiam-process-edition>h3{margin-top:24px}
+@media(max-width:700px){.media-final-comparisons{grid-template-columns:1fr}.media-compare{min-height:260px}.media-photo-track figure,.tiam-event-track figure{width:75vw}}
+@media(prefers-reduced-motion:reduce){.media-photo-track,.tiam-event-track{animation:none}}
