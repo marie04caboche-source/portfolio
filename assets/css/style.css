@@ -4724,3 +4724,21 @@ body.is-contact-page footer{flex-shrink:0}
 .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:4%!important}
 .about-page .tattoo-sunmoon-vector{opacity:.52!important;filter:invert(1)!important}
 .about-page .tattoo-sunmoon-vector:hover{opacity:.9!important;filter:invert(1) drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 14px #ff5e8a99)!important}
+
+/* Dessin du soleil et de la lune : interaction limitée aux traits SVG. */
+.about-page .tattoo-sunmoon-vector{pointer-events:none!important;opacity:.5!important;filter:none!important;overflow:visible}
+.about-page .tattoo-sunmoon-vector path,.about-page .tattoo-sunmoon-vector line,
+.about-page .tattoo-sunmoon-vector polyline,.about-page .tattoo-sunmoon-vector circle,
+.about-page .tattoo-sunmoon-vector ellipse{pointer-events:stroke!important;fill:none!important;stroke:#f5f1e9!important;stroke-width:1.15}
+.about-page .tattoo-sunmoon-vector:hover{opacity:.95!important;filter:drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 14px #ff5e8a99)!important}
+.about-page .about-path .tattoo-sunmoon-vector{right:2.5%!important;left:auto!important;top:7%!important;width:clamp(185px,24vw,310px)!important;height:auto!important;max-height:78%!important}
+@media(max-width:700px){.about-page .about-path .tattoo-sunmoon-vector{width:120px!important;max-height:78%!important;right:2%!important;left:auto!important}}
+/* Contrastes renforcés dans l'univers alternatif. */
+body.alternate-universe .hero-title .hero-letter{color:#f5f1e9!important}
+body.alternate-universe .hero-title .title-period{color:#ff5e8a!important}
+body.alternate-universe .about-toolbox{background:#d7ff36!important;color:#171321!important}
+body.alternate-universe .about-toolbox h2{color:#171321!important}
+body.alternate-universe .about-toolbox h2 em{color:#51418d!important}
+body.alternate-universe .about-toolbox .about-index,
+body.alternate-universe .about-toolbox .toolbox-heading>p,
+body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
