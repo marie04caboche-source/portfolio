@@ -54,16 +54,16 @@ La préparation des espaces, l’accueil des participants et les rencontres font
 
 <figure class="assises-photo assises-portrait"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/07-photo disposition salle.JPG' | relative_url }}" alt="La préparation des espaces de conférence"><figcaption>Préparation des espaces de conférence.</figcaption></figure>
 
-<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/08-photo%20trophe%CC%81e.JPG' | relative_url }}" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/08-photo trophée.JPG" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
 
-<figure class="assises-photo"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/09-photo%20confe%CC%81rence.JPG' | relative_url }}" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/09-photo conférence.JPG" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
 
 ## Documents réalisés
 
 <ul class="assises-documents">
-  <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche%20accueil%20soire%CC%81e.png' | relative_url }}" target="_blank" rel="noreferrer">Affiche d’accueil de l’événement ↗</a></li>
-  <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/02-Menu%20Di%CC%82ner%20d%27accueil.pdf' | relative_url }}" target="_blank" rel="noreferrer">Menu du dîner d’accueil — mise en page graphique ↗</a></li>
-  <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/03-charte%20e%CC%81thique%20traiteur.pdf' | relative_url }}" target="_blank" rel="noreferrer">Charte éthique du traiteur ↗</a></li>
+  <li><a href="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/01-affiche accueil soirée.png" target="_blank" rel="noreferrer">Affiche d’accueil de l’événement ↗</a></li>
+  <li><a href="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/02-Menu Dîner d'accueil.pdf" target="_blank" rel="noreferrer">Menu du dîner d’accueil — mise en page graphique ↗</a></li>
+  <li><a href="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/03-charte éthique traiteur.pdf" target="_blank" rel="noreferrer">Charte éthique du traiteur ↗</a></li>
   <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/Programme AETE 2026.pdf' | relative_url }}" target="_blank" rel="noreferrer">Programme interne de l’édition 2026 ↗</a></li>
 </ul>
 
