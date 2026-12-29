@@ -56,7 +56,9 @@ La préparation des espaces, l’accueil des participants et les rencontres font
 
 <figure class="assises-photo"><img src="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/08-photo trophée.JPG" alt="Le trophée de cette édition"><figcaption>Le trophée de cette 27e édition.</figcaption></figure>
 
-<figure class="assises-photo"><img src="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/09-photo conférence.JPG" alt="Un temps de conférence pendant les Assises"><figcaption>Un temps de conférence au cours des trois journées.</figcaption></figure>
+<figure class="assises-photo"><img src="{{ site.baseurl }}/projets-a-deposer/01-assises-transition-energetique/09-photo conférence.JPG" alt="Un temps de conférence pendant les Assises"><figcaption class="assises-conference-caption">
+  De gauche à droite : <strong>François Rebsamen</strong>, président de Dijon Métropole ; <strong>Patrice Vergriete</strong>, président de la Communauté urbaine de Dunkerque ; <strong>Nicolas Soudon</strong>, directeur exécutif des territoires de l’ADEME ; <strong>Catherine Fabre</strong>, vice-présidente de Bordeaux Métropole, chargée de la transition écologique et énergétique ; <strong>le présentateur</strong> ; <strong>Chantal Cutajar</strong>, vice-présidente de l’Eurométropole de Strasbourg, chargée de la transition écologique, du développement durable et de la santé environnementale.
+</figcaption></figure>
 
 ## Documents réalisés
 
