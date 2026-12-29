@@ -1,3 +1,5 @@
+if (window.self !== window.top) document.documentElement.classList.add("is-project-preview");
+
 (() => {
   // The Assises page reveals its editorial elements as the visitor enters each chapter.
   document.querySelectorAll(".assises-entry-grid, .assises-data-line, .assises-role-intro, .assises-content h2, .assises-content h3, .assises-content p, .assises-content li, .assises-outro-mark, .assises-outro-kicker, .assises-outro h2, .assises-outro > p, .assises-outro-bottom").forEach((item) => item.classList.add("reveal"));
@@ -380,7 +382,7 @@
         const viewport = window.innerHeight || document.documentElement.clientHeight;
         sections.forEach(section => {
           const rect = section.getBoundingClientRect();
-          const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
+          const progress = Math.max(0, Math.min(1, (viewport * 0.72 - rect.top) / (viewport * 0.72 + rect.height * 0.62)));
           section.style.setProperty("--tattoo-progress", progress.toFixed(4));
           section.classList.toggle("is-tattoo-active", progress > 0.02 && progress < 0.98);
           section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-clip", ((1 - progress) * 100).toFixed(2) + "%"));
