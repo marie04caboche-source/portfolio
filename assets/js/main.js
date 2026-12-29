@@ -506,3 +506,95 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   range.addEventListener("input",update);update();
  });
 })();
+
+
+/* Média Orléans : le grand titre rejoint les survols lettre par lettre. */
+(() => {
+  const title=document.querySelector(".media-hero h1");
+  if(!title || title.dataset.projectLettersReady==="true") return;
+  const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    const value=node.nodeValue||"",fragment=document.createDocumentFragment();
+    [...value].forEach(char=>{
+      if(!char.trim())fragment.append(document.createTextNode(char));
+      else{const span=document.createElement("span");span.className="project-hover-letter";span.textContent=char;fragment.append(span);}
+    });
+    node.parentNode.replaceChild(fragment,node);
+  });
+  title.dataset.projectLettersReady="true";
+})();
+
+/* Atelier TIAM : personnalisation du tee-shirt en direct. */
+(() => {
+  const editor=document.querySelector("[data-shirt-editor]");
+  if(!editor)return;
+  const base="{{ '/projets-a-deposer/03-tiam/' | relative_url }}";
+  const editions={
+    "18":[
+      {name:"Logo final",src:base+"18e-edition/01-logos/Logo%20final.png"},
+      {name:"Piste 01",src:base+"18e-edition/01-logos/test%201.svg"},
+      {name:"Piste 02",src:base+"18e-edition/01-logos/Test%202.svg"}
+    ],
+    "19":[
+      {name:"Logo final",src:base+"19e-edition/01-logos/Logo%20final.png"},
+      {name:"Piste 01",src:base+"19e-edition/01-logos/Test%201.png"},
+      {name:"Piste 02",src:base+"19e-edition/01-logos/Test%202.png"},
+      {name:"Piste 03",src:base+"19e-edition/01-logos/Test%203.png"},
+      {name:"Piste 04",src:base+"19e-edition/01-logos/Test%204.png"}
+    ]
+  };
+  const edition=editor.querySelector("[data-shirt-edition]");
+  const library=editor.querySelector("[data-shirt-logo-library]");
+  const applied=editor.querySelector("[data-shirt-applied-logo]");
+  const rotation=editor.querySelector("[data-shirt-rotation]");
+  const size=editor.querySelector("[data-shirt-size]");
+  const x=editor.querySelector("[data-shirt-x]");
+  const y=editor.querySelector("[data-shirt-y]");
+  const outputSize=editor.querySelector("[data-shirt-size-output]");
+  const outputX=editor.querySelector("[data-shirt-x-output]");
+  const outputY=editor.querySelector("[data-shirt-y-output]");
+  const editionLabel=editor.querySelector("[data-shirt-edition-label]");
+  const viewLabel=editor.querySelector("[data-shirt-view-label]");
+  const renderLibrary=()=>{
+    library.innerHTML="";
+    editions[edition.value].forEach((logo,index)=>{
+      const button=document.createElement("button");
+      button.type="button";button.className="tiam-shirt-logo-choice"+(index===0?" is-selected":"");
+      button.setAttribute("aria-label","Choisir "+logo.name);
+      const img=document.createElement("img");img.src=logo.src;img.alt=logo.name;
+      button.append(img);
+      button.addEventListener("click",()=>{
+        applied.src=logo.src;
+        library.querySelectorAll("button").forEach(item=>item.classList.remove("is-selected"));
+        button.classList.add("is-selected");
+      });
+      library.append(button);
+      if(index===0)applied.src=logo.src;
+    });
+    editionLabel.textContent=edition.value==="18"?"18e ÉDITION":"19e ÉDITION";
+  };
+  const updateLogo=()=>{
+    editor.style.setProperty("--logo-size",size.value+"%");
+    editor.style.setProperty("--logo-x",x.value+"%");
+    editor.style.setProperty("--logo-y",y.value+"%");
+    outputSize.textContent=size.value+" %";outputX.textContent=x.value+" %";outputY.textContent=y.value+" %";
+  };
+  edition.addEventListener("change",renderLibrary);
+  [size,x,y].forEach(input=>input.addEventListener("input",updateLogo));
+  editor.querySelectorAll("[data-shirt-color]").forEach(button=>button.addEventListener("click",()=>{
+    editor.style.setProperty("--shirt-color",button.dataset.shirtColor);
+    editor.querySelectorAll("[data-shirt-color]").forEach(item=>item.classList.toggle("is-selected",item===button));
+  }));
+  editor.querySelector("[data-shirt-flip]").addEventListener("click",()=>{
+    rotation.classList.toggle("is-back");viewLabel.textContent=rotation.classList.contains("is-back")?"FACE ARRIÈRE":"FACE AVANT";
+  });
+  editor.querySelector("[data-shirt-rotate]").addEventListener("click",()=>rotation.classList.toggle("is-tilted"));
+  editor.querySelector("[data-shirt-reset]").addEventListener("click",()=>{
+    edition.value="18";editor.style.setProperty("--shirt-color","#f8f8f5");rotation.classList.remove("is-back","is-tilted");
+    size.value="34";x.value="50";y.value="47";viewLabel.textContent="FACE AVANT";
+    editor.querySelectorAll("[data-shirt-color]").forEach(item=>item.classList.toggle("is-selected",item.dataset.shirtColor==="#f8f8f5"));
+    renderLibrary();updateLogo();
+  });
+  renderLibrary();updateLogo();
+})();
