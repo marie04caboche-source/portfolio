@@ -4093,3 +4093,56 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .creative-context summary{align-items:center;gap:28px;padding-right:10px}
 .creative-context summary span{flex:0 0 auto;margin-left:12px;position:relative;top:-2px;line-height:1}
 .creative-context[open] summary span{transform:rotate(45deg)}
+
+
+/* Assises — interaction du titre et liens de documents plus fiables. */
+.assises-world .detail-hero h1{
+  cursor:default;
+  transition:color .35s ease,text-shadow .35s ease;
+}
+.assises-world .detail-hero h1:hover{
+  color:#b9df4c!important;
+  text-shadow:0 8px 42px rgba(0,0,0,.16),0 0 24px rgba(185,223,76,.18);
+}
+.assises-world .detail-body .assises-documents{
+  list-style:none;
+  padding:0!important;
+  margin:26px 0 34px;
+  border-top:1px solid rgba(239,244,232,.24);
+}
+.assises-world .detail-body .assises-documents li{
+  margin:0!important;
+  padding:0!important;
+  border-bottom:1px solid rgba(239,244,232,.24);
+}
+.assises-world .detail-body .assises-documents a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:17px 4px;
+  color:#c8ee55!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(200,238,85,.42);
+  text-underline-offset:5px;
+  transition:padding .25s ease,color .25s ease,background .25s ease;
+}
+.assises-world .detail-body .assises-documents a:hover{
+  padding-left:13px;
+  color:#efffa8!important;
+  background:rgba(200,238,85,.055);
+}
+.assises-world .detail-body .assises-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:520px;
+  object-fit:contain;
+  object-position:center;
+}
+.assises-world .detail-body .assises-photo figcaption{
+  margin-top:12px;
+  color:rgba(239,244,232,.68);
+  font:10px/1.6 var(--mono);
+  letter-spacing:.04em;
+}
