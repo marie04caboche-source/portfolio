@@ -380,7 +380,7 @@
         const viewport = window.innerHeight || document.documentElement.clientHeight;
         sections.forEach(section => {
           const rect = section.getBoundingClientRect();
-          const progress = Math.max(0, Math.min(1, (viewport * 1.15 - rect.top) / (viewport * 1.15)));
+          const progress = Math.max(0, Math.min(1, (viewport * 1.5 - rect.top) / (viewport * 1.5)));
           section.style.setProperty("--tattoo-progress", progress.toFixed(4));
           section.classList.toggle("is-tattoo-active", progress > 0.02 && progress < 0.98);
           section.querySelectorAll(".tattoo-color").forEach(layer => layer.style.setProperty("--tattoo-clip", ((1 - progress) * 100).toFixed(2) + "%"));
