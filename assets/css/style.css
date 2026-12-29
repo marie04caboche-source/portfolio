@@ -4406,3 +4406,38 @@ html.is-project-preview .media-back-button{display:none!important}
 .creative-gallery[data-theme="independent"] .atmo-ribbon{
   background:linear-gradient(90deg,transparent,#ff5b35,#ffe56b,#00c7a5,transparent)!important;
 }
+
+
+/* CROUS — retours de mise en page du 29 décembre. */
+/* Garder « quelque chose » sur une seule ligne, y compris sur mobile. */
+.crous-story h2 em{
+  white-space:nowrap!important;
+  font-size:.78em!important;
+  letter-spacing:-.09em!important;
+}
+@media(max-width:700px){
+  .crous-story h2{font-size:clamp(48px,13vw,78px)!important}
+  .crous-story h2 em{font-size:.72em!important}
+}
+/* Le titre « Les idées prennent forme » reprend le survol rose lettre par lettre. */
+.crous-section-heading h2 .project-hover-letter:hover{
+  color:#ff5e8a!important;
+  transform:translateY(-7px)!important;
+  text-shadow:0 4px 14px #ff5e8a35!important;
+}
+/* Libellé de support de communication légèrement plus à droite. */
+.crous-creative-carousel .creative-slide-caption span{
+  transform:translateX(22px)!important;
+}
+/* Bandeau final : le titre retrouve toute sa largeur, sans le texte supprimé. */
+.crous-footer{
+  grid-template-columns:1fr!important;
+}
+.crous-footer>strong{
+  grid-column:1/-1!important;
+  grid-row:auto!important;
+}
+@media(max-width:700px){
+  .crous-footer{grid-template-columns:1fr!important}
+  .crous-footer>strong{grid-column:1/-1!important;grid-row:auto!important}
+}
