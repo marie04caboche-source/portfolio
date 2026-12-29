@@ -4169,3 +4169,92 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
  .crous-visual-note{grid-template-columns:1fr;padding:65px 6vw}
  .crous-visual-note-art{max-width:420px;margin:0 auto}
 }
+
+
+/* Ajustements du 29 décembre — survols et compositions validées. */
+
+/* Couvertures de l'accueil : aperçu réel de chaque page dans le cercle jaune. */
+.project-visual{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#d7ff36!important}
+.project-preview-lens{position:absolute;z-index:1;left:50%;top:50%;width:clamp(125px,18vw,220px);aspect-ratio:1;border:1px solid #171717;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);transition:width .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}
+.project-page-preview{position:absolute;left:0;top:0;width:1200px;height:850px;border:0;pointer-events:none;background:#fff;transform:scale(.18);transform-origin:top left}
+.project-preview-arrow{position:absolute;z-index:3;top:18px;right:20px;font-size:clamp(20px,3vw,34px);line-height:1;color:#171717}
+.project-card:hover .project-preview-lens{width:clamp(190px,27vw,330px);box-shadow:0 12px 45px #17171722}
+.project-card:hover .project-page-preview{transform:scale(.23)}
+@media(max-width:700px){.project-preview-lens{width:56vw}.project-card:hover .project-preview-lens{width:74vw}.project-page-preview{transform:scale(.18)}}
+
+/* À propos : progression du tatouage pendant le passage dans la section, position fixe et recoloration verticale au survol. */
+.about-page .tattoo-vector,.about-page .tattoo-color,
+.about-page .about-intro:hover .tattoo-vector,.about-page .about-intro:hover .tattoo-color,
+.about-page .about-method:hover .tattoo-vector,.about-page .about-method:hover .tattoo-color,
+.about-page .about-toolbox:hover .tattoo-vector,.about-page .about-toolbox:hover .tattoo-color,
+.about-page .about-path:hover .tattoo-vector,.about-page .about-path:hover .tattoo-color{transform:none!important}
+.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:50%!important;transform:translateY(-50%)!important}
+.about-page .about-method:hover .tattoo-scorpion-vector,.about-page .about-method:hover .tattoo-scorpion-color,
+.about-page .about-method.is-tattoo-active .tattoo-scorpion-vector,.about-page .about-method.is-tattoo-active .tattoo-scorpion-color{transform:translateY(-50%)!important}
+.about-page .tattoo-color:hover{animation:tattoo-hover-redraw 1.05s cubic-bezier(.2,.7,.2,1) both!important;filter:brightness(0) saturate(100%) invert(57%) sepia(82%) saturate(1600%) hue-rotate(275deg) brightness(105%) contrast(102%) drop-shadow(0 0 5px #ff5e8a) drop-shadow(0 0 14px #ff5e8a)!important;opacity:.98!important}
+@media(max-width:700px){.about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:50%!important;transform:translateY(-50%)!important}}
+
+/* Contact : même rebond vertical que les autres titres, sans effet de travers. */
+.contact h2 span{transform:none!important;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)!important}
+.contact h2:hover span,.contact h2:hover .contact-parle,.contact h2:hover .contact-question{transform:none!important}
+.contact .contact-hover-letter{display:inline-block;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.contact .contact-hover-letter:hover{transform:translateY(-8px)!important;color:var(--blue)!important}
+.contact h2 .contact-parle .contact-hover-letter{color:var(--blue)!important}
+.contact h2 .contact-question .contact-hover-letter{color:var(--paper)!important}
+
+/* Titres CROUS, Média Orléans et TIAM : animation standard, sans rotation. */
+.project-hover-letter{display:inline-block;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
+.project-hover-letter:hover{transform:translateY(-7px)!important;color:var(--crous-orange,#ff5e8a)!important;text-shadow:0 4px 12px #ff5e8a22}
+.crous-hero h1 .crous-hover-letter:hover{transform:translateY(-7px)!important;rotate:0deg!important}
+.media-hover-title .project-hover-letter:hover,.media-footer .project-hover-letter:hover{transform:translateY(-7px)!important;rotate:0deg!important}
+.media-hover-title:hover,.media-hover-title span:hover,.media-hover-title em:hover{transform:none!important;rotate:0deg!important}
+.media-final-group{padding:clamp(24px,4vw,54px);background:linear-gradient(135deg,#14141c,#29203b 58%,#3b2448);color:#fff!important;position:relative;overflow:hidden}
+.media-final-group:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ff5e8a22 60%,#ff9b3d22);pointer-events:none}
+.media-final-group h2,.media-final-group .media-work-grid{position:relative;z-index:1}
+.media-final-grid figure{background:#f4f1eb!important;padding:8px!important;box-shadow:0 12px 35px #0004}
+.media-final-grid img{height:clamp(170px,20vw,270px)!important;object-fit:contain!important;background:#f4f1eb!important}
+
+/* Explorations : les dessins restent sur un papier simple, sans bulle colorée. */
+.creative-gallery[data-theme="sketch"]{background:#e9e1d2!important}
+.creative-gallery[data-theme="sketch"]:before,.creative-gallery[data-theme="sketch"]:after,
+.creative-gallery[data-theme="sketch"] .creative-atmosphere{display:none!important}
+.creative-gallery[data-theme="sketch"] .creative-gallery-texture{opacity:.22!important;background-image:repeating-linear-gradient(0deg,transparent 0 29px,#786d5d12 30px,#786d5d12 31px)!important}
+.creative-gallery[data-theme="circus"]{--cg-bg:#101d53;--cg-ink:#fff1f7;--cg-accent:#ff7a28;--cg-secondary:#ff2ca8;background:linear-gradient(135deg,#08143d 0%,#173b91 48%,#35124f 100%)!important}
+.creative-gallery[data-theme="circus"] .creative-gallery-texture{opacity:.25!important;background-image:radial-gradient(#ff2ca8 1px,transparent 1px)!important;background-size:19px 19px!important}
+.creative-gallery[data-theme="circus"] .atmo-ring{border-color:#ff7a28!important;box-shadow:0 0 0 18px #ff2ca822,0 0 0 46px #ff2ca822!important}
+.creative-gallery[data-theme="circus"] .atmo-ribbon{background:linear-gradient(90deg,transparent,#ff7a28,#ff2ca8,transparent)!important}
+
+/* CROUS : deux cartes de jeu côte à côte, sans encadrement blanc. */
+.crous-mission-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;align-items:center}
+.crous-mission-card .crous-mission-cards .crous-mission-image-design{width:100%;height:145px;object-fit:contain;background:transparent!important;padding:0!important}
+.crous-section-heading>p:last-child{color:#30283b!important}
+.crous-hero h1{font-size:clamp(58px,8.5vw,128px)!important;letter-spacing:-.105em!important}
+@media(max-width:700px){.crous-hero h1{font-size:clamp(56px,12.5vw,92px)!important}}
+.crous-visual-note-copy h2{transform:translateY(14px)}
+.crous-visual-note-art{transform:none!important}
+.crous-visual-note-art:hover{transform:translateY(-5px)!important}
+.crous-creative-carousel{max-width:1160px;margin:0 auto}
+.crous-creative-carousel .creative-stage{height:clamp(360px,55vw,650px)}
+.crous-creative-carousel .creative-slide .creative-art{background:transparent!important}
+.crous-creative-carousel .creative-slide .creative-art img{background:transparent!important;padding:18px 18px 68px;object-fit:contain}
+.crous-creative-carousel .creative-slide{background:transparent!important;border-color:#30283b22!important}
+.crous-creative-carousel .creative-slide-caption{background:#30283b!important;color:#fff4e7!important}
+.crous-creative-context{max-width:860px;margin-top:24px}
+.crous-project-gallery .creative-arrow{border-color:#30283b!important;color:#30283b!important}
+.crous-project-gallery .creative-arrow:hover{background:#ff5e8a!important;color:#30283b!important}
+.crous-project-gallery .creative-progress{background:#30283b22!important}
+.crous-project-gallery .creative-progress i{background:#ff5e8a!important}
+.crous-footer{margin-top:0}
+.crous-footer>strong{line-height:.9}
+.crous-footer>strong em{color:#fff4e7!important}
+.crous-project-gallery .creative-context{color:#30283b!important}
+.crous-project-gallery .creative-context summary{color:#30283b!important}
+@media(max-width:700px){.crous-creative-carousel .creative-stage{height:clamp(300px,85vw,450px)}.crous-mission-cards{gap:7px}.crous-mission-card .crous-mission-cards .crous-mission-image-design{height:120px}}
+
+/* TIAM : fenêtre à la taille de chaque photo étrangère ; France conserve sa grille. */
+.tiam-country-gallery:has(.tiam-team-photo-grid.is-single){width:fit-content!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+.tiam-team-photo-grid.is-single{display:flex!important;justify-content:center!important;grid-template-columns:none!important;width:fit-content!important;max-width:100%!important;margin:0 auto!important}
+.tiam-team-photo-grid.is-single .tiam-team-photo{width:fit-content!important;max-width:100%!important;margin:0 auto!important;padding:6px!important}
+.tiam-team-photo-grid.is-single .tiam-team-photo img{display:block;width:auto!important;height:auto!important;max-width:min(72vw,560px)!important;max-height:62vh!important;object-fit:contain!important}
+.tiam-team-photo-grid:not(.is-single) .tiam-team-photo img{height:clamp(140px,18vw,235px)!important;object-fit:cover!important}
+.tiam-work-strip{display:none!important}
