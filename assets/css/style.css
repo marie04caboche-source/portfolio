@@ -4336,31 +4336,73 @@ html.is-project-preview .media-back-button{display:none!important}
 }
 .media-final-grid figcaption{display:none!important}
 
-/* Explorations — Croc : palette plus vive, contrastée et saturée. */
-.creative-gallery[data-theme="croc"]{
-  --cg-bg:#160d36;
-  --cg-ink:#fff8ff;
-  --cg-accent:#ff2bd6;
-  --cg-secondary:#c8ff00;
-  background:
-    radial-gradient(ellipse at 18% 22%,#ff2bd6 0%,transparent 34%),
-    radial-gradient(ellipse at 82% 78%,#00e5ff 0%,transparent 36%),
-    linear-gradient(135deg,#10072d 0%,#32106b 48%,#101b55 100%)!important;
+
+/* Retours de Marie — miniatures, tatouages et directions artistiques. */
+
+/* Miniatures : ronds un peu plus grands, ancrés en bas à gauche.
+   Flèche d'origine conservée en haut à droite et animée au survol. */
+.project-preview-lens{
+  width:clamp(145px,19.5vw,245px)!important;
+  left:-2%!important;
+  top:auto!important;
+  bottom:-13%!important;
+  transform:none!important;
 }
-.creative-gallery[data-theme="croc"] .creative-gallery-texture{
-  opacity:.32!important;
-  background-image:radial-gradient(#c8ff00 1.2px,transparent 1.2px)!important;
-  background-size:17px 17px!important;
+.project-card:hover .project-preview-lens{
+  width:clamp(205px,30vw,360px)!important;
+  left:-2%!important;
+  bottom:-13%!important;
+}
+.project-visual:after{
+  display:grid!important;
+  z-index:5!important;
+  right:20px!important;
+  top:18px!important;
+}
+.project-card:hover .project-visual:after,
+.project-card:focus-visible .project-visual:after{
+  transform:rotate(45deg)!important;
+  background:#171717!important;
+  color:#d7ff36!important;
+}
+@media(max-width:700px){
+  .project-preview-lens{width:60vw!important;left:-2%!important;bottom:-13%!important}
+  .project-card:hover .project-preview-lens{width:78vw!important}
+}
+
+/* À propos : scorpion légèrement redescendu ; survol des tatouages plus lisible. */
+.about-page .tattoo-scorpion-vector,
+.about-page .tattoo-scorpion-color{top:37%!important}
+.about-page .tattoo-color:hover{
+  animation:tattoo-hover-redraw 1.05s cubic-bezier(.2,.7,.2,1) both!important;
+  filter:brightness(0) saturate(100%) invert(55%) sepia(91%) saturate(1780%) hue-rotate(286deg) brightness(105%) contrast(105%) drop-shadow(0 0 6px #ff5e8a) drop-shadow(0 0 15px #ff5e8a)!important;
+  opacity:1!important;
+}
+@media(max-width:700px){
+  .about-page .tattoo-scorpion-vector,.about-page .tattoo-scorpion-color{top:34%!important}
+}
+
+/* Projet indépendant : une identité plus affirmée, plus saturée et contrastée. */
+.creative-gallery[data-theme="independent"]{
+  --cg-bg:#28152d;
+  --cg-ink:#fff5e9;
+  --cg-accent:#ff5b35;
+  --cg-secondary:#00c7a5;
+  background:
+    radial-gradient(ellipse at 16% 18%,#ff714f 0%,transparent 34%),
+    radial-gradient(ellipse at 84% 78%,#00bfa5 0%,transparent 38%),
+    linear-gradient(135deg,#30142f 0%,#6b2941 48%,#153d3b 100%)!important;
+}
+.creative-gallery[data-theme="independent"] .creative-gallery-texture{
+  opacity:.34!important;
+  background-image:radial-gradient(#ffe56b 1px,transparent 1px)!important;
+  background-size:15px 15px!important;
   mask-image:none!important;
 }
-.creative-gallery[data-theme="croc"] .atmo-ring{
-  border-color:#c8ff00!important;
-  box-shadow:0 0 0 18px #ff2bd655,0 0 0 46px #00e5ff40!important;
+.creative-gallery[data-theme="independent"] .atmo-ring{
+  border-color:#ffe56b!important;
+  box-shadow:0 0 0 18px #ff5b3544,0 0 0 46px #00c7a533!important;
 }
-.creative-gallery[data-theme="croc"] .atmo-ribbon{
-  background:linear-gradient(90deg,transparent,#ff2bd6,#c8ff00,#00e5ff,transparent)!important;
-}
-.creative-gallery[data-theme="croc"] .creative-slide-caption{
-  background:#ff2bd6!important;
-  color:#160d36!important;
+.creative-gallery[data-theme="independent"] .atmo-ribbon{
+  background:linear-gradient(90deg,transparent,#ff5b35,#ffe56b,#00c7a5,transparent)!important;
 }
