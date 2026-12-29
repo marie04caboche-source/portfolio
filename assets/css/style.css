@@ -4052,3 +4052,44 @@ body.home-cursor-active .cursor-lens{opacity:.82}body.home-cursor-active .cursor
 .about-page .about-signature:hover .signature-words>*:nth-child(2){transform:translateY(-10px) scale(1.035);color:#ff5e8a}
 .about-page .about-signature:hover .signature-words>*:nth-child(3){transform:translateY(-5px);color:#4d63ff}
 
+
+
+/* Explorations créatives — finitions demandées : palettes liées aux visuels et titre interactif. */
+.creative-gallery[data-theme="sketch"]{
+  --cg-bg:#e9e1d2;--cg-ink:#302a25;--cg-accent:#a85f45;--cg-secondary:#849078;
+  background:linear-gradient(135deg,#eee7da 0%,#ded4c2 48%,#f0e9dd 100%)!important;
+}
+.creative-gallery[data-theme="sketch"] .creative-gallery-texture{
+  opacity:.38!important;mask-image:none!important;
+  background-image:repeating-linear-gradient(0deg,transparent 0 25px,#786d5d18 26px,#786d5d18 27px),repeating-linear-gradient(90deg,transparent 0 25px,#786d5d12 26px,#786d5d12 27px)!important;
+  background-size:100% 100%!important;
+}
+.creative-gallery[data-theme="sketch"] .atmo-ring{border-style:dashed!important;opacity:.38}
+.creative-gallery[data-theme="sketch"] .atmo-ribbon{background:repeating-linear-gradient(135deg,transparent 0 8px,#84907825 9px 10px)!important;border-color:#84907870!important}
+.creative-gallery[data-theme="sketch"] .atmo-cross{color:#a85f45!important;opacity:.42}
+.creative-gallery[data-theme="circus"]{
+  --cg-bg:#241522;--cg-ink:#f7e9d2;--cg-accent:#e4b85c;--cg-secondary:#c7474b;
+  background:radial-gradient(ellipse at 50% 45%,#57303b 0%,#321d2d 48%,#1d1421 100%)!important;
+}
+.creative-gallery[data-theme="circus"] .creative-gallery-texture{opacity:.2!important;background-image:radial-gradient(#f7e9d2 1px,transparent 1px)!important;background-size:22px 22px!important;mask-image:none!important}
+.creative-gallery[data-theme="circus"] .atmo-ring{border-color:#e4b85c!important;box-shadow:0 0 0 18px #e4b85c12,0 0 0 46px #c7474b18!important}
+.creative-gallery[data-theme="circus"] .atmo-ribbon{background:linear-gradient(90deg,transparent,#c7474b70,#e4b85c70,transparent)!important}
+.creative-gallery[data-theme="croc"]{
+  --cg-bg:#494333;--cg-ink:#eee7d7;--cg-accent:#b3a477;--cg-secondary:#788064;
+  background:radial-gradient(ellipse at 50% 45%,#777456 0%,#55513d 48%,#39372d 100%)!important;
+}
+.creative-gallery[data-theme="croc"] .creative-gallery-texture{opacity:.18!important;background-image:radial-gradient(#eee7d7 1px,transparent 1px)!important;background-size:20px 20px!important;mask-image:none!important}
+.creative-gallery[data-theme="croc"] .atmo-ring{border-color:#b3a477!important;box-shadow:0 0 0 18px #78806424,0 0 0 46px #b3a47718!important}
+.creative-gallery[data-theme="croc"] .atmo-ribbon{background:linear-gradient(90deg,transparent,#78806488,#b3a47766,transparent)!important}
+.creative-gallery[data-theme="independent"]{
+  --cg-bg:#d8c8b3;--cg-ink:#302c29;--cg-accent:#a65d49;--cg-secondary:#687b70;
+  background:linear-gradient(140deg,#e7d8c4 0%,#c9b8a4 52%,#d9d2c2 100%)!important;
+}
+.creative-gallery[data-theme="independent"] .creative-gallery-texture{opacity:.24!important;background-image:radial-gradient(#51463d .7px,transparent .7px)!important;background-size:13px 13px!important;mask-image:none!important}
+.creative-gallery[data-theme="independent"] .atmo-ring{border-color:#687b70!important;box-shadow:0 0 0 18px #687b7020,0 0 0 46px #a65d4918!important}
+.creative-gallery[data-theme="independent"] .atmo-ribbon{background:linear-gradient(90deg,transparent,#a65d4960,#687b7060,transparent)!important}
+.creative-gallery .creative-gallery-intro h1 .hero-letter{display:inline-block;transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),text-shadow .3s}
+.creative-gallery .creative-gallery-intro h1 .hero-letter:hover{color:var(--cg-accent)!important;transform:translateY(-8px) rotate(-4deg);text-shadow:3px 5px 0 color-mix(in srgb,var(--cg-secondary) 45%,transparent)}
+.creative-context summary{align-items:center;gap:28px;padding-right:10px}
+.creative-context summary span{flex:0 0 auto;margin-left:12px;position:relative;top:-2px;line-height:1}
+.creative-context[open] summary span{transform:rotate(45deg)}
