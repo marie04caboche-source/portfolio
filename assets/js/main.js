@@ -621,3 +621,26 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     localStorage.setItem("portfolio-alternate-universe", String(enabled));
     applyAlternateUniverse(enabled);
   });
+
+/* Soleil-lune : dessin progressif des traits au survol du tracé lui-même. */
+(() => {
+  const artwork=document.querySelector(".tattoo-sunmoon-vector");
+  if(!artwork)return;
+  const strokes=[...artwork.querySelectorAll("path,line,polyline,circle,ellipse")];
+  const lengths=strokes.map(shape=>{
+    try{return typeof shape.getTotalLength==="function"?shape.getTotalLength():0;}catch(_){return 0;}
+  });
+  artwork.addEventListener("pointerenter",()=>{
+    strokes.forEach((shape,index)=>{
+      const length=lengths[index];if(!length)return;
+      shape.style.transition="none";
+      shape.style.strokeDasharray=length+" "+length;
+      shape.style.strokeDashoffset=String(length);
+    });
+    void artwork.getBoundingClientRect().width;
+    requestAnimationFrame(()=>strokes.forEach(shape=>{
+      shape.style.transition="stroke-dashoffset 1.15s cubic-bezier(.2,.7,.2,1)";
+      shape.style.strokeDashoffset="0";
+    }));
+  });
+})();
