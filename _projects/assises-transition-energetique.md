@@ -62,7 +62,7 @@ La préparation des espaces, l’accueil des participants et les rencontres font
 
 <ul class="assises-documents">
   <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche%20accueil%20soire%CC%81e.png' | relative_url }}" target="_blank" rel="noreferrer">Affiche d’accueil de l’événement ↗</a></li>
-  <li><a href="{{ "/projets-a-deposer/01-assises-transition-energetique/02-Menu%20Di%CC%82ner%20d'accueil.pdf" | relative_url }}" target="_blank" rel="noreferrer">Menu du dîner d’accueil — mise en page graphique ↗</a></li>
+  <li><a href="{{ "/projets-a-deposer/01-assises-transition-energetique/02-Menu%20Di%CC%82ner%20d%27accueil.pdf" | relative_url }}" target="_blank" rel="noreferrer">Menu du dîner d’accueil — mise en page graphique ↗</a></li>
   <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/03-charte%20e%CC%81thique%20traiteur.pdf' | relative_url }}" target="_blank" rel="noreferrer">Charte éthique du traiteur ↗</a></li>
   <li><a href="{{ '/projets-a-deposer/01-assises-transition-energetique/Programme AETE 2026.pdf' | relative_url }}" target="_blank" rel="noreferrer">Programme interne de l’édition 2026 ↗</a></li>
 </ul>
