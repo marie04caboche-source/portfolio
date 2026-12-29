@@ -496,3 +496,13 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   });
   heading.dataset.contactLettersReady = "true";
 })();
+
+/* Média Orléans — curseurs de comparaison accessibles au clavier et au pointeur. */
+(() => {
+ document.querySelectorAll("[data-media-compare]").forEach(box=>{
+  const range=box.querySelector('input[type="range"]');
+  if(!range)return;
+  const update=()=>box.style.setProperty("--compare",range.value+"%");
+  range.addEventListener("input",update);update();
+ });
+})();
