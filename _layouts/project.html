@@ -494,9 +494,9 @@ layout: default
           <div class="tiam-shirt-rotation" data-shirt-rotation>
             <div class="tiam-shirt-face tiam-shirt-front">
               <svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Tee-shirt blanc vierge"><path d="M126 42 165 22Q210 47 255 22L294 42 390 112 344 190 300 158 300 430Q210 450 120 430L120 158 76 190 30 112Z" fill="#f8f8f5" stroke="#d7d7d2" stroke-width="5" stroke-linejoin="round"/><path d="M165 22Q210 85 255 22" fill="none" stroke="#d7d7d2" stroke-width="5"/><path d="M120 158 76 190M300 158 344 190" fill="none" stroke="#deded9" stroke-width="3"/></svg>
-              <img class="tiam-shirt-applied-logo" data-shirt-applied-logo src="{{ '/projets-a-deposer/03-tiam/18e-edition/01-logos/Logo%20final.png' | relative_url }}" alt="Logo appliqué sur le tee-shirt">
+              <img class="tiam-shirt-applied-logo" data-shirt-applied-logo src="{{ '/projets-a-deposer/03-tiam/18e-edition/01-logos/Logo%20final.png' | relative_url }}" alt="Logo appliqué sur le tee-shirt"><span class="tiam-shirt-text-layer" data-shirt-text-front></span>
             </div>
-            <div class="tiam-shirt-face tiam-shirt-back"><svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Dos du tee-shirt blanc"><path d="M126 42 165 22Q210 47 255 22L294 42 390 112 344 190 300 158 300 430Q210 450 120 430L120 158 76 190 30 112Z" fill="#f8f8f5" stroke="#d7d7d2" stroke-width="5" stroke-linejoin="round"/><path d="M165 22Q210 78 255 22" fill="none" stroke="#d7d7d2" stroke-width="5"/></svg><span>DOS DU TEE-SHIRT</span></div>
+            <div class="tiam-shirt-face tiam-shirt-back"><svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Dos du tee-shirt blanc"><path d="M126 42 165 22Q210 47 255 22L294 42 390 112 344 190 300 158 300 430Q210 450 120 430L120 158 76 190 30 112Z" fill="#f8f8f5" stroke="#d7d7d2" stroke-width="5" stroke-linejoin="round"/><path d="M165 22Q210 78 255 22" fill="none" stroke="#d7d7d2" stroke-width="5"/></svg><img class="tiam-shirt-applied-logo tiam-shirt-back-logo" data-shirt-back-logo alt="Logo au dos du tee-shirt" hidden><span class="tiam-shirt-text-layer" data-shirt-text-back></span></div>
           </div>
         </div>
         <div class="tiam-shirt-preview-foot"><span>APERÇU PERSONNALISABLE</span><span data-shirt-view-label>FACE AVANT</span></div>
@@ -533,6 +533,18 @@ layout: default
           <input id="tiam-shirt-x" data-shirt-x type="range" min="25" max="75" value="50">
           <label for="tiam-shirt-y">POSITION VERTICALE <output data-shirt-y-output>47 %</output></label>
           <input id="tiam-shirt-y" data-shirt-y type="range" min="25" max="75" value="47">
+        </div>
+                <div class="tiam-shirt-extra-controls">
+          <span>04 / PLACEMENT DU LOGO</span>
+          <div class="tiam-shirt-side-select"><button type="button" class="is-selected" data-shirt-side="front">DEVANT</button><button type="button" data-shirt-side="back">DOS</button></div>
+          <label for="tiam-shirt-hue">TEINTE DU TISSU</label><input id="tiam-shirt-hue" data-shirt-hue type="range" min="0" max="360" value="0">
+          <label for="tiam-shirt-sat">SATURATION</label><input id="tiam-shirt-sat" data-shirt-sat type="range" min="0" max="200" value="100">
+          <label for="tiam-shirt-bright">LUMINOSITÉ</label><input id="tiam-shirt-bright" data-shirt-bright type="range" min="50" max="150" value="100">
+          <span>05 / AJOUTER UN TEXTE</span>
+          <input type="text" data-shirt-text-input maxlength="28" placeholder="Ton texte…">
+          <select data-shirt-font aria-label="Police du texte"><option value="Arial, sans-serif">Sans serif</option><option value="Georgia, serif">Éditorial</option><option value="Impact, sans-serif">Impact</option><option value="Courier New, monospace">Machine à écrire</option></select>
+          <label for="tiam-shirt-text-color">COULEUR DU TEXTE</label><input id="tiam-shirt-text-color" data-shirt-text-color type="color" value="#171717">
+          <label for="tiam-shirt-text-size">TAILLE DU TEXTE</label><input id="tiam-shirt-text-size" data-shirt-text-size type="range" min="10" max="42" value="18">
         </div>
         <div class="tiam-shirt-actions">
           <button type="button" data-shirt-flip>VOIR LE DOS ↻</button>
