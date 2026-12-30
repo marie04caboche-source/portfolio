@@ -4840,3 +4840,26 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 .media-final-comparisons .media-compare{aspect-ratio:4/5;min-height:0!important}
 .media-final-kept img{height:clamp(220px,30vw,420px)!important;object-fit:contain!important;padding:10px!important}
 @media(max-width:700px){.media-hero h1{font-size:clamp(45px,11vw,82px)!important}.media-final-comparisons{grid-template-columns:1fr!important}.about-page .tattoo-sunmoon-vector{width:110px!important}}
+
+/* Atelier textile — commandes de personnalisation complémentaires. */
+.tiam-shirt-front,.tiam-shirt-back{position:relative}
+.tiam-shirt-applied-logo{z-index:4!important;filter:drop-shadow(0 2px 2px #0002);mix-blend-mode:normal!important}
+.tiam-shirt-shape{filter:hue-rotate(var(--shirt-hue,0deg)) saturate(var(--shirt-sat,100%)) brightness(var(--shirt-bright,100%))}
+.tiam-shirt-shape path{fill:var(--shirt-color,#f8f8f5)!important}
+.tiam-shirt-text-layer{position:absolute;z-index:6;left:var(--shirt-text-x,50%);top:var(--shirt-text-y,60%);transform:translate(-50%,-50%);max-width:65%;font-size:var(--shirt-text-size,18px);font-family:var(--shirt-font,Arial,sans-serif);font-weight:800;color:var(--shirt-text-color,#171717);text-align:center;line-height:1.05;overflow-wrap:anywhere;pointer-events:none;text-shadow:0 1px 1px #fff5}
+.tiam-shirt-back .tiam-shirt-applied-logo{display:none}
+.tiam-shirt-stage{perspective:1100px;touch-action:pan-y}
+.tiam-shirt-rotation{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.tiam-shirt-rotation.is-back{transform:rotateY(180deg)}
+.tiam-shirt-rotation.is-tilted{transform:rotateY(28deg) rotateX(-5deg)}
+.tiam-shirt-rotation.is-back.is-tilted{transform:rotateY(208deg) rotateX(-5deg)}
+.tiam-shirt-face{backface-visibility:hidden}
+.tiam-shirt-back{transform:rotateY(180deg)}
+.tiam-shirt-back .tiam-shirt-shape{transform:scaleX(-1)}
+.tiam-shirt-extra-controls{display:grid;gap:12px;padding-top:12px;border-top:1px solid #ffffff25}
+.tiam-shirt-extra-controls label,.tiam-shirt-extra-controls span{font:9px var(--mono);letter-spacing:.08em;color:inherit}
+.tiam-shirt-extra-controls input[type="text"],.tiam-shirt-extra-controls select{width:100%;padding:10px;background:#fff;color:#17151b;border:1px solid #ffffff35}
+.tiam-shirt-extra-controls input[type="range"]{width:100%}
+.tiam-shirt-side-select{display:flex;gap:8px}
+.tiam-shirt-side-select button{flex:1;padding:9px;border:1px solid #fff5;background:transparent;color:inherit;font:9px var(--mono)}
+.tiam-shirt-side-select button.is-selected{background:#d7ff36;color:#17151b}
