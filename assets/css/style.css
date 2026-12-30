@@ -4820,3 +4820,23 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 .creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art img{filter:saturate(.88)}
 .creative-gallery-page .creative-slide[data-theme="circus"] .creative-slide-caption{color:#f0c46a}
 .creative-gallery-page .creative-slide[data-theme="croc"] .creative-slide-caption{color:#f0e2c6}
+
+/* Correctifs de composition validés après retour visuel. */
+.about-page .about-intro-grid h2{width:max-content;max-width:100%;font-size:clamp(43px,6.1vw,86px)!important;letter-spacing:-.075em!important;line-height:.88!important}
+.about-page .about-intro-grid h2:first-line{white-space:nowrap!important}
+.about-page .tattoo-vector{pointer-events:visiblePainted!important}
+.about-page .tattoo-vector path,.about-page .tattoo-vector line,.about-page .tattoo-vector polyline,.about-page .tattoo-vector ellipse,.about-page .tattoo-vector circle{pointer-events:stroke!important}
+.about-page .tattoo-vector .is-tattoo-hover{filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor)!important;stroke-width:2.6!important}
+.about-page .tattoo-scorpion-vector{top:17%!important}
+.about-page .tattoo-sunmoon-vector{width:clamp(165px,20vw,260px)!important;max-height:76%!important}
+.crous-story-grid h2{font-size:clamp(40px,5.8vw,82px)!important;line-height:.9!important;letter-spacing:-.07em!important}
+.crous-story-grid h2 em{white-space:nowrap!important}
+.crous-section-heading>p:last-child{color:#fff!important}
+.media-hero h1{white-space:nowrap!important;font-size:clamp(54px,11.3vw,160px)!important;letter-spacing:-.085em!important}
+.media-intro h2 span{transform:none!important}
+.media-intro h2:hover span{transform:translateY(-7px)!important}
+.media-compare{min-height:clamp(300px,42vw,560px)!important}
+.media-compare-image img{object-fit:contain!important;padding:clamp(8px,1.5vw,20px)!important}
+.media-final-comparisons .media-compare{aspect-ratio:4/5;min-height:0!important}
+.media-final-kept img{height:clamp(220px,30vw,420px)!important;object-fit:contain!important;padding:10px!important}
+@media(max-width:700px){.media-hero h1{font-size:clamp(45px,11vw,82px)!important}.media-final-comparisons{grid-template-columns:1fr!important}.about-page .tattoo-sunmoon-vector{width:110px!important}}
