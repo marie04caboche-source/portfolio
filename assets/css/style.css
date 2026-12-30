@@ -4863,3 +4863,12 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 .tiam-shirt-side-select{display:flex;gap:8px}
 .tiam-shirt-side-select button{flex:1;padding:9px;border:1px solid #fff5;background:transparent;color:inherit;font:9px var(--mono)}
 .tiam-shirt-side-select button.is-selected{background:#d7ff36;color:#17151b}
+
+/* Rotation continue du tee-shirt : contrôle au curseur et glisser-déposer. */
+.tiam-shirt-rotation{transform:rotateY(var(--shirt-yaw,0deg))!important}
+.tiam-shirt-rotation.is-back{transform:rotateY(calc(var(--shirt-yaw,0deg) + 180deg))!important}
+.tiam-shirt-rotation.is-tilted{transform:rotateY(calc(var(--shirt-yaw,0deg) + 18deg)) rotateZ(-5deg)!important}
+.tiam-shirt-rotation.is-back.is-tilted{transform:rotateY(calc(var(--shirt-yaw,0deg) + 198deg)) rotateZ(-5deg)!important}
+.tiam-shirt-back-logo{display:block!important;left:var(--logo-x,50%);top:var(--logo-y,47%);width:var(--logo-size,34%)}
+.tiam-shirt-back-logo[hidden]{display:none!important}
+.tiam-shirt-stage{cursor:grab}.tiam-shirt-stage:active{cursor:grabbing}
