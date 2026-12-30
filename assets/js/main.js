@@ -596,6 +596,38 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     editor.querySelectorAll("[data-shirt-color]").forEach(item=>item.classList.toggle("is-selected",item.dataset.shirtColor==="#f8f8f5"));
     renderLibrary();updateLogo();
   });
+  const backLogo=editor.querySelector("[data-shirt-back-logo]");
+  const frontText=editor.querySelector("[data-shirt-text-front]");
+  const backText=editor.querySelector("[data-shirt-text-back]");
+  let activeSide="front";
+  const setSide=side=>{
+    activeSide=side;
+    editor.querySelectorAll("[data-shirt-side]").forEach(b=>b.classList.toggle("is-selected",b.dataset.shirtSide===side));
+  };
+  editor.querySelectorAll("[data-shirt-side]").forEach(button=>button.addEventListener("click",()=>setSide(button.dataset.shirtSide)));
+  library.addEventListener("click",event=>{
+    const button=event.target.closest("button");if(!button)return;
+    const image=button.querySelector("img");if(!image)return;
+    if(activeSide==="back"){backLogo.src=image.src;backLogo.hidden=false;}
+    else{applied.src=image.src;}
+  });
+  const bindRange=(selector,property,suffix)=>editor.querySelector(selector)?.addEventListener("input",event=>editor.style.setProperty(property,event.target.value+suffix));
+  bindRange("[data-shirt-hue]","--shirt-hue","deg");
+  bindRange("[data-shirt-sat]","--shirt-sat","%");
+  bindRange("[data-shirt-bright]","--shirt-bright","%");
+  const textInput=editor.querySelector("[data-shirt-text-input]");
+  const textColor=editor.querySelector("[data-shirt-text-color]");
+  const textSize=editor.querySelector("[data-shirt-text-size]");
+  const font=editor.querySelector("[data-shirt-font]");
+  const updateText=()=>{
+    const target=activeSide==="back"?backText:frontText;
+    target.textContent=textInput.value;
+    target.style.setProperty("--shirt-text-color",textColor.value);
+    target.style.setProperty("--shirt-text-size",textSize.value+"px");
+    target.style.setProperty("--shirt-font",font.value);
+  };
+  [textInput,textColor,textSize,font].forEach(input=>input?.addEventListener("input",updateText));
+  editor.querySelectorAll("[data-shirt-side]").forEach(button=>button.addEventListener("click",updateText));
   renderLibrary();updateLogo();
 })();
 
