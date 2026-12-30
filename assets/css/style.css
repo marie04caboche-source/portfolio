@@ -4902,7 +4902,7 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 
 
 /* À PROPOS — survol facile : toute l'emprise de chaque tatouage devient active. */
-.about-page .tattoo-vector{pointer-events:auto!important;cursor:pointer!important}
+.about-page .tattoo-vector{pointer-events:all!important;cursor:pointer!important}
 .about-page .tattoo-vector path,
 .about-page .tattoo-vector line,
 .about-page .tattoo-vector polyline,
