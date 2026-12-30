@@ -4758,3 +4758,65 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
  .about-page .tattoo-scorpion-vector{top:4%!important}
  .about-page .tattoo-sunmoon-vector{opacity:.42!important}
 }
+
+
+/* Ajustements de finition demandés — décembre 2026. */
+/* À propos : préserver les mots, viser les traits réels des tatouages. */
+.about-page .about-intro-grid h2{white-space:normal;overflow-wrap:normal;word-break:normal}
+.about-page .about-intro-grid h2:first-line{white-space:nowrap}
+.about-page .tattoo-vector{
+  pointer-events:visiblePainted!important;
+  overflow:visible;
+}
+.about-page .tattoo-vector path,
+.about-page .tattoo-vector line,
+.about-page .tattoo-vector polyline,
+.about-page .tattoo-vector ellipse,
+.about-page .tattoo-vector circle{
+  pointer-events:stroke!important;
+  cursor:pointer;
+  transition:filter .25s ease,stroke-width .25s ease,opacity .25s ease;
+}
+.about-page .tattoo-vector path:hover,
+.about-page .tattoo-vector line:hover,
+.about-page .tattoo-vector polyline:hover,
+.about-page .tattoo-vector ellipse:hover,
+.about-page .tattoo-vector circle:hover{
+  filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px currentColor);
+  stroke-width:2.5;
+}
+.about-page .tattoo-scorpion-vector{top:17%!important}
+.about-page .tattoo-sunmoon-vector{width:clamp(170px,21vw,275px)!important;max-height:76%!important;top:12%!important}
+@media(max-width:700px){
+ .about-page .tattoo-scorpion-vector{top:17%!important}
+ .about-page .tattoo-sunmoon-vector{width:112px!important;max-height:62%!important;top:12%!important}
+}
+/* CROUS : tailles fluides, mots insécables et contraste renforcé. */
+.crous-story-grid h2{font-size:clamp(42px,6.1vw,88px)!important;line-height:.88!important;letter-spacing:-.075em!important;overflow-wrap:normal!important;word-break:normal!important}
+.crous-story-grid h2 em{white-space:nowrap}
+.crous-section-heading>p:last-child{color:#fff!important;text-shadow:0 1px 5px #1118}
+/* Média Orléans : éviter les mots isolés et les cadrages qui coupent les affiches. */
+.media-hero h1{white-space:nowrap!important;font-size:clamp(58px,11.8vw,170px)!important;letter-spacing:-.09em!important}
+.media-intro h2 span{transform:none!important}
+.media-intro h2:hover span{transform:translateY(-7px)!important}
+.media-compare{min-height:clamp(300px,42vw,560px)!important}
+.media-compare-image img{object-fit:contain!important;padding:clamp(8px,1.5vw,20px)!important}
+.media-final-comparisons .media-compare{aspect-ratio:4/5;min-height:0!important}
+.media-final-comparisons .media-compare-image img{object-fit:contain!important;padding:6px!important}
+.media-final-kept img{height:clamp(220px,30vw,420px)!important;object-fit:contain!important;padding:10px!important}
+@media(max-width:700px){
+ .media-hero h1{font-size:clamp(48px,12vw,90px)!important}
+ .media-final-comparisons{grid-template-columns:1fr!important}
+}
+/* Galerie explorations : palettes distinctes par univers. */
+.creative-gallery-page .creative-slide[data-theme="sketch"]{--creative-accent:#9b765b;--creative-paper:#e9dfcf}
+.creative-gallery-page .creative-slide[data-theme="circus"]{--creative-accent:#d9a441;--creative-paper:#24151b}
+.creative-gallery-page .creative-slide[data-theme="croc"]{--creative-accent:#78804a;--creative-paper:#6b4a32}
+.creative-gallery-page .creative-slide[data-theme="independent"]{--creative-accent:#a7a078;--creative-paper:#e4ddc9}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{background:linear-gradient(135deg,#eee4d5,#cbbca8)}
+.creative-gallery-page .creative-slide[data-theme="circus"] .creative-art{background:radial-gradient(circle at 50% 35%,#62313a,#21131a 72%)}
+.creative-gallery-page .creative-slide[data-theme="croc"] .creative-art{background:linear-gradient(135deg,#8a6a45,#4c5635)}
+.creative-gallery-page .creative-slide[data-theme="independent"] .creative-art{background:linear-gradient(135deg,#ddd5bd,#9a987b)}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art img{filter:saturate(.88)}
+.creative-gallery-page .creative-slide[data-theme="circus"] .creative-slide-caption{color:#f0c46a}
+.creative-gallery-page .creative-slide[data-theme="croc"] .creative-slide-caption{color:#f0e2c6}
