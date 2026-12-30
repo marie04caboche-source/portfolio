@@ -4899,3 +4899,69 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 
 .about-page .about-intro-grid h2{white-space:nowrap!important;width:max-content;max-width:100%;font-size:clamp(38px,5.5vw,78px)!important;letter-spacing:-.075em!important}
 @media(max-width:700px){.about-page .about-intro-grid h2{font-size:clamp(30px,8vw,48px)!important}}
+
+
+/* À PROPOS — survol facile : toute l'emprise de chaque tatouage devient active. */
+.about-page .tattoo-vector{pointer-events:auto!important;cursor:pointer!important}
+.about-page .tattoo-vector path,
+.about-page .tattoo-vector line,
+.about-page .tattoo-vector polyline,
+.about-page .tattoo-vector circle,
+.about-page .tattoo-vector ellipse{pointer-events:none!important;transition:filter .3s ease,stroke-width .3s ease,opacity .3s ease}
+.about-page .tattoo-vector .is-tattoo-hover{filter:drop-shadow(0 0 6px #ff5e8a) drop-shadow(0 0 15px #ff5e8acc) drop-shadow(0 0 25px #d7ff3680)!important;stroke-width:2.8!important;opacity:1!important}
+.about-page .tattoo-scorpion-vector{top:27%!important}
+.about-page .tattoo-sunmoon-vector{width:clamp(145px,18vw,232px)!important;max-height:72%!important}
+@media(max-width:700px){
+ .about-page .tattoo-scorpion-vector{top:25%!important}
+ .about-page .tattoo-sunmoon-vector{width:98px!important;max-height:62%!important}
+}
+
+/* Univers alternatif : textes du héros lisibles sur le fond sombre. */
+body.alternate-universe .hero{background:#282039!important;color:#f5f1e9!important}
+body.alternate-universe .hero p,
+body.alternate-universe .hero .hero-subtitle,
+body.alternate-universe .hero .hero-description,
+body.alternate-universe .hero .hero-intro,
+body.alternate-universe .hero .hero-caption{color:#f5f1e9!important}
+body.alternate-universe .hero-title .title-first .hero-letter{color:#ff5e8a!important}
+body.alternate-universe .hero-title .title-second .hero-letter{color:#d7ff36!important}
+body.alternate-universe .intro:before,
+body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!important}
+
+/* Explorations : créer un décor de studio propre à chaque dessin, derrière l'oeuvre. */
+.creative-gallery-page .creative-slide{isolation:isolate;overflow:visible!important}
+.creative-gallery-page .creative-slide:before,
+.creative-gallery-page .creative-slide:after{content:"";position:absolute;pointer-events:none;z-index:0;transition:transform .8s ease,opacity .8s ease}
+.creative-gallery-page .creative-slide:before{inset:5% 10%;border-radius:48% 52% 42% 58% / 55% 40% 60% 45%;background:radial-gradient(ellipse at 30% 28%,color-mix(in srgb,var(--creative-accent,#9b765b) 55%,white),transparent 58%),radial-gradient(ellipse at 72% 72%,color-mix(in srgb,var(--creative-accent,#9b765b) 32%,transparent),transparent 62%);filter:blur(18px);opacity:.9;transform:rotate(-8deg) scale(1.05)}
+.creative-gallery-page .creative-slide:after{width:32%;height:28%;right:2%;top:0;border:1px solid color-mix(in srgb,var(--creative-accent,#9b765b) 75%,transparent);border-radius:50%;box-shadow:0 0 0 14px color-mix(in srgb,var(--creative-accent,#9b765b) 10%,transparent),0 0 0 30px color-mix(in srgb,var(--creative-accent,#9b765b) 7%,transparent);transform:rotate(22deg)}
+.creative-gallery-page .creative-art{position:relative;z-index:2;box-shadow:0 22px 55px #17151b28,0 0 0 9px color-mix(in srgb,var(--creative-accent,#9b765b) 13%,transparent)}
+.creative-gallery-page .creative-slide[data-theme="sketch"]{--creative-accent:#a77b54}
+.creative-gallery-page .creative-slide[data-theme="circus"]{--creative-accent:#e8b44d}
+.creative-gallery-page .creative-slide[data-theme="croc"]{--creative-accent:#9aa66a}
+.creative-gallery-page .creative-slide[data-theme="independent"]{--creative-accent:#9a8b68}
+.creative-gallery-page .creative-slide.is-active:before{transform:rotate(0) scale(1.12);opacity:1}
+.creative-gallery-page .creative-slide.is-active:after{transform:rotate(38deg) scale(1.12)}
+
+/* CROUS : hiérarchie du titre 01 et intitulé précédemment retenu pour le 02. */
+.crous-story-grid h2{font-size:clamp(50px,7.1vw,104px)!important;line-height:.88!important;letter-spacing:-.075em!important}
+.crous-section-heading h2{font-size:clamp(54px,7.5vw,108px)!important;line-height:.84!important;letter-spacing:-.08em!important}
+.crous-section-heading h2 em{white-space:nowrap!important}
+@media(max-width:700px){.crous-story-grid h2{font-size:clamp(38px,9vw,62px)!important}.crous-section-heading h2{font-size:clamp(42px,10vw,68px)!important}}
+
+/* Atelier textile : un seul volume lisible, cadre resserré, plis et palette typo étendue. */
+.tiam-shirt-workbench{grid-template-columns:minmax(260px,.82fr) minmax(360px,1.18fr)!important;align-items:start!important;gap:clamp(18px,3vw,42px)!important}
+.tiam-shirt-preview-panel{padding:10px!important;overflow:hidden}
+.tiam-shirt-stage{min-height:370px!important;height:370px!important;overflow:hidden!important}
+.tiam-shirt-rotation{width:min(100%,300px)!important;aspect-ratio:420/460!important}
+.tiam-shirt-face{inset:0!important}
+.tiam-shirt-shape{width:100%!important;height:100%!important;filter:drop-shadow(10px 15px 12px #17151b30)!important}
+.tiam-shirt-shape path:first-child{stroke:#00000018!important;stroke-width:4!important}
+.tiam-shirt-folds{fill:none!important;stroke:#00000022!important;stroke-width:2.1!important;stroke-linecap:round!important;pointer-events:none}
+.tiam-shirt-front:after,.tiam-shirt-back:after{content:"";position:absolute;inset:8% 17% 7%;pointer-events:none;background:linear-gradient(105deg,transparent 28%,#ffffff30 42%,transparent 55%),linear-gradient(0deg,#00000008,transparent 30%,#ffffff18 75%,transparent);mix-blend-mode:soft-light;z-index:2}
+.tiam-shirt-applied-logo{mix-blend-mode:normal!important;z-index:5!important}
+.tiam-shirt-text-layer{z-index:7!important}
+.tiam-shirt-text-palette{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.tiam-shirt-text-palette button{width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #17151b55;cursor:pointer}
+.tiam-shirt-text-palette button.is-selected{box-shadow:0 0 0 2px #17151b;transform:scale(1.12)}
+.tiam-shirt-extra-controls select{margin:4px 0}
+@media(max-width:850px){.tiam-shirt-workbench{grid-template-columns:1fr!important}.tiam-shirt-stage{min-height:340px!important;height:340px!important}.tiam-shirt-rotation{width:min(78vw,280px)!important}}
