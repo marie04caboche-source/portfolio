@@ -645,3 +645,15 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     }));
   });
 })();
+
+
+/* À propos : survol lumineux et précis de chaque tracé SVG, sur les cinq tatouages. */
+(() => {
+  document.querySelectorAll(".about-page .tattoo-vector").forEach(artwork => {
+    const strokes=[...artwork.querySelectorAll("path,line,polyline,circle,ellipse")];
+    strokes.forEach(stroke => {
+      stroke.addEventListener("pointerenter",()=>stroke.classList.add("is-tattoo-hover"));
+      stroke.addEventListener("pointerleave",()=>stroke.classList.remove("is-tattoo-hover"));
+    });
+  });
+})();
