@@ -565,7 +565,7 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
       const img=document.createElement("img");img.src=logo.src;img.alt=logo.name;
       button.append(img);
       button.addEventListener("click",()=>{
-        applied.src=logo.src;
+        if(activeSide==="back"){backLogo.src=logo.src;backLogo.hidden=false;}else{applied.src=logo.src;}
         library.querySelectorAll("button").forEach(item=>item.classList.remove("is-selected"));
         button.classList.add("is-selected");
       });
@@ -609,12 +609,6 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     editor.querySelectorAll("[data-shirt-side]").forEach(b=>b.classList.toggle("is-selected",b.dataset.shirtSide===side));
   };
   editor.querySelectorAll("[data-shirt-side]").forEach(button=>button.addEventListener("click",()=>setSide(button.dataset.shirtSide)));
-  library.addEventListener("click",event=>{
-    const button=event.target.closest("button");if(!button)return;
-    const image=button.querySelector("img");if(!image)return;
-    if(activeSide==="back"){backLogo.src=image.src;backLogo.hidden=false;}
-    else{applied.src=image.src;}
-  });
   const bindRange=(selector,property,suffix)=>editor.querySelector(selector)?.addEventListener("input",event=>editor.style.setProperty(property,event.target.value+suffix));
   bindRange("[data-shirt-hue]","--shirt-hue","deg");
   bindRange("[data-shirt-sat]","--shirt-sat","%");
