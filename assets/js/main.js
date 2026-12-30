@@ -625,6 +625,11 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     target.style.setProperty("--shirt-font",font.value);
   };
   [textInput,textColor,textSize,font].forEach(input=>input?.addEventListener("input",updateText));
+  editor.querySelectorAll("[data-shirt-text-swatch]").forEach(button=>button.addEventListener("click",()=>{
+    textColor.value=button.dataset.shirtTextSwatch;
+    editor.querySelectorAll("[data-shirt-text-swatch]").forEach(item=>item.classList.toggle("is-selected",item===button));
+    updateText();
+  }));
   editor.querySelectorAll("[data-shirt-side]").forEach(button=>button.addEventListener("click",updateText));
   renderLibrary();updateLogo();
 })();
@@ -652,38 +657,16 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     applyAlternateUniverse(enabled);
   });
 
-/* Soleil-lune : dessin progressif des traits au survol du tracé lui-même. */
-(() => {
-  const artwork=document.querySelector(".tattoo-sunmoon-vector");
-  if(!artwork)return;
-  const strokes=[...artwork.querySelectorAll("path,line,polyline,circle,ellipse")];
-  const lengths=strokes.map(shape=>{
-    try{return typeof shape.getTotalLength==="function"?shape.getTotalLength():0;}catch(_){return 0;}
-  });
-  artwork.addEventListener("pointerover",(event)=>{
-    if(artwork.contains(event.relatedTarget))return;
-    strokes.forEach((shape,index)=>{
-      const length=lengths[index];if(!length)return;
-      shape.style.transition="none";
-      shape.style.strokeDasharray=length+" "+length;
-      shape.style.strokeDashoffset=String(length);
-    });
-    void artwork.getBoundingClientRect().width;
-    requestAnimationFrame(()=>strokes.forEach(shape=>{
-      shape.style.transition="stroke-dashoffset 1.15s cubic-bezier(.2,.7,.2,1)";
-      shape.style.strokeDashoffset="0";
-    }));
-  });
-})();
-
-
-/* À propos : survol lumineux et précis de chaque tracé SVG, sur les cinq tatouages. */
+/* À propos : zone de survol élargie à l'emprise de chaque illustration.
+   Dès l'entrée dans la zone du tatouage, tout son tracé s'illumine. */
 (() => {
   document.querySelectorAll(".about-page .tattoo-vector").forEach(artwork => {
     const strokes=[...artwork.querySelectorAll("path,line,polyline,circle,ellipse")];
-    strokes.forEach(stroke => {
-      stroke.addEventListener("pointerenter",()=>stroke.classList.add("is-tattoo-hover"));
-      stroke.addEventListener("pointerleave",()=>stroke.classList.remove("is-tattoo-hover"));
-    });
+    const illuminate=()=>strokes.forEach(stroke=>stroke.classList.add("is-tattoo-hover"));
+    const dim=()=>strokes.forEach(stroke=>stroke.classList.remove("is-tattoo-hover"));
+    artwork.addEventListener("pointerenter",illuminate);
+    artwork.addEventListener("pointerleave",dim);
+    artwork.addEventListener("focus",illuminate);
+    artwork.addEventListener("blur",dim);
   });
 })();
