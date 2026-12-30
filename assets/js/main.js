@@ -591,15 +591,19 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   });
   editor.querySelector("[data-shirt-rotate]").addEventListener("click",()=>rotation.classList.toggle("is-tilted"));
   editor.querySelector("[data-shirt-reset]").addEventListener("click",()=>{
-    edition.value="18";editor.style.setProperty("--shirt-color","#f8f8f5");rotation.classList.remove("is-back","is-tilted");
+    edition.value="18";editor.style.setProperty("--shirt-color","#f8f8f5");rotation.classList.remove("is-back","is-tilted");rotation.style.setProperty("--shirt-yaw","0deg");if(yaw)yaw.value="0";if(backLogo){backLogo.hidden=true;backLogo.removeAttribute("src");}frontText.textContent="";backText.textContent="";
     size.value="34";x.value="50";y.value="47";viewLabel.textContent="FACE AVANT";
     editor.querySelectorAll("[data-shirt-color]").forEach(item=>item.classList.toggle("is-selected",item.dataset.shirtColor==="#f8f8f5"));
     renderLibrary();updateLogo();
   });
+  const yaw=editor.querySelector("[data-shirt-yaw]");
+  const stage=editor.querySelector(".tiam-shirt-stage");
   const backLogo=editor.querySelector("[data-shirt-back-logo]");
   const frontText=editor.querySelector("[data-shirt-text-front]");
   const backText=editor.querySelector("[data-shirt-text-back]");
   let activeSide="front";
+  if(yaw){yaw.addEventListener("input",()=>{rotation.style.setProperty("--shirt-yaw",yaw.value+"deg");rotation.classList.remove("is-back","is-tilted");viewLabel.textContent=yaw.value>=90&&yaw.value<=270?"ROTATION / DOS":"ROTATION / FACE";});}
+  if(stage){let dragging=false,startX=0,startYaw=0;stage.addEventListener("pointerdown",event=>{dragging=true;startX=event.clientX;startYaw=Number(yaw?.value||0);stage.setPointerCapture(event.pointerId);});stage.addEventListener("pointermove",event=>{if(!dragging||!yaw)return;const value=(startYaw+(event.clientX-startX)*.85+360)%360;yaw.value=String(Math.round(value));yaw.dispatchEvent(new Event("input"));});stage.addEventListener("pointerup",()=>dragging=false);stage.addEventListener("pointercancel",()=>dragging=false);}
   const setSide=side=>{
     activeSide=side;
     editor.querySelectorAll("[data-shirt-side]").forEach(b=>b.classList.toggle("is-selected",b.dataset.shirtSide===side));
