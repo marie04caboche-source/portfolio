@@ -4896,3 +4896,6 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 @keyframes assises-turbine-drift{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-10px) rotate(1deg)}}
 @keyframes assises-flow-pulse{from{opacity:.35;transform:translateX(-5px)}to{opacity:.9;transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){.assises-world .energy-sun,.assises-world .energy-turbine,.assises-world .energy-flow{animation:none!important}}
+
+.about-page .about-intro-grid h2{white-space:nowrap!important;width:max-content;max-width:100%;font-size:clamp(38px,5.5vw,78px)!important;letter-spacing:-.075em!important}
+@media(max-width:700px){.about-page .about-intro-grid h2{font-size:clamp(30px,8vw,48px)!important}}
