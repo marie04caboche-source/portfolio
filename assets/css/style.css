@@ -4872,3 +4872,27 @@ body.alternate-universe .about-toolbox .about-skills{color:#171321!important}
 .tiam-shirt-back-logo{display:block!important;left:var(--logo-x,50%);top:var(--logo-y,47%);width:var(--logo-size,34%)}
 .tiam-shirt-back-logo[hidden]{display:none!important}
 .tiam-shirt-stage{cursor:grab}.tiam-shirt-stage:active{cursor:grabbing}
+
+/* Nom d’accueil : nuances individuelles, tout en gardant l’animation lettre par lettre. */
+.hero-title .title-first .hero-letter:nth-child(5n+1){color:#f05c8d}
+.hero-title .title-first .hero-letter:nth-child(5n+2){color:#f1b83e}
+.hero-title .title-first .hero-letter:nth-child(5n+3){color:#68b8a2}
+.hero-title .title-first .hero-letter:nth-child(5n+4){color:#7d83ee}
+.hero-title .title-first .hero-letter:nth-child(5n){color:#f08b56}
+.hero-title .title-second .hero-letter:nth-child(4n+1){color:#7d83ee}
+.hero-title .title-second .hero-letter:nth-child(4n+2){color:#f05c8d}
+.hero-title .title-second .hero-letter:nth-child(4n+3){color:#f1b83e}
+.hero-title .title-second .hero-letter:nth-child(4n){color:#68b8a2}
+.hero-title .hero-letter{transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+/* Assises : donner plus de mouvement à la page sans ajouter de décor parasite. */
+.assises-world .energy-sun{animation:assises-sun-breathe 5s ease-in-out infinite alternate}
+.assises-world .energy-turbine{animation:assises-turbine-drift 7s ease-in-out infinite alternate}
+.assises-world .energy-flow{animation:assises-flow-pulse 4.5s ease-in-out infinite alternate}
+.assises-world .detail-cover{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.assises-world .detail-cover:hover{transform:translateY(-8px) rotate(-.6deg);filter:drop-shadow(0 22px 28px #17151b24)}
+.assises-world .detail-info>div{transition:transform .35s ease,background .35s ease}
+.assises-world .detail-info>div:hover{transform:translateY(-5px);background:#ffffff18}
+@keyframes assises-sun-breathe{from{transform:scale(.94);filter:drop-shadow(0 0 12px #f4c84b55)}to{transform:scale(1.06);filter:drop-shadow(0 0 28px #f4c84b99)}}
+@keyframes assises-turbine-drift{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-10px) rotate(1deg)}}
+@keyframes assises-flow-pulse{from{opacity:.35;transform:translateX(-5px)}to{opacity:.9;transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.assises-world .energy-sun,.assises-world .energy-turbine,.assises-world .energy-flow{animation:none!important}}
