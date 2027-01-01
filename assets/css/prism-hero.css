@@ -110,7 +110,7 @@
 .mc-shape-ring{width:min(82vw,960px);aspect-ratio:1;border:2px solid #4d63ff;border-radius:50%;left:-24%;bottom:-56%;transform:scale(.2) rotate(35deg);animation:mc-ring-in 1.35s cubic-bezier(.16,1,.3,1) .08s both}
 .mc-shape-bar{height:clamp(12px,2.1vw,30px);background:#ff5e8a;transform-origin:center}
 .mc-bar-one{width:125vw;left:-12%;top:27%;transform:rotate(-31deg) scaleX(0);animation:mc-bar-in .9s cubic-bezier(.7,0,.2,1) .16s both}
-.mc-bar-two{width:100vw;right:-20%;bottom:21%;height:clamp(5px,.7vw,10px);background:#d7ff36;transform:rotate(22deg) scaleX(0);animation:mc-bar-in .95s cubic-bezier(.7,0,.2,1) .27s both}
+.mc-bar-two{width:100vw;right:-20%;bottom:21%;height:clamp(5px,.7vw,10px);background:#d7ff36;transform:rotate(22deg) scaleX(0);animation:mc-bar-two-in .95s cubic-bezier(.7,0,.2,1) .27s both}
 .mc-shape-frame{width:min(45vw,540px);height:min(45vw,540px);border:clamp(5px,.8vw,11px) solid #f4f0e8;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg) scale(.05);animation:mc-frame-in .9s cubic-bezier(.16,1,.3,1) .22s both}
 .mc-shape-cross{width:clamp(32px,5vw,70px);aspect-ratio:1;right:13%;top:22%;background:#4d63ff;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);transform:rotate(-90deg) scale(0);animation:mc-cross-in .65s cubic-bezier(.16,1,.3,1) .52s both}
 .mc-intro-mark{position:relative;z-index:3;display:flex;align-items:center;gap:.04em;font:800 clamp(120px,24vw,330px)/.72 Manrope,sans-serif;letter-spacing:-.14em;color:#f4f0e8;transform:scale(.55) rotate(-8deg);opacity:0;mix-blend-mode:difference;animation:mc-mark-arrive .78s cubic-bezier(.16,1,.3,1) .3s forwards}
@@ -121,6 +121,7 @@
 @keyframes mc-disc-in{to{transform:scale(1) rotate(0)}}
 @keyframes mc-ring-in{to{transform:scale(1) rotate(0)}}
 @keyframes mc-bar-in{to{transform:rotate(-31deg) scaleX(1)}}
+@keyframes mc-bar-two-in{to{transform:rotate(22deg) scaleX(1)}}
 @keyframes mc-frame-in{to{transform:translate(-50%,-50%) rotate(0) scale(1)}}
 @keyframes mc-cross-in{to{transform:rotate(0) scale(1)}}
 @keyframes mc-mark-arrive{to{opacity:1;transform:scale(1) rotate(0)}}
