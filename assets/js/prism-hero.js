@@ -41,8 +41,8 @@
  const isRefresh=navigation&&navigation.type==="reload";
  if(reduce||!isRefresh){intro.remove();return;}
  intro.classList.add("is-playing");
- window.setTimeout(()=>intro.classList.add("is-leaving"),2580);
- window.setTimeout(()=>intro.remove(),3200);
+ window.setTimeout(()=>intro.classList.add("is-leaving"),3520);
+ window.setTimeout(()=>intro.remove(),4320);
 })();
 
 /* Assises: reveal key figures, animate a reading timeline and alternate chapter rhythm. */
