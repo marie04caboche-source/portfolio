@@ -32,12 +32,14 @@
 })();
 
 
-/* Homepage opening: replay on every fresh page load, never on in-page navigation. */
+/* Homepage opening: play only for an explicit browser refresh, not internal navigation. */
 (() => {
  const intro=document.querySelector("[data-mc-intro]");
  if(!intro)return;
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(reduce){intro.remove();return;}
+ const navigation=performance.getEntriesByType("navigation")[0];
+ const isRefresh=navigation&&navigation.type==="reload";
+ if(reduce||!isRefresh){intro.remove();return;}
  intro.classList.add("is-playing");
  window.setTimeout(()=>intro.classList.add("is-leaving"),2580);
  window.setTimeout(()=>intro.remove(),3200);
