@@ -493,10 +493,56 @@ layout: default
         <div class="tiam-shirt-stage">
           <div class="tiam-shirt-rotation" data-shirt-rotation>
             <div class="tiam-shirt-face tiam-shirt-front">
-              <svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Tee-shirt blanc vierge"><path d="M126 42 165 22Q210 47 255 22L294 42 390 112 344 190 300 158 300 430Q210 450 120 430L120 158 76 190 30 112Z" fill="#f8f8f5" stroke="#d7d7d2" stroke-width="5" stroke-linejoin="round"/><path d="M165 22Q210 85 255 22" fill="none" stroke="#d7d7d2" stroke-width="5"/><path d="M120 158 76 190M300 158 344 190" fill="none" stroke="#deded9" stroke-width="3"/><path class="tiam-shirt-folds" d="M126 42 Q112 92 120 158 M294 42 Q308 92 300 158 M120 158 Q145 180 158 208 M300 158 Q275 180 262 208 M160 205 Q210 218 260 205 M145 245 Q210 260 275 245 M150 320 Q210 332 270 320 M165 385 Q210 394 255 385" /><path class="tiam-shirt-folds" d="M126 42 Q112 92 120 158 M294 42 Q308 92 300 158 M120 158 Q145 180 158 208 M300 158 Q275 180 262 208 M160 205 Q210 218 260 205 M145 245 Q210 260 275 245 M150 320 Q210 332 270 320 M165 385 Q210 394 255 385" /></svg>
+              <svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Aperçu réaliste du tee-shirt, face avant">
+ <defs>
+  <linearGradient id="shirt-front-fabric" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#fff" stop-opacity=".3"/><stop offset=".48" stop-color="#777" stop-opacity=".09"/><stop offset=".72" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#777" stop-opacity=".16"/></linearGradient>
+  <linearGradient id="shirt-front-shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".15" stop-color="#fff" stop-opacity=".08"/><stop offset=".82" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".17"/></linearGradient>
+  <linearGradient id="shirt-sleeve-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#777" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+  <filter id="shirt-fabric-grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="12"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .055"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+  <clipPath id="shirt-front-clip"><path d="M126 42 165 22Q210 48 255 22L294 42 390 112 344 190 300 158 300 430Q210 448 120 430L120 158 76 190 30 112Z"/></clipPath>
+ </defs>
+ <path d="M126 42 165 22Q210 48 255 22L294 42 390 112 344 190 300 158 300 430Q210 448 120 430L120 158 76 190 30 112Z" fill="var(--shirt-color,#f8f8f5)" stroke="#777" stroke-opacity=".22" stroke-width="2.2" stroke-linejoin="round"/>
+ <g clip-path="url(#shirt-front-clip)">
+  <rect x="25" y="18" width="370" height="435" fill="url(#shirt-front-fabric)"/>
+  <path d="M126 42Q112 90 120 158L120 430M294 42Q308 90 300 158L300 430" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="13"/>
+  <path d="M30 112 76 190 120 158M390 112 344 190 300 158" fill="url(#shirt-sleeve-shade)" opacity=".7"/>
+  <path d="M160 205Q210 219 260 205M145 245Q210 260 275 245M150 320Q210 334 270 320M165 385Q210 394 255 385" fill="none" stroke="#555" stroke-opacity=".13" stroke-width="7"/>
+  <path d="M161 208Q210 222 259 208M146 247Q210 263 274 247M151 322Q210 336 269 322M166 387Q210 396 254 387" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M126 42Q111 92 120 158M294 42Q309 92 300 158M120 158Q144 180 158 208M300 158Q276 180 262 208" fill="none" stroke="#555" stroke-opacity=".22" stroke-width="1.5"/>
+  <path d="M120 424Q210 442 300 424" fill="none" stroke="#777" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M125 430Q210 447 295 430" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <path d="M35 113Q55 147 76 184M385 113Q365 147 344 184" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M165 22Q210 85 255 22" fill="none" stroke="#777" stroke-opacity=".42" stroke-width="10"/>
+  <path d="M169 25Q210 76 251 25" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/>
+  <path d="M177 29Q210 67 243 29" fill="none" stroke="#777" stroke-opacity=".35" stroke-width="1.2"/>
+  <rect x="25" y="18" width="370" height="435" fill="url(#shirt-front-shadow)"/>
+ </g>
+ <path d="M126 42 165 22Q210 48 255 22L294 42 390 112 344 190 300 158 300 430Q210 448 120 430L120 158 76 190 30 112Z" fill="none" stroke="#777" stroke-opacity=".22" stroke-width="2"/>
+ <path d="M126 42Q112 92 120 158M294 42Q308 92 300 158M120 158L76 190M300 158L344 190" fill="none" stroke="#555" stroke-opacity=".32" stroke-width="1.5"/>
+</svg>
               <img class="tiam-shirt-applied-logo" data-shirt-applied-logo src="{{ '/projets-a-deposer/03-tiam/18e-edition/01-logos/Logo%20final.png' | relative_url }}" alt="Logo appliqué sur le tee-shirt"><span class="tiam-shirt-text-layer" data-shirt-text-front></span>
             </div>
-            <div class="tiam-shirt-face tiam-shirt-back"><svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Dos du tee-shirt blanc"><path d="M126 42 165 22Q210 47 255 22L294 42 390 112 344 190 300 158 300 430Q210 450 120 430L120 158 76 190 30 112Z" fill="#f8f8f5" stroke="#d7d7d2" stroke-width="5" stroke-linejoin="round"/><path d="M165 22Q210 78 255 22" fill="none" stroke="#d7d7d2" stroke-width="5"/></svg><img class="tiam-shirt-applied-logo tiam-shirt-back-logo" data-shirt-back-logo alt="Logo au dos du tee-shirt" hidden><span class="tiam-shirt-text-layer" data-shirt-text-back></span></div>
+            <div class="tiam-shirt-face tiam-shirt-back"><svg class="tiam-shirt-shape" viewBox="0 0 420 460" role="img" aria-label="Aperçu réaliste du tee-shirt, face arrière">
+ <defs>
+  <linearGradient id="shirt-back-fabric" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".3" stop-color="#777" stop-opacity=".08"/><stop offset=".63" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#555" stop-opacity=".12"/></linearGradient>
+  <linearGradient id="shirt-back-shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".2" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  <clipPath id="shirt-back-clip"><path d="M126 42 165 22Q210 48 255 22L294 42 390 112 344 190 300 158 300 430Q210 448 120 430L120 158 76 190 30 112Z"/></clipPath>
+ </defs>
+ <path d="M126 42 165 22Q210 48 255 22L294 42 390 112 344 190 300 158 300 430Q210 448 120 430L120 158 76 190 30 112Z" fill="var(--shirt-color,#f8f8f5)" stroke="#777" stroke-opacity=".22" stroke-width="2.2" stroke-linejoin="round"/>
+ <g clip-path="url(#shirt-back-clip)">
+  <rect x="25" y="18" width="370" height="435" fill="url(#shirt-back-fabric)"/>
+  <path d="M126 42Q112 92 120 158L120 430M294 42Q308 92 300 158L300 430" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="12"/>
+  <path d="M30 112 76 190 120 158M390 112 344 190 300 158" fill="none" stroke="#777" stroke-opacity=".12" stroke-width="9"/>
+  <path d="M145 220Q210 239 275 220M150 302Q210 319 270 302M165 380Q210 390 255 380" fill="none" stroke="#555" stroke-opacity=".12" stroke-width="8"/>
+  <path d="M147 222Q210 240 273 222M152 304Q210 321 268 304M167 382Q210 392 253 382" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M165 22Q210 78 255 22" fill="none" stroke="#777" stroke-opacity=".35" stroke-width="8"/>
+  <path d="M169 25Q210 70 251 25" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M120 424Q210 442 300 424" fill="none" stroke="#777" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M125 430Q210 447 295 430" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <rect x="25" y="18" width="370" height="435" fill="url(#shirt-back-shadow)"/>
+ </g>
+ <path d="M126 42 165 22Q210 48 255 22L294 42 390 112 344 190 300 158 300 430Q210 448 120 430L120 158 76 190 30 112Z" fill="none" stroke="#777" stroke-opacity=".22" stroke-width="2"/>
+</svg><img class="tiam-shirt-applied-logo tiam-shirt-back-logo" data-shirt-back-logo alt="Logo au dos du tee-shirt" hidden><span class="tiam-shirt-text-layer" data-shirt-text-back></span></div>
           </div>
         </div>
         <div class="tiam-shirt-preview-foot"><span>APERÇU PERSONNALISABLE</span><span data-shirt-view-label>FACE AVANT</span></div>
