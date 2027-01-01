@@ -5213,3 +5213,7 @@ body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!imp
 .theme-tiam .tiam-shirt-rotation{filter:drop-shadow(0 30px 32px rgba(20,22,25,.27))!important}
 .theme-tiam .tiam-shirt-shape{filter:drop-shadow(0 8px 11px rgba(0,0,0,.12))!important}
 .theme-tiam .tiam-shirt-face:after{opacity:.9!important}
+
+
+/* À propos — garder le trait d'origine au survol : seul le halo coloré évolue. */
+.about-page .tattoo-vector:not(.tattoo-sunmoon-vector) .is-tattoo-hover{stroke-width:1!important}
