@@ -171,7 +171,7 @@ layout: default
     <div class="crous-story-ribbon"><span>UNE IDÉE PREND FORME</span><b>✳</b><span>UN VISUEL ATTIRE L’ŒIL</span><b>✳</b><span>UN ÉVÉNEMENT RASSEMBLE</span><b>✳</b><span>LE LIEN SE CRÉE</span></div>
   </section>
   <section class="crous-missions">
-    <div class="crous-section-heading"><p class="crous-kicker"><span></span> 02 / SUR LE TERRAIN</p><h2>FAIRE VIVRE<br><em>LA RÉSIDENCE.</em></h2><p>Un rôle au croisement de l’animation, de la culture et de la communication.</p></div>
+    <div class="crous-section-heading"><p class="crous-kicker"><span></span> 02 / SUR LE TERRAIN</p><h2>FAIRE VIVRE,<br><em>FAIRE ENSEMBLE.</em></h2><p>Un rôle au croisement de l’animation, de la culture et de la communication.</p></div>
     <div class="crous-mission-grid">
       <article class="crous-mission-card crous-mission-orange"><span>01 / ANIMER</span><img class="crous-mission-image" src="{{ '/projets-a-deposer/02-crous/04-photos-animations/Animation%202.png' | relative_url }}" alt="Animation organisée à la résidence"><strong>Créer des<br>occasions de<br>se rencontrer.</strong><p>Imaginer et organiser des temps de rencontre pour faire vivre la résidence et encourager les échanges entre étudiants.</p><i>✳</i></article>
       <article class="crous-mission-card crous-mission-blue"><span>02 / CULTIVER</span><img class="crous-mission-image" src="{{ '/projets-a-deposer/02-crous/04-photos-animations/Expo.jpeg' | relative_url }}" alt="Exposition organisée au CROUS"><strong>Faire place<br>aux projets<br>culturels.</strong><p>Contribuer à la programmation culturelle et proposer des activités qui donnent envie de participer.</p><i>✳</i></article>
@@ -502,11 +502,14 @@ layout: default
         <div class="tiam-shirt-preview-foot"><span>APERÇU PERSONNALISABLE</span><span data-shirt-view-label>FACE AVANT</span></div>
       </div>
       <div class="tiam-shirt-controls">
-        <div class="tiam-shirt-control-block">
+        <details class="tiam-control-accordion"><summary>01 / ÉDITION</summary>
+<div class="tiam-shirt-control-block">
           <label for="tiam-shirt-edition">01 / ÉDITION</label>
           <select id="tiam-shirt-edition" data-shirt-edition><option value="18">18e édition · 2025</option><option value="19">19e édition · 2026</option></select>
         </div>
-        <div class="tiam-shirt-control-block">
+</details>
+        <details class="tiam-control-accordion"><summary>02 / COULEUR DU TEE-SHIRT</summary>
+<div class="tiam-shirt-control-block">
           <span class="tiam-shirt-control-label">02 / COULEUR DU TEE-SHIRT</span>
           <div class="tiam-shirt-colors" role="group" aria-label="Couleur du tee-shirt">
             <button type="button" class="is-selected" data-shirt-color="#f8f8f5" aria-label="Blanc" title="Blanc" style="--swatch:#f8f8f5"></button>
@@ -521,12 +524,16 @@ layout: default
             <button type="button" data-shirt-color="#355e4b" aria-label="Vert forêt" title="Vert forêt" style="--swatch:#355e4b"></button>
             <button type="button" data-shirt-color="#c94747" aria-label="Rouge" title="Rouge" style="--swatch:#c94747"></button>
           </div>
+</details>
         </div>
-        <div class="tiam-shirt-control-block">
+        <details class="tiam-control-accordion"><summary>03 / BIBLIOTHÈQUE DE LOGOS</summary>
+<div class="tiam-shirt-control-block">
           <span class="tiam-shirt-control-label">03 / BIBLIOTHÈQUE DE LOGOS</span>
           <div class="tiam-shirt-logo-library" data-shirt-logo-library aria-label="Choisir un logo"></div>
+</details>
         </div>
-        <div class="tiam-shirt-control-block tiam-shirt-sliders">
+        <details class="tiam-control-accordion"><summary>04 / TAILLE & PLACEMENT</summary>
+<div class="tiam-shirt-control-block tiam-shirt-sliders">
           <label for="tiam-shirt-size">TAILLE DU LOGO <output data-shirt-size-output>34 %</output></label>
           <input id="tiam-shirt-size" data-shirt-size type="range" min="15" max="58" value="34">
           <label for="tiam-shirt-x">POSITION HORIZONTALE <output data-shirt-x-output>50 %</output></label>
@@ -534,10 +541,13 @@ layout: default
           <label for="tiam-shirt-y">POSITION VERTICALE <output data-shirt-y-output>47 %</output></label>
           <input id="tiam-shirt-y" data-shirt-y type="range" min="25" max="75" value="47">
         </div>
-                <div class="tiam-shirt-extra-controls">
+</details>
+                <details class="tiam-control-accordion"><summary>05 / FACE, ROTATION & TEXTE</summary>
+<div class="tiam-shirt-extra-controls">
           <span>04 / PLACEMENT DU LOGO</span>
           <div class="tiam-shirt-side-select"><button type="button" class="is-selected" data-shirt-side="front">DEVANT</button><button type="button" data-shirt-side="back">DOS</button></div>
-          <label for="tiam-shirt-hue">TEINTE DU TISSU</label><input id="tiam-shirt-hue" data-shirt-hue type="range" min="0" max="360" value="0">
+</details>
+          
           <label for="tiam-shirt-sat">SATURATION</label><input id="tiam-shirt-sat" data-shirt-sat type="range" min="0" max="200" value="100">
           <label for="tiam-shirt-bright">LUMINOSITÉ</label><input id="tiam-shirt-bright" data-shirt-bright type="range" min="50" max="150" value="100">
           <label for="tiam-shirt-yaw">ROTATION 3D · 360°</label><input id="tiam-shirt-yaw" data-shirt-yaw type="range" min="0" max="360" value="0"><span>05 / AJOUTER UN TEXTE</span>
