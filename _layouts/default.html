@@ -9,21 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20270101-review-01">
-  <link rel="stylesheet" href="{{ '/assets/css/prism-hero.css' | relative_url }}?v=20270101-mc-design-01">
+  <link rel="stylesheet" href="{{ '/assets/css/prism-hero.css' | relative_url }}?v=20270101-mc-design-02">
 </head>
 <body class="{% if page.title == "Contact" %}is-contact-page {% endif %}{% if page.title contains 'Média Orléans' %}theme-media{% elsif page.title contains 'TIAM' %}theme-tiam{% elsif page.title contains 'CROUS' or page.title contains 'Faire vivre la résidence' %}theme-crous{% elsif page.title contains 'Explorations' %}theme-explorations{% endif %}">
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-lens" aria-hidden="true"></div> 
   {% if page.title == "Accueil" %}
   <div class="mc-intro" data-mc-intro aria-hidden="true">
-    <div class="mc-intro-graphic">
-      <span class="mc-shape mc-shape-disc"></span>
-      <span class="mc-shape mc-shape-ring"></span>
-      <span class="mc-shape mc-shape-bar mc-bar-one"></span>
-      <span class="mc-shape mc-shape-bar mc-bar-two"></span>
-      <span class="mc-shape mc-shape-frame"></span>
-      <span class="mc-shape mc-shape-cross"></span>
+    <div class="mc-intro-grid"></div>
+    <div class="mc-intro-composition">
+      <span class="mc-panel mc-panel-yellow"></span>
+      <span class="mc-panel mc-panel-blue"></span>
+      <span class="mc-panel mc-panel-pink"></span>
+      <span class="mc-orbit mc-orbit-one"></span>
+      <span class="mc-orbit mc-orbit-two"></span>
+      <span class="mc-cut mc-cut-one"></span>
+      <span class="mc-cut mc-cut-two"></span>
+      <span class="mc-intro-frame"></span>
+      <span class="mc-intro-cross mc-cross-a"></span>
+      <span class="mc-intro-cross mc-cross-b"></span>
     </div>
-    <div class="mc-intro-mark"><span>MC</span><i>✳</i></div>
+    <div class="mc-intro-mark"><span>M</span><span>C</span></div>
+    <div class="mc-intro-index"><i></i><i></i><i></i><i></i></div>
   </div>
   {% endif %}
   <header class="site-nav">
@@ -33,6 +39,6 @@
   </header>
   {{ content }}
   <script src="{{ '/assets/js/main.js' | relative_url }}?v=20270101-review-01"></script>
-  <script src="{{ '/assets/js/prism-hero.js' | relative_url }}?v=20270101-mc-design-01"></script>
+  <script src="{{ '/assets/js/prism-hero.js' | relative_url }}?v=20270101-mc-design-02"></script>
 </body>
 </html>
