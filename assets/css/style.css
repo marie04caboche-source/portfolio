@@ -5012,3 +5012,47 @@ body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!imp
 .tiam-shirt-stage{height:clamp(360px,39vw,500px)!important;min-height:0!important}
 .tiam-shirt-rotation{width:min(100%,340px)!important}
 @media(max-width:850px){.tiam-shirt-preview-panel{position:relative;top:auto}.tiam-shirt-stage{height:350px!important}.tiam-shirt-workbench{grid-template-columns:1fr!important}}
+
+
+/* Assises — new motion and alternating editorial rhythm. Existing energy-scene artwork is untouched. */
+.assises-world .assises-keyfigures{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,4vw,58px);width:min(1120px,84%);margin:clamp(55px,9vw,125px) auto clamp(65px,10vw,145px);padding:28px 0;border-top:1px solid rgba(239,244,232,.28);border-bottom:1px solid rgba(239,244,232,.28)}
+.assises-world .assises-keyfigure{display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.assises-world .assises-keyfigure.is-in-view{opacity:1;transform:none}
+.assises-world .assises-keyfigure strong{font:800 clamp(48px,7vw,88px)/.9 var(--display);letter-spacing:-.08em;color:var(--a-lime,#d7ff36)}
+.assises-world .assises-keyfigure span{font:10px/1.5 var(--mono);letter-spacing:.11em;color:var(--a-cream);max-width:180px}
+.assises-world .detail-body{position:relative;isolation:isolate;padding:0 clamp(24px,8vw,130px)}
+.assises-world .assises-chapter{position:relative;width:min(760px,76%);margin:clamp(65px,9vw,125px) 0;opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.assises-world .assises-chapter.is-in-view{opacity:1;transform:none}
+.assises-world .assises-chapter.chapter-left{margin-left:2%}
+.assises-world .assises-chapter.chapter-right{margin-left:auto;margin-right:2%}
+.assises-world .assises-chapter h2{max-width:13ch;margin:0 0 28px;font-size:clamp(28px,4vw,52px);line-height:1.04;letter-spacing:-.055em}
+.assises-world .assises-chapter p,.assises-world .assises-chapter ul{max-width:64ch}
+.assises-world .assises-chapter .assises-photo{width:min(72%,480px);margin-top:34px;margin-bottom:42px}
+.assises-world .assises-chapter .assises-photo.photo-right{margin-left:auto}
+.assises-world .assises-chapter .assises-photo.photo-left{margin-left:0;margin-right:auto}
+.assises-world .assises-reading-rail{position:absolute;z-index:-1;left:50%;top:0;bottom:0;width:1px;background:rgba(239,244,232,.16);transform:translateX(-50%);pointer-events:none}
+.assises-world .assises-reading-rail span{display:block;width:2px;height:100%;background:var(--a-lime,#d7ff36);transform:scaleY(0);transform-origin:top;box-shadow:0 0 12px rgba(215,255,54,.38)}
+.assises-world .assises-chapter:before{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:var(--a-lime,#d7ff36);box-shadow:0 0 0 6px rgba(215,255,54,.1);opacity:.85}
+.assises-world .chapter-left:before{right:-9.2vw}.assises-world .chapter-right:before{left:-9.2vw}
+.assises-world .assises-chapter:nth-of-type(3n+1) h2{color:var(--a-lime,#d7ff36)}
+.assises-world .assises-chapter:nth-of-type(3n+2) h2{color:var(--a-cream,#f2f0e5)}
+.assises-world .assises-chapter:nth-of-type(3n) h2{color:#70d9ce}
+.assises-world .assises-chapter .assises-photo img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease;transform-origin:center}
+.assises-world .assises-chapter .assises-photo:hover img{transform:scale(1.025);filter:saturate(1.08)}
+.assises-world .assises-chapter .assises-photo figcaption{transition:opacity .35s ease,transform .35s ease;transform:translateY(5px);opacity:.7}
+.assises-world .assises-chapter .assises-photo:hover figcaption{opacity:1;transform:none}
+.assises-world .assises-chapter .assises-photo.photo-right img{box-shadow:9px 9px 0 rgba(112,217,206,.13)}
+.assises-world .assises-chapter .assises-photo.photo-left img{box-shadow:-9px 9px 0 rgba(215,255,54,.12)}
+@media(max-width:760px){
+ .assises-world .assises-keyfigures{width:88%;gap:12px;margin:55px auto 70px;padding:20px 0}
+ .assises-world .assises-keyfigure strong{font-size:clamp(38px,11vw,60px)}
+ .assises-world .assises-keyfigure span{font-size:8px;letter-spacing:.06em}
+ .assises-world .detail-body{padding:0 22px 0 34px}
+ .assises-world .assises-chapter{width:100%;margin:65px 0}
+ .assises-world .assises-chapter.chapter-left,.assises-world .assises-chapter.chapter-right{margin-left:0;margin-right:0}
+ .assises-world .assises-reading-rail{left:10px}
+ .assises-world .assises-chapter:before{left:-28px!important;right:auto!important}
+ .assises-world .assises-chapter .assises-photo,.assises-world .assises-chapter .assises-photo.photo-small{width:82%;margin:28px 0 38px}
+ .assises-world .assises-chapter .assises-photo.photo-right{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.assises-world .assises-keyfigure,.assises-world .assises-chapter{opacity:1;transform:none;transition:none}.assises-world .assises-chapter .assises-photo img{transition:none}}
