@@ -5232,12 +5232,12 @@ body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!imp
 .creative-gallery-page .creative-slide.is-before{opacity:.34!important;visibility:visible!important;pointer-events:none!important;filter:blur(1px)!important;transform:translateX(-84%) scale(.76)!important;z-index:2!important}
 .creative-gallery-page .creative-slide.is-after{opacity:.34!important;visibility:visible!important;pointer-events:none!important;filter:blur(1px)!important;transform:translateX(84%) scale(.76)!important;z-index:2!important}
 .creative-gallery-page .creative-slide:not(.is-active):not(.is-before):not(.is-after){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-.creative-gallery-page .creative-slide .creative-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:grid!important;place-items:center!important;overflow:hidden!important;box-sizing:border-box!important;box-shadow:none!important;padding:22px!important}
+.creative-gallery-page .creative-slide .creative-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:grid!important;place-items:center!important;overflow:hidden!important;box-sizing:border-box!important;box-shadow:none!important;padding:22px 22px 82px!important}
 .creative-gallery-page .creative-slide .creative-art img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;box-sizing:border-box!important;background:transparent!important;filter:none!important;transform:none!important}
 .creative-gallery-page .creative-slide[data-theme="sketch"]{position:absolute!important;overflow:hidden!important;background:#f1eadf!important;border:1px solid #6c59451c!important;box-shadow:0 24px 65px #382a1b20!important}
 .creative-gallery-page .creative-slide[data-theme="sketch"]:before{inset:0!important;border-radius:0!important;filter:none!important;opacity:1!important;background:radial-gradient(circle at 18% 22%,#c9b69b20,transparent 34%),radial-gradient(circle at 82% 78%,#bca98c18,transparent 38%),linear-gradient(135deg,#f6f0e7,#e9dfcf)!important}
 .creative-gallery-page .creative-slide[data-theme="sketch"]:after{display:none!important}
-.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{background:transparent!important;padding:26px!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{background:transparent!important;padding:26px 26px 82px!important}
 .creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art:before{display:none!important}
 .creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art img{object-fit:contain!important;object-position:center!important}
 .creative-gallery-page .creative-slide-caption{position:absolute!important;z-index:6!important;inset:auto 0 0!important;min-height:54px!important;padding:11px 18px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;background:linear-gradient(90deg,#f6f0e9f5,#f6f0e9e8)!important;color:#24211e!important;box-sizing:border-box!important}
@@ -5262,8 +5262,8 @@ body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!imp
  .creative-gallery-page .creative-stage{width:82vw!important;height:clamp(340px,100vw,470px)!important;min-height:340px!important}
  .creative-gallery-page .creative-slide.is-before{transform:translateX(-88%) scale(.72)!important}
  .creative-gallery-page .creative-slide.is-after{transform:translateX(88%) scale(.72)!important}
- .creative-gallery-page .creative-slide .creative-art{padding:12px!important}
- .creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{padding:14px!important}
+ .creative-gallery-page .creative-slide .creative-art{padding:12px 12px 62px!important}
+ .creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{padding:14px 14px 62px!important}
  .creative-gallery-page .creative-slide-caption{min-height:48px!important;padding:9px 11px!important}
  .creative-gallery-page .creative-slide-caption span{font-size:7px!important}
  .creative-gallery-page .creative-slide-caption strong{font-size:15px!important}
