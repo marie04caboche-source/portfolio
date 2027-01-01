@@ -670,11 +670,24 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
     const artwork=section?.querySelector(artSelector);
     if(!section||!artwork)return;
     const strokes=[...artwork.querySelectorAll("path,line,polyline,circle,ellipse")];
-    const illuminate=()=>strokes.forEach(stroke=>stroke.classList.add("is-tattoo-hover"));
-    const dim=()=>strokes.forEach(stroke=>stroke.classList.remove("is-tattoo-hover"));
+    const colourLayer=section.querySelector(".tattoo-color");
+    const illuminate=()=>{section.classList.add("is-tattoo-active");strokes.forEach(stroke=>stroke.classList.add("is-tattoo-hover"));};
+    const dim=()=>{section.classList.remove("is-tattoo-active");strokes.forEach(stroke=>stroke.classList.remove("is-tattoo-hover"));};
     section.addEventListener("pointerenter",illuminate);
     section.addEventListener("pointerleave",dim);
     section.addEventListener("focusin",illuminate);
     section.addEventListener("focusout",dim);
+    if(colourLayer)colourLayer.style.pointerEvents="none";
   });
+})();
+
+/* TIAM : un clic sur un titre déclenche une brève séquence de couleurs. */
+(() => {
+ const headings=document.querySelectorAll(".tiam-world .tiam-section-head h2,.tiam-world .tiam-process-heading h2,.tiam-world .tiam-event-heading h2,.tiam-world .tiam-shirt-lab-head h2");
+ headings.forEach(heading=>{
+   heading.setAttribute("role","button");heading.setAttribute("tabindex","0");heading.setAttribute("aria-label","Animer les couleurs du titre");
+   const pulse=()=>{heading.classList.remove("is-color-pulse");void heading.offsetWidth;heading.classList.add("is-color-pulse");window.setTimeout(()=>heading.classList.remove("is-color-pulse"),900);};
+   heading.addEventListener("click",pulse);
+   heading.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pulse();}});
+ });
 })();
