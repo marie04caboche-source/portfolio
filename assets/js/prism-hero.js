@@ -53,7 +53,7 @@
  const figures=document.createElement("section");
  figures.className="assises-keyfigures";
  figures.setAttribute("aria-label","Quelques chiffres clés des Assises");
- figures.innerHTML='<div class="assises-keyfigure"><strong data-count="48">0</strong><span>VISITES DE SITES</span></div><div class="assises-keyfigure"><strong data-count="3">0</strong><span>JOURS D’ÉVÉNEMENT</span></div><div class="assises-keyfigure"><strong data-count="3">0</strong><span>NIVEAU ÉCO-MANIFESTATION</span></div>';
+ figures.innerHTML='<div class="assises-keyfigure"><strong data-count="48">0</strong><span>VISITES DE SITES</span></div><div class="assises-keyfigure"><strong data-count="3">0</strong><span>JOURS D’ÉVÉNEMENT<br>DES MOIS DE PRÉPARATION</span></div><div class="assises-keyfigure"><strong data-count="3">0</strong><span>NIVEAU ÉCO-MANIFESTATION</span></div>';
  article.before(figures);
  const children=[...article.children];const chapters=[];let current=null;
  children.forEach(node=>{
