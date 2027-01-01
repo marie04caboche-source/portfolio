@@ -5130,3 +5130,50 @@ body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!imp
 .tiam-world .project-hover-letter:hover{color:var(--tiam-acid,#d7ff36)!important;transform:translateY(-5px) rotate(-3deg);text-shadow:0 0 14px #d7ff3680}
 .tiam-world .tiam-title.is-color-pulse .project-hover-letter,.tiam-world h2.is-color-pulse .project-hover-letter{animation:tiam-heading-colour .8s ease both}
 @keyframes tiam-heading-colour{0%,100%{color:inherit}35%{color:#ff477e;text-shadow:0 0 18px #ff477e88}70%{color:#d7ff36;text-shadow:0 0 18px #d7ff3688}}
+
+
+/* Retouches demandées — tatouages, explorations, Assises, Média Orléans et atelier textile. */
+/* À propos : baisse réelle du scorpion et tatouages colorés, lumineux au survol. */
+.about-page .tattoo-scorpion-vector{top:68%!important;transform:translateY(-50%)!important}
+.about-page .tattoo-sunmoon-vector{width:clamp(100px,12vw,150px)!important;height:clamp(250px,36vw,460px)!important;max-height:58%!important}
+.about-page .tattoo-vector path,.about-page .tattoo-vector line,.about-page .tattoo-vector polyline,.about-page .tattoo-vector circle,.about-page .tattoo-vector ellipse{transition:stroke .25s ease,filter .35s ease,stroke-width .35s ease,opacity .35s ease!important}
+.about-page .tattoo-vector .is-tattoo-hover{stroke:#ff4d9d!important;stroke-width:3.1!important;opacity:1!important;filter:drop-shadow(0 0 3px #ff4d9d) drop-shadow(0 0 8px #ff4d9d) drop-shadow(0 0 15px #8c62ff) drop-shadow(0 0 24px #31d9ff)!important;animation:tattoo-neon-pulse 1.5s ease-in-out infinite alternate}
+@keyframes tattoo-neon-pulse{0%{stroke:#ff4d9d;filter:drop-shadow(0 0 3px #ff4d9d) drop-shadow(0 0 8px #ff4d9d) drop-shadow(0 0 15px #8c62ff)}100%{stroke:#54dfff;filter:drop-shadow(0 0 5px #54dfff) drop-shadow(0 0 12px #54dfff) drop-shadow(0 0 22px #8c62ff)}}
+@media(max-width:700px){.about-page .tattoo-scorpion-vector{top:65%!important}.about-page .tattoo-sunmoon-vector{width:84px!important;height:220px!important;max-height:54%!important}}
+
+/* Explorations : cartes de dessin pleinement visibles, galerie moins massive. */
+.creative-gallery-page .creative-carousel{min-height:420px!important;padding-top:12px!important;padding-bottom:38px!important}
+.creative-gallery-page .creative-stage{width:min(68vw,820px)!important;height:clamp(300px,35vw,430px)!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"]{opacity:0;visibility:hidden;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"].is-active{opacity:1!important;visibility:visible!important;z-index:5!important;filter:none!important;transform:translateX(0) scale(1)!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"].is-before,.creative-gallery-page .creative-slide[data-theme="sketch"].is-after{opacity:.42!important;visibility:visible!important;filter:blur(1.5px)!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{background:#e8dfd1!important;display:block!important;visibility:visible!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;padding:14px 14px 22px!important;opacity:1!important;visibility:visible!important;z-index:1!important}
+@media(max-width:700px){.creative-gallery-page .creative-stage{width:82vw!important;height:clamp(260px,68vw,360px)!important}.creative-gallery-page .creative-carousel{min-height:350px!important}}
+
+/* Assises : conserver intégralement l'univers graphique existant, mais rythmer le récit en blocs. */
+.assises-world .assises-chapter{width:min(1040px,88%)!important;padding:clamp(24px,3.8vw,52px)!important;background:rgba(15,27,31,.56)!important;border:1px solid rgba(239,244,232,.24)!important;box-shadow:0 18px 48px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.07)!important;backdrop-filter:blur(5px)!important}
+.assises-world .assises-chapter.chapter-left{margin-left:0!important;margin-right:auto!important}
+.assises-world .assises-chapter.chapter-right{margin-left:auto!important;margin-right:0!important}
+.assises-world .assises-chapter h2{max-width:18ch!important;margin-bottom:22px!important}
+.assises-world .assises-chapter p,.assises-world .assises-chapter ul{max-width:68ch!important}
+.assises-world .assises-chapter .assises-photo{width:min(78%,650px)!important;margin-top:28px!important;margin-bottom:8px!important}
+.assises-world .assises-chapter .assises-photo img{max-height:480px!important;object-fit:contain!important}
+.assises-world .assises-reading-rail{right:0!important;z-index:-1!important}
+@media(max-width:760px){.assises-world .assises-chapter{width:100%!important;padding:22px 18px!important}.assises-world .assises-chapter .assises-photo{width:100%!important}}
+
+/* Média Orléans : descriptions plus présentes et cadrage dédié aux affiches Crown Games. */
+.media-orleans-world .media-work-description{font-size:clamp(17px,1.35vw,20px)!important;line-height:1.75!important;max-width:54ch!important}
+.media-orleans-world .media-crown-group>.media-compare{height:clamp(520px,54vw,720px)!important}
+.media-orleans-world .media-crown-group .media-compare-image img{object-fit:cover!important;object-position:center 45%!important;padding:0!important}
+.media-orleans-world .media-final-group>.media-work-description{grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-width:none!important;font-size:clamp(18px,1.45vw,21px)!important;margin:8px 0 12px!important}
+.media-orleans-world .media-final-group>.media-final-comparisons{grid-column:1/-1!important;grid-row:3!important}
+@media(max-width:760px){.media-orleans-world .media-crown-group>.media-compare{height:500px!important}.media-orleans-world .media-final-group>.media-work-description{grid-column:1!important;grid-row:auto!important}}
+
+/* Atelier textile : volume, matière, coutures et plis plus crédibles. */
+.tiam-shirt-stage{background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f0efec 57%,#d7d6d1 100%)!important;min-height:540px!important}
+.tiam-shirt-rotation{width:min(100%,430px)!important;filter:drop-shadow(0 28px 30px rgba(25,27,30,.24))!important}
+.tiam-shirt-shape{overflow:visible!important;filter:drop-shadow(0 5px 8px rgba(0,0,0,.09))!important}
+.tiam-shirt-face:after{inset:4% 8% 3%!important;background:linear-gradient(105deg,transparent 0 12%,rgba(255,255,255,.42) 21%,transparent 34%),linear-gradient(260deg,transparent 0 58%,rgba(0,0,0,.12) 76%,transparent 89%),radial-gradient(ellipse at 50% 48%,transparent 45%,rgba(0,0,0,.08) 100%)!important;mix-blend-mode:soft-light!important}
+.tiam-shirt-applied-logo{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))!important}
+@media(max-width:760px){.tiam-shirt-stage{min-height:430px!important}.tiam-shirt-rotation{width:min(100%,350px)!important}}
