@@ -71,7 +71,7 @@
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if("IntersectionObserver"in window&&!reduce){
   const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-in-view");reveal.unobserve(entry.target);}}),{threshold:.12,rootMargin:"0px 0px -7% 0px"});
-  [...chapters,...figures.children].forEach(item=>reveal.observe(item));
+  [...chapters,...figures.children,...article.querySelectorAll(".assises-photo")].forEach(item=>reveal.observe(item));
   const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(!entry.isIntersecting)return;const node=entry.target,target=Number(node.dataset.count),start=performance.now(),duration=950;
    const tick=now=>{const p=Math.min(1,(now-start)/duration);node.textContent=String(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);countObserver.unobserve(node);
