@@ -299,3 +299,84 @@
 @media(prefers-reduced-motion:reduce){
  .mc-intro{display:none!important}
 }
+
+
+/* MC opening — séquence en quatre temps, plus ample et plus chorégraphiée. */
+.mc-intro-grid{animation:mc-grid-reveal 3.65s cubic-bezier(.2,.7,.2,1) both}
+.mc-panel-yellow{animation:mc-yellow-sweep-final 2.05s cubic-bezier(.72,0,.18,1) .08s both}
+.mc-panel-blue{animation:mc-blue-pop-final 2.1s cubic-bezier(.16,1,.3,1) .42s both}
+.mc-panel-pink{animation:mc-pink-cut-final 1.25s cubic-bezier(.7,0,.2,1) .94s both}
+.mc-orbit-one{animation:mc-orbit-final 2.15s cubic-bezier(.16,1,.3,1) .72s both}
+.mc-orbit-two{animation:mc-orbit-final 2.35s cubic-bezier(.16,1,.3,1) .9s both}
+.mc-cut-one{animation:mc-cut-final 1.4s cubic-bezier(.16,1,.3,1) 1.08s both}
+.mc-cut-two{animation:mc-cut-final 1.4s cubic-bezier(.16,1,.3,1) 1.22s both}
+.mc-intro-frame{animation:mc-frame-final 1.55s cubic-bezier(.16,1,.3,1) 1.18s both}
+.mc-cross-a{animation:mc-cross-final .8s cubic-bezier(.16,1,.3,1) 1.48s both}
+.mc-cross-b{animation:mc-cross-final .8s cubic-bezier(.16,1,.3,1) 1.62s both}
+.mc-intro-mark{animation:mc-letter-final 1.55s cubic-bezier(.16,1,.3,1) 1.58s both}
+.mc-intro-index i:nth-child(1){animation-delay:2.05s}
+.mc-intro-index i:nth-child(2){animation-delay:2.16s}
+.mc-intro-index i:nth-child(3){animation-delay:2.27s}
+.mc-intro-index i:nth-child(4){animation-delay:2.38s}
+.mc-intro.is-leaving{animation:mc-intro-curtain .78s cubic-bezier(.76,0,.18,1) forwards}
+.mc-intro.is-leaving .mc-intro-composition{animation:mc-composition-exit-final .72s cubic-bezier(.7,0,.2,1) forwards}
+.mc-intro.is-leaving .mc-intro-mark{animation:mc-letter-exit-final .62s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes mc-yellow-sweep-final{
+ 0%{transform:translate3d(-118%,9%,0) rotate(-24deg) scaleX(.72);filter:blur(12px)}
+ 48%{transform:translate3d(5%,0,0) rotate(-13deg) scaleX(1.08);filter:blur(0)}
+ 72%{transform:translate3d(-3%,0,0) rotate(-18deg) scaleX(.98)}
+ 100%{transform:translate3d(-7%,0,0) rotate(-17deg) scaleX(1)}
+}
+@keyframes mc-blue-pop-final{
+ 0%{transform:translate3d(8%,4%,0) scale(.01) rotate(-72deg);filter:blur(24px);opacity:0}
+ 48%{transform:translate3d(-2%,0,0) scale(1.14) rotate(14deg);filter:blur(0);opacity:1}
+ 72%{transform:translate3d(1%,0,0) scale(.97) rotate(-4deg)}
+ 100%{transform:translate3d(0,0,0) scale(1) rotate(0);opacity:1}
+}
+@keyframes mc-pink-cut-final{
+ 0%{transform:rotate(-34deg) scaleX(0);transform-origin:left center;opacity:0}
+ 45%{opacity:1}
+ 100%{transform:rotate(-28deg) scaleX(1);opacity:1}
+}
+@keyframes mc-orbit-final{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.22) rotate(-82deg)}
+ 52%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(9deg)}
+ 76%{transform:translate(-50%,-50%) scale(.985) rotate(-2deg)}
+ 100%{opacity:.9;transform:translate(-50%,-50%) scale(1) rotate(0)}
+}
+@keyframes mc-cut-final{
+ 0%{transform:translateY(-50%) rotate(42deg) scaleY(0);opacity:0;filter:blur(6px)}
+ 100%{transform:translateY(-50%) rotate(28deg) scaleY(1);opacity:1;filter:blur(0)}
+}
+@keyframes mc-frame-final{
+ 0%{opacity:0;transform:scale(.82);clip-path:inset(50% 22%)}
+ 58%{opacity:.8;clip-path:inset(0)}
+ 100%{opacity:.72;transform:scale(1);clip-path:inset(0)}
+}
+@keyframes mc-cross-final{
+ 0%{transform:rotate(95deg) scale(0);opacity:0}
+ 65%{transform:rotate(-12deg) scale(1.2);opacity:1}
+ 100%{transform:rotate(0) scale(1);opacity:1}
+}
+@keyframes mc-letter-final{
+ 0%{opacity:0;transform:translate3d(0,11vh,0) scale(.58);filter:blur(26px)}
+ 52%{opacity:1;transform:translate3d(0,-2.2vh,0) scale(1.065);filter:blur(0)}
+ 74%{transform:translate3d(0,.6vh,0) scale(.985)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes mc-composition-exit-final{
+ to{opacity:0;transform:translate3d(0,-4vh,0) scale(1.13) rotate(-5deg);filter:blur(11px)}
+}
+@keyframes mc-letter-exit-final{
+ to{opacity:0;transform:translate3d(0,-8vh,0) scale(1.2);filter:blur(15px)}
+}
+@keyframes mc-intro-curtain{
+ 0%{clip-path:inset(0);opacity:1}
+ 72%{clip-path:inset(0 0 100%);opacity:1}
+ 100%{clip-path:inset(0 0 100%);opacity:0;visibility:hidden}
+}
+@media(max-width:650px){
+ .mc-intro-mark{animation-duration:1.35s}
+ .mc-panel-yellow{animation-duration:1.8s}
+ .mc-intro.is-leaving{animation-duration:.7s}
+}
