@@ -32,17 +32,17 @@
 })();
 
 
-/* One-time home opening: abstract graphic composition around the MC monogram. */
+/* One-time homepage opening: short kinetic MC identity sequence. */
 (() => {
  const intro=document.querySelector("[data-mc-intro]");
  if(!intro)return;
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let alreadySeen=false;
- try{alreadySeen=sessionStorage.getItem("mc-intro-seen")==="1";if(!alreadySeen)sessionStorage.setItem("mc-intro-seen","1");}catch(error){alreadySeen=false;}
- if(alreadySeen||reduce){intro.remove();return;}
+ let seen=false;
+ try{seen=sessionStorage.getItem("mc-intro-seen")==="1";if(!seen)sessionStorage.setItem("mc-intro-seen","1");}catch(error){seen=false;}
+ if(seen||reduce){intro.remove();return;}
  intro.classList.add("is-playing");
- window.setTimeout(()=>intro.classList.add("is-leaving"),1750);
- window.setTimeout(()=>intro.remove(),2450);
+ window.setTimeout(()=>intro.classList.add("is-leaving"),2050);
+ window.setTimeout(()=>intro.remove(),2650);
 })();
 
 /* Assises: reveal key figures, animate a reading timeline and alternate chapter rhythm. */
