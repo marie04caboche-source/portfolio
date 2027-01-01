@@ -5177,3 +5177,39 @@ body.alternate-universe .intro:after{opacity:.13!important;filter:blur(54px)!imp
 .tiam-shirt-face:after{inset:4% 8% 3%!important;background:linear-gradient(105deg,transparent 0 12%,rgba(255,255,255,.42) 21%,transparent 34%),linear-gradient(260deg,transparent 0 58%,rgba(0,0,0,.12) 76%,transparent 89%),radial-gradient(ellipse at 50% 48%,transparent 45%,rgba(0,0,0,.08) 100%)!important;mix-blend-mode:soft-light!important}
 .tiam-shirt-applied-logo{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))!important}
 @media(max-width:760px){.tiam-shirt-stage{min-height:430px!important}.tiam-shirt-rotation{width:min(100%,350px)!important}}
+
+
+/* Ajustements consolidés — position et lisibilité des éléments demandés. */
+/* À propos : déplacement visible du scorpion et réduction du duo soleil/lune. */
+.about-page .about-method>.tattoo-scorpion-vector{top:76%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:clamp(170px,20vw,270px)!important;height:auto!important;max-height:62%!important}
+.about-page .about-path>.tattoo-sunmoon-vector{width:clamp(88px,9vw,116px)!important;height:clamp(210px,29vw,350px)!important;max-height:52%!important}
+.about-page .tattoo-vector .is-tattoo-hover{stroke:#ff4d9d!important;stroke-width:3.4!important;opacity:1!important;filter:drop-shadow(0 0 4px #ff4d9d) drop-shadow(0 0 11px #ff4d9d) drop-shadow(0 0 19px #8c62ff) drop-shadow(0 0 30px #31d9ff)!important;animation:tattoo-colour-bloom 1.25s ease-in-out infinite alternate!important}
+@keyframes tattoo-colour-bloom{0%{stroke:#ff4d9d;filter:drop-shadow(0 0 4px #ff4d9d) drop-shadow(0 0 10px #ff4d9d) drop-shadow(0 0 18px #8c62ff)}50%{stroke:#a45cff;filter:drop-shadow(0 0 5px #a45cff) drop-shadow(0 0 13px #a45cff) drop-shadow(0 0 23px #4d63ff)}100%{stroke:#39dfff;filter:drop-shadow(0 0 5px #39dfff) drop-shadow(0 0 13px #39dfff) drop-shadow(0 0 25px #4d63ff)}}
+@media(max-width:700px){
+ .about-page .about-method>.tattoo-scorpion-vector{top:73%!important;width:clamp(135px,42vw,190px)!important}
+ .about-page .about-path>.tattoo-sunmoon-vector{width:78px!important;height:205px!important;max-height:48%!important}
+}
+
+/* Explorations : les dessins restent entiers, centrés et à une échelle de galerie. */
+.creative-gallery-page .creative-stage{min-height:clamp(300px,38vw,460px)!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{position:relative!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;min-height:clamp(300px,38vw,460px)!important;overflow:hidden!important;background:#e8dfd1!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:clamp(16px,3vw,38px)!important}
+.creative-gallery-page .creative-slide[data-theme="sketch"].is-active{opacity:1!important;visibility:visible!important}
+@media(max-width:700px){.creative-gallery-page .creative-stage,.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art{min-height:270px!important}.creative-gallery-page .creative-slide[data-theme="sketch"] .creative-art img{padding:12px!important}}
+
+/* Assises : blocs éditoriaux lisibles sans modifier les illustrations de décor. */
+.project-assises.assises-world .assises-chapter{position:relative!important;z-index:2!important;width:min(1040px,86%)!important;margin-top:clamp(34px,6vw,82px)!important;margin-bottom:clamp(34px,6vw,82px)!important}
+.project-assises.assises-world .assises-chapter .assises-photo{display:block!important}
+.project-assises.assises-world .assises-chapter .assises-photo img{width:100%!important;height:auto!important;max-height:460px!important;object-fit:contain!important}
+@media(max-width:760px){.project-assises.assises-world .assises-chapter{width:100%!important;margin:28px 0!important}}
+
+/* Média Orléans : textes plus équilibrés et affiches lisibles dans leur cadre. */
+.media-orleans-world .media-work-description{font-size:clamp(18px,1.5vw,22px)!important;line-height:1.72!important}
+.media-orleans-world .media-crown-group .media-compare-image img{object-fit:contain!important;object-position:center!important;padding:12px!important;background:#f3f0e9!important}
+.media-orleans-world .media-final-group>.media-work-description{width:100%!important;max-width:none!important;grid-column:1/-1!important}
+
+/* TIAM : rendu textile plus proche d'une photo produit, sans toucher aux contrôles. */
+.theme-tiam .tiam-shirt-stage{background:radial-gradient(ellipse at 50% 34%,#fff 0%,#f0efec 55%,#d1d0cc 100%)!important}
+.theme-tiam .tiam-shirt-rotation{filter:drop-shadow(0 30px 32px rgba(20,22,25,.27))!important}
+.theme-tiam .tiam-shirt-shape{filter:drop-shadow(0 8px 11px rgba(0,0,0,.12))!important}
+.theme-tiam .tiam-shirt-face:after{opacity:.9!important}
