@@ -610,7 +610,6 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
   };
   editor.querySelectorAll("[data-shirt-side]").forEach(button=>button.addEventListener("click",()=>setSide(button.dataset.shirtSide)));
   const bindRange=(selector,property,suffix)=>editor.querySelector(selector)?.addEventListener("input",event=>editor.style.setProperty(property,event.target.value+suffix));
-  bindRange("[data-shirt-hue]","--shirt-hue","deg");
   bindRange("[data-shirt-sat]","--shirt-sat","%");
   bindRange("[data-shirt-bright]","--shirt-bright","%");
   const textInput=editor.querySelector("[data-shirt-text-input]");
@@ -660,13 +659,22 @@ if (window.self !== window.top) document.documentElement.classList.add("is-proje
 /* À propos : zone de survol élargie à l'emprise de chaque illustration.
    Dès l'entrée dans la zone du tatouage, tout son tracé s'illumine. */
 (() => {
-  document.querySelectorAll(".about-page .tattoo-vector").forEach(artwork => {
+  const links=[
+    [".about-method",".tattoo-scorpion-vector"],
+    [".about-toolbox",".tattoo-koi-vector"],
+    [".about-intro",".tattoo-phoenix-vector"],
+    [".about-path",".tattoo-sunmoon-vector"]
+  ];
+  links.forEach(([sectionSelector,artSelector])=>{
+    const section=document.querySelector(".about-page "+sectionSelector);
+    const artwork=section?.querySelector(artSelector);
+    if(!section||!artwork)return;
     const strokes=[...artwork.querySelectorAll("path,line,polyline,circle,ellipse")];
     const illuminate=()=>strokes.forEach(stroke=>stroke.classList.add("is-tattoo-hover"));
     const dim=()=>strokes.forEach(stroke=>stroke.classList.remove("is-tattoo-hover"));
-    artwork.addEventListener("pointerenter",illuminate);
-    artwork.addEventListener("pointerleave",dim);
-    artwork.addEventListener("focus",illuminate);
-    artwork.addEventListener("blur",dim);
+    section.addEventListener("pointerenter",illuminate);
+    section.addEventListener("pointerleave",dim);
+    section.addEventListener("focusin",illuminate);
+    section.addEventListener("focusout",dim);
   });
 })();
