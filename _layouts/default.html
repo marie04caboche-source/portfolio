@@ -9,19 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20270101-motion-03">
-  <link rel="stylesheet" href="{{ '/assets/css/prism-hero.css' | relative_url }}?v=20261229-creative-refinements-01">
+  <link rel="stylesheet" href="{{ '/assets/css/prism-hero.css' | relative_url }}?v=20270101-mc-design-01">
 </head>
 <body class="{% if page.title == "Contact" %}is-contact-page {% endif %}{% if page.title contains 'Média Orléans' %}theme-media{% elsif page.title contains 'TIAM' %}theme-tiam{% elsif page.title contains 'CROUS' or page.title contains 'Faire vivre la résidence' %}theme-crous{% elsif page.title contains 'Explorations' %}theme-explorations{% endif %}">
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-lens" aria-hidden="true"></div> 
   {% if page.title == "Accueil" %}
   <div class="mc-intro" data-mc-intro aria-hidden="true">
-    <div class="mc-intro-collage">
-      <span class="mc-fragment fragment-one"><img src="{{ '/projets-a-deposer/01-assises-transition-energetique/01-affiche accueil soirée.png' | relative_url }}" alt=""></span>
-      <span class="mc-fragment fragment-two"><img src="{{ '/projets-a-deposer/02-crous/01-affiches/02.png' | relative_url }}" alt=""></span>
-      <span class="mc-fragment fragment-three"><img src="{{ '/projets-a-deposer/07-projets-de-cours/La nuit du cirque.png' | relative_url }}" alt=""></span>
-      <span class="mc-fragment fragment-four"><img src="{{ '/projets-a-deposer/07-projets-de-cours/Logo Croc.png' | relative_url }}" alt=""></span>
-      <span class="mc-fragment fragment-five"><img src="{{ '/projets-a-deposer/03-tiam/06-photos-equipes/nanterre.png' | relative_url }}" alt=""></span>
-      <span class="mc-fragment fragment-six"><img src="{{ '/projets-a-deposer/04-media-orleans/01-urban-contest/Urban contest.png' | relative_url }}" alt=""></span>
+    <div class="mc-intro-graphic">
+      <span class="mc-shape mc-shape-disc"></span>
+      <span class="mc-shape mc-shape-ring"></span>
+      <span class="mc-shape mc-shape-bar mc-bar-one"></span>
+      <span class="mc-shape mc-shape-bar mc-bar-two"></span>
+      <span class="mc-shape mc-shape-frame"></span>
+      <span class="mc-shape mc-shape-cross"></span>
     </div>
     <div class="mc-intro-mark"><span>MC</span><i>✳</i></div>
   </div>
@@ -33,6 +33,6 @@
   </header>
   {{ content }}
   <script src="{{ '/assets/js/main.js' | relative_url }}?v=20270101-motion-03"></script>
-  <script src="{{ '/assets/js/prism-hero.js' | relative_url }}?v=20261229-easter-egg-01"></script>
+  <script src="{{ '/assets/js/prism-hero.js' | relative_url }}?v=20270101-mc-design-01"></script>
 </body>
 </html>
