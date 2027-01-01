@@ -126,8 +126,8 @@
 @keyframes mc-fragment-four{55%{opacity:1;transform:translate(-2vw,-2vh) rotate(-9deg) scale(1.06)}to{opacity:1;transform:translate(0,0) rotate(-9deg)}}
 @keyframes mc-fragment-five{55%{opacity:1;transform:translateY(2vh) rotate(-5deg)}to{opacity:1;transform:translateY(0) rotate(-5deg)}}
 @keyframes mc-fragment-six{55%{opacity:1;transform:translateY(-2vh) rotate(6deg)}to{opacity:1;transform:translateY(0) rotate(6deg)}}
-@keyframes mc-fragment-out{to{opacity:0;transform:translateY(-18vh) scale(.65) rotate(18deg)}}
-@keyframes mc-mark-out{to{opacity:0;transform:scale(1.28) rotate(-7deg);filter:blur(8px)}}
+@keyframes mc-fragment-out{from{opacity:1;transform:translate(0,0) scale(1) rotate(0)}to{opacity:0;transform:translateY(-18vh) scale(.65) rotate(18deg)}}
+@keyframes mc-mark-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.28) rotate(-7deg);filter:blur(8px)}}
 @keyframes mc-intro-out{to{opacity:0;visibility:hidden}}
 @media(max-width:650px){.mc-intro-mark{font-size:clamp(100px,34vw,190px)}.fragment-one{left:3%;top:13%}.fragment-two{right:2%;top:15%}.fragment-three{left:3%;bottom:9%}.fragment-four{right:3%;bottom:12%}.fragment-five{left:37%;top:4%}.fragment-six{right:29%;bottom:3%}}
 @media(prefers-reduced-motion:reduce){.mc-intro{display:none!important}}
