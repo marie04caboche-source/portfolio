@@ -32,7 +32,7 @@
 })();
 
 
-/* One-time home opening: only the MC monogram, surrounded by project fragments. */
+/* One-time home opening: abstract graphic composition around the MC monogram. */
 (() => {
  const intro=document.querySelector("[data-mc-intro]");
  if(!intro)return;
